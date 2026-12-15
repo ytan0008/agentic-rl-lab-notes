@@ -127,12 +127,7 @@ uv run python ..\notes\grade_demo.py
 
 设同组有 $G$ 条回答，平均奖励为 $\bar R$。本例对每条奖励都减去同一个组内平均值，因此总共减掉的恰好等于原来的奖励总和。
 
-$$
-\sum_{i=1}^{G} A_i
-= \sum_{i=1}^{G}(R_i-\bar R)
-= \sum_{i=1}^{G} R_i-G\bar R
-= 0
-$$
+所以 $\sum_i A_i=\sum_i R_i-G\bar R$。又因为 $G\bar R=\sum_i R_i$，两项相减恰好为 0。
 
 ##### 总和为零，模型为什么还能学习？
 
