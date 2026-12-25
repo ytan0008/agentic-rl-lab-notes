@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRPO、Vision GRPO、PyTrio-Jev 与 General OPD｜Agentic RL Lab 学习笔记</title><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRPO、Vision GRPO、PyTrio-Jev、General OPD 与 Medical OPD｜Agentic RL Lab 学习笔记</title><style>
 *{box-sizing:border-box}html{scroll-padding-top:24px;background:#f5f6f4;color:#1e3344;font:17px/1.85 "Microsoft YaHei UI","PingFang SC",sans-serif}
 body{margin:0} .grid{display:grid;grid-template-columns:258px minmax(0,900px);max-width:1210px;gap:32px;margin:auto;padding:0 20px}
 nav{position:sticky;align-self:start;top:0;max-height:100vh;overflow:auto;padding:26px 12px 32px 3px;font-size:13px;scrollbar-width:thin}
@@ -236,13 +236,14 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 .python .vg { color: #79C0FF } /* Name.Variable.Global */
 .python .vi { color: #79C0FF } /* Name.Variable.Instance */
 .python .vm { color: #79C0FF } /* Name.Variable.Magic */
-.python .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style><div class="grid"><nav><div class="day-switch"><a href="#day1">第一天<span>00–02</span></a><a href="#day2">第二天<span>03</span></a><a href="#day3">第三天<span>02 · 04</span></a><a href="#day4">第四天<span>05</span></a></div><a class="h2" href="#part-0">00 环境配置与基础概念</a><a class="h3" href="#part-1">环境配置与验证</a><a class="h3" href="#part-2">1. 有了标准答案，SFT 和 RL 分别怎么用？</a><a class="h3" href="#part-3">2. 一条回答是哪个版本的模型写的？</a><a class="h3" href="#part-4">3. 同一道题，得了 1 分就一定该鼓励吗？</a><a class="h3" href="#part-5">4. 为什么要保存采样时的概率？</a><a class="h3" href="#part-6">5. 读到这些代码时再查</a><a class="h3" href="#part-9">00 节学习小结</a><a class="h2" href="#part-10">01 损失函数（Loss Functions）</a><a class="h3" href="#part-11">1. 从一个分数到一次更新</a><a class="h3" href="#part-12">2. 重要性采样（Importance Sampling）</a><a class="h3" href="#part-13">3. PPO 的裁剪目标</a><a class="h3" href="#part-14">4. CISPO 的固定权重</a><a class="h3" href="#part-15">5. 本地实验</a><a class="h3" href="#part-16">01 节学习小结</a><a class="h2" href="#grpo">02 GRPO 算法与实践</a><a class="h3" href="#part-18">1. GRPO 为什么要对同一题采样多次？</a><a class="h3" href="#part-19">2. 准备 Prompt 和 Reward</a><a class="h3" href="#rollout">3. 用当前策略采样一组回答</a><a class="h3" href="#part-21">4. 从奖励算出组内优势</a><a class="h3" href="#part-22">5. 把 Rollout 转成 PyTRIO Datum</a><a class="h3" href="#part-23">6. 前向计算、反向传播与参数更新</a><a class="h3" href="#part-24">7. 已经用了 GRPO，为什么还能选 PPO？</a><a class="h3" href="#part-25">8. 怎么比较三种损失，才能知道差别来自哪里？</a><a class="h3" href="#part-26">9. 课程实现与原论文有哪些差别？</a><a class="h3" href="#cloud">10. 官方训练记录</a><a class="h3" href="#part-28">11. 本地实验解开了我的两个疑问</a><a class="h3" href="#sources">12. 课程资料与引用来源</a><a class="h3" href="#part-31">配套实验代码</a><a class="h3" href="#grpo-summary">02 节学习小结</a><a class="h2" href="#review">第一天总结</a><a class="h3" href="#quick">知识点速览</a><a class="h3" href="#part-34">我的学习体会</a><a class="h3" href="#part-36">复习时，拿一组回答从头推到梯度</a><a class="h3" href="#part-38">我读日志时最容易混淆的两件事</a><a class="h3" href="#part-40">合上笔记前的自测</a><a class="h2" href="#vision">03 Vision GRPO</a><a class="h3" href="#vision-section-37">1. 只换一张图，为什么答案就变了？</a><a class="h3" href="#vision-section-38">2. 一张图片怎样进入模型？</a><a class="h3" href="#vision-section-39">3. 图片参与推理，为什么只对回答计算损失？</a><a class="h3" href="#vision-section-40">4. 只给最终选项打分，推理过程怎样学到东西？</a><a class="h3" href="#vision-section-41">5. 实验简记与资料</a><a class="h3" href="#vision-summary">03 节学习小结</a><a class="h2" href="#day2-review">第二天总结</a><a class="h3" href="#day2-quick">知识点速览</a><a class="h3" href="#vision-section-45">我最容易混淆的地方</a><a class="h3" href="#vision-section-46">自测</a><a class="h2" href="#grpo-run">GRPO 训练实战与实验分析</a><a class="h3" href="#grpo-run-1">1. 从命令看懂一次采样</a><a class="h3" href="#grpo-run-2">2. 同样有错题，为什么一步跳过、一步全用？</a><a class="h3" href="#grpo-run-3">3. 怎样比较三种损失？</a><a class="h2" href="#jev">04 PyTrio-Jev</a><a class="h3" href="#jev-section-48">1. 同样是选择题，为什么这次可以直接学答案？</a><a class="h3" href="#jev-section-49">2. 一次前向计算，怎样同时得到三个判断？</a><a class="h3" href="#jev-section-50">3. 模型给“是”45%，为什么系统显示 90%？</a><a class="h3" href="#jev-section-51">4. 首选没变，为什么还要校准概率？</a><a class="h3" href="#jev-experiment">5. 课程实验里，微调和校准各改善了什么？</a><a class="h3" href="#jev-section-52">6. 本地验证与资料</a><a class="h3" href="#jev-summary">04 节学习小结</a><a class="h2" href="#day3-review">第三天总结</a><a class="h3" href="#day3-quick">知识点速览</a><a class="h3" href="#day3-feedback">两种训练怎样利用错误？</a><a class="h3" href="#jev-section-56">我最想记住的三个数字</a><a class="h3" href="#jev-section-57">自测</a><a class="h2" href="#opd">05 General OPD</a><a class="h3" href="#opd-purpose">1. 在线策略蒸馏的目的</a><a class="h3" href="#opd-example">2. 一道苹果题里的两种反馈</a><a class="h3" href="#opd-kl">3. 反向 KL 与词元优势</a><a class="h3" href="#opd-loop">4. 训练流程</a><a class="h3" href="#opd-compare">5. 方法对比与适用场景</a><a class="h3" href="#opd-local">6. 本地实验与评估</a><a class="h2" href="#day4-review">第四天总结</a><a class="h3" href="#day4-quiz">自测</a></nav><main><header id="day1"><div>DATAWHALE　 /　 AGENTIC RL LAB　 /　 DAY 01</div><h1>第一天｜2026 年 12 月 16 日</h1></header>
+.python .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style><div class="grid"><nav><div class="day-switch"><a href="#day1">第一天<span>00–02</span></a><a href="#day2">第二天<span>03</span></a><a href="#day3">第三天<span>02 · 04</span></a><a href="#day4">第四天<span>05</span></a><a href="#day5">第五天<span>05 · 06</span></a></div><a class="h2" href="#part-0">00 环境配置与基础概念</a><a class="h3" href="#part-1">环境配置与验证</a><a class="h3" href="#part-2">1. 有了标准答案，SFT 和 RL 分别怎么用？</a><a class="h3" href="#part-3">2. 一条回答是哪个版本的模型写的？</a><a class="h3" href="#part-4">3. 同一道题，得了 1 分就一定该鼓励吗？</a><a class="h3" href="#part-5">4. 为什么要保存采样时的概率？</a><a class="h3" href="#part-6">5. 读到这些代码时再查</a><a class="h3" href="#part-9">00 节学习小结</a><a class="h2" href="#part-10">01 损失函数（Loss Functions）</a><a class="h3" href="#part-11">1. 从一个分数到一次更新</a><a class="h3" href="#part-12">2. 重要性采样（Importance Sampling）</a><a class="h3" href="#part-13">3. PPO 的裁剪目标</a><a class="h3" href="#part-14">4. CISPO 的固定权重</a><a class="h3" href="#part-15">5. 本地实验</a><a class="h3" href="#part-16">01 节学习小结</a><a class="h2" href="#grpo">02 GRPO 算法与实践</a><a class="h3" href="#part-18">1. GRPO 为什么要对同一题采样多次？</a><a class="h3" href="#part-19">2. 准备 Prompt 和 Reward</a><a class="h3" href="#rollout">3. 用当前策略采样一组回答</a><a class="h3" href="#part-21">4. 从奖励算出组内优势</a><a class="h3" href="#part-22">5. 把 Rollout 转成 PyTRIO Datum</a><a class="h3" href="#part-23">6. 前向计算、反向传播与参数更新</a><a class="h3" href="#part-24">7. 已经用了 GRPO，为什么还能选 PPO？</a><a class="h3" href="#part-25">8. 怎么比较三种损失，才能知道差别来自哪里？</a><a class="h3" href="#part-26">9. 课程实现与原论文有哪些差别？</a><a class="h3" href="#cloud">10. 官方训练记录</a><a class="h3" href="#part-28">11. 本地实验解开了我的两个疑问</a><a class="h3" href="#sources">12. 课程资料与引用来源</a><a class="h3" href="#part-31">配套实验代码</a><a class="h3" href="#grpo-summary">02 节学习小结</a><a class="h2" href="#review">第一天总结</a><a class="h3" href="#quick">知识点速览</a><a class="h3" href="#part-34">我的学习体会</a><a class="h3" href="#part-36">复习时，拿一组回答从头推到梯度</a><a class="h3" href="#part-38">我读日志时最容易混淆的两件事</a><a class="h3" href="#part-40">合上笔记前的自测</a><a class="h2" href="#vision">03 Vision GRPO</a><a class="h3" href="#vision-section-37">1. 只换一张图，为什么答案就变了？</a><a class="h3" href="#vision-section-38">2. 一张图片怎样进入模型？</a><a class="h3" href="#vision-section-39">3. 图片参与推理，为什么只对回答计算损失？</a><a class="h3" href="#vision-section-40">4. 只给最终选项打分，推理过程怎样学到东西？</a><a class="h3" href="#vision-section-41">5. 实验简记与资料</a><a class="h3" href="#vision-summary">03 节学习小结</a><a class="h2" href="#day2-review">第二天总结</a><a class="h3" href="#day2-quick">知识点速览</a><a class="h3" href="#vision-section-45">我最容易混淆的地方</a><a class="h3" href="#vision-section-46">自测</a><a class="h2" href="#grpo-run">GRPO 训练实战与实验分析</a><a class="h3" href="#grpo-run-1">1. 从命令看懂一次采样</a><a class="h3" href="#grpo-run-2">2. 同样有错题，为什么一步跳过、一步全用？</a><a class="h3" href="#grpo-run-3">3. 怎样比较三种损失？</a><a class="h2" href="#jev">04 PyTrio-Jev</a><a class="h3" href="#jev-section-48">1. 同样是选择题，为什么这次可以直接学答案？</a><a class="h3" href="#jev-section-49">2. 一次前向计算，怎样同时得到三个判断？</a><a class="h3" href="#jev-section-50">3. 模型给“是”45%，为什么系统显示 90%？</a><a class="h3" href="#jev-section-51">4. 首选没变，为什么还要校准概率？</a><a class="h3" href="#jev-experiment">5. 课程实验里，微调和校准各改善了什么？</a><a class="h3" href="#jev-section-52">6. 本地验证与资料</a><a class="h3" href="#jev-summary">04 节学习小结</a><a class="h2" href="#day3-review">第三天总结</a><a class="h3" href="#day3-quick">知识点速览</a><a class="h3" href="#day3-feedback">两种训练怎样利用错误？</a><a class="h3" href="#jev-section-56">我最想记住的三个数字</a><a class="h3" href="#jev-section-57">自测</a><a class="h2" href="#opd">05 General OPD</a><a class="h3" href="#opd-purpose">1. 在线策略蒸馏的目的</a><a class="h3" href="#opd-example">2. 一道苹果题里的两种反馈</a><a class="h3" href="#opd-kl">3. 反向 KL 与词元优势</a><a class="h3" href="#opd-loop">4. 训练流程</a><a class="h3" href="#opd-compare">5. 方法对比与适用场景</a><a class="h3" href="#opd-local">6. 本地实验与评估</a><a class="h2" href="#day4-review">第四天总结</a><a class="h3" href="#day4-quiz">自测</a><a class="h2" href="#opd-run">General OPD 训练实战与对比分析</a><a class="h3" href="#opd-run-1">1. 一个 OPD 训练步要做多少事？</a><a class="h3" href="#opd-run-2">2. 同一位教师，示范和批改差在哪？</a><a class="h3" href="#opd-run-3">3. 比较 OPD 和其他方法前，要固定什么？</a><a class="h2" href="#medopd">06 Medical OPD</a><a class="h3" href="#medopd-sft">1. 医疗题多答对了，通用题为什么少答对 37 道？</a><a class="h3" href="#medopd-data">2. 三类数据各自管什么？</a><a class="h3" href="#medopd-sar">3. SAR-OPD：先学医疗，再请原模型把通用能力拉回来</a><a class="h3" href="#medopd-idt">4. IDT-OPD：两位老师轮流上课</a><a class="h3" href="#medopd-error">5. 哪些差距超过了随机误差？</a><a class="h3" href="#medopd-summary">06 节学习小结</a><a class="h2" href="#day5-review">第五天总结</a><a class="h3" href="#day5-feel">学习感受</a><a class="h3" href="#day5-quick">知识点速览</a><a class="h3" href="#day5-quiz">自测</a></nav><main><header id="day1"><div>DATAWHALE　 /　 AGENTIC RL LAB　 /　 DAY 01</div><h1>第一天｜2026 年 12 月 16 日</h1></header>
 <p class="lead"><strong>一道题的得分，怎样变成一次参数更新？</strong></p>
 <p>如果只知道一道题的标准答案是 12，却没有人示范解题过程，能训练模型吗？今天我用一道苹果题追踪这个问题，再用 GSM8K 上的 10 步训练检验自己的理解。</p>
 <p><a href="#review">第一天总结</a> · <a href="#grpo">02 GRPO</a> · <a href="#cloud">02 云端训练记录与截图</a> · <a href="#sources">课程与引用来源</a> · <a href="#grpo-summary">02 节学习小结</a></p>
 <p><strong><a href="#vision">第二天 · 03 Vision GRPO</a></strong> · <a href="#vision-input">图文输入</a> · <a href="#vision-align">词元对齐</a> · <a href="#day2-review">第二天总结</a></p>
 <p><strong><a href="#grpo-run">第三天 · GRPO 训练实战与实验分析</a></strong> · <a href="#jev">04 PyTrio-Jev</a> · <a href="#jev-marker">监督位置</a> · <a href="#jev-softmax">受限 softmax</a> · <a href="#jev-calibration">温度校准</a> · <a href="#day3-review">第三天总结</a></p>
 <p><strong><a href="#opd">第四天 · 05 General OPD</a></strong> · <a href="#opd-kl">反向 KL 与词元优势</a> · <a href="#opd-compare">方法对比与适用场景</a> · <a href="#opd-local">本地实验</a> · <a href="#day4-review">第四天总结</a></p>
+<p><strong><a href="#opd-run">第五天 · General OPD 训练实战与对比分析</a></strong> · <a href="#opd-run-2">示范与批改</a> · <a href="#medopd">06 Medical OPD</a> · <a href="#medopd-error">随机误差</a> · <a href="#day5-review">第五天总结</a></p>
 <p><strong>00</strong> 先分清谁在作答、谁在评分。<strong>01</strong> 学会看一个词元的生成概率会往哪个方向调。<strong>02</strong> 把这两件事接起来，读懂 GRPO 怎样从一组回答中得到梯度，再试着只换损失函数。</p>
 <p>课程来自 <a href="https://datawhalechina.github.io/agentic-rl-lab/">Datawhale · Agentic RL Lab</a>，核心章节由 <a href="https://github.com/KMnO4-zx">KMnO4-zx</a> 撰写。阅读顺序为 <a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/getting-started/">00 环境与概念</a> → <a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/loss-functions/">01 损失函数</a> → <a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/grpo/">02 GRPO</a>。文末列出代码、论文和数据集来源。</p>
 <h2 id="part-0">00 环境配置与基础概念</h2>
@@ -2828,6 +2829,683 @@ uv run python analysis.py
 <details>
 <summary>展开答案</summary>
 <p>不能。ln(0.4 ÷ 0.4) = 0，乘 5 还是 0。这只说明两者给这个词元的概率相同。可以继续检查前面选错运算符的位置，或用能验证最终答案的评分器补充反馈。</p>
+</details>
+<header id="day5"><div>DATAWHALE　 /　 AGENTIC RL LAB　 /　 DAY 05</div><h1>第五天｜2026 年 12 月 26 日</h1></header>
+<p class="lead"><strong>同一位老师，写示范给学生抄，和批改学生自己的作业，效果一样吗？</strong></p>
+<blockquote>
+<p>一个 4B 模型学了三轮医疗示范，医学考题多答对了 41 道，通用考题却少答对了 37 道。</p>
+</blockquote>
+<p>第四天我只看了 OPD 怎样算出每个词元的优势。今天想弄清两件事。教师相同、训练步数也相同时，让学生自己写再请教师批改，到底比抄教师的示范好在哪？课程作者在医疗任务上比较了这两种做法，表里的差距又有多少是真的？</p>
+<p><a href="#opd-run">OPD 训练实战与对比分析</a> · <a href="#opd-run-2">示范与批改</a> · <a href="#medopd">06 Medical OPD</a> · <a href="#medopd-error">随机误差</a> · <a href="#day5-review">第五天总结</a></p>
+<h2 id="opd-run">General OPD 训练实战与对比分析</h2>
+<h3 id="opd-run-1">1. 一个 OPD 训练步要做多少事？</h3>
+<p>按<a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/general-opd/">课程的运行说明</a>，先用一道题、一条回答、128 个词元做冒烟测试，确认登录、模型、数据和保存权重都能走通，再放大配置。</p>
+<pre><code class="language-powershell">uv run python experiments/general-opd/01-demo-sync.py `
+    --steps 10 --batch-size 4 --group-size 4 `
+    --max-tokens 512 --sample-size 100 --swanlab-mode online
+</code></pre>
+<p>这组配置每步抽 4 道题，每题让学生写 4 条回答，10 步共 <strong>160 条回答</strong>，最多 81,920 个回答词元。这些词元要先由 4B 学生生成，再由 27B 教师读一遍。教师只做一次前向计算，读出每个位置的对数概率，不用一个一个地生成，所以比让它重新作答省时。</p>
+<p>拿第三天的 GRPO 配置对照，差别就清楚了。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>02 GRPO（第三天）</th>
+<th>05 OPD（本节配置）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一步有多少条回答</td>
+<td>4 题 × 8 条 = 32</td>
+<td>4 题 × 4 条 = 16</td>
+</tr>
+<tr>
+<td>谁来评价回答</td>
+<td>正则核对最终数字，本地即可完成</td>
+<td>27B 教师对整条回答算对数概率</td>
+</tr>
+<tr>
+<td>一条回答得到几个信号</td>
+<td>1 个分数，减去本题平均分</td>
+<td>每个回答词元各 1 个优势</td>
+</tr>
+<tr>
+<td>什么时候没有信号</td>
+<td>同题 8 条全对或全错</td>
+<td>教师和学生给每个词元的概率都相同</td>
+</tr>
+</tbody>
+</table></div>
+<p>第三天 10 步里有 4 步因为整批同分跳过了更新。OPD 不会因为全错而没有信号，代价是每条回答都要多请一次大模型。日志里的 <code>completion_tokens_per_second</code> 包括刷新采样器、学生生成、教师评分和参数更新，比纯生成速度慢是正常的。换成异步脚本，只是让同一批里的题目并发采样和评分，算法不变。</p>
+<p>我这次没有跑云端训练。课程作者在 06 里估计，只做 DeepMath OPD 实验约需 50 元，跑几十步看原理只要几元。</p>
+<h3 id="opd-run-2">2. 同一位教师，示范和批改差在哪？</h3>
+<h4>把苹果题扩成两个位置</h4>
+<p>为了单独比较这两种用法，我把苹果题扩成两个位置。第一个位置选运算符。第二个位置看前文：写了减号就填答案，写了加号可以将错就错写 18，也可以写“改写”，回头把加号换成减号。教师和学生起点的概率都是我设的。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>前文</th>
+<th>候选</th>
+<th style="text-align:right">教师</th>
+<th style="text-align:right">学生起点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20−5</td>
+<td>加号</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">60%</td>
+</tr>
+<tr>
+<td>20−5−</td>
+<td>12</td>
+<td style="text-align:right">95%</td>
+<td style="text-align:right">70%</td>
+</tr>
+<tr>
+<td>20−5+</td>
+<td>改写</td>
+<td style="text-align:right">90%</td>
+<td style="text-align:right">10%</td>
+</tr>
+</tbody>
+</table></div>
+<p>教师很少写加号，万一写了，九成会回头改。学生正相反，六成写加号，写了以后几乎不回头。两种训练每步都只看一条回答，学习率都是 0.5。</p>
+<ul>
+<li><strong>离线蒸馏</strong>：让教师写一条回答，学生对其中每个词元做交叉熵，相当于在教师示范上做 SFT。</li>
+<li><strong>在线策略蒸馏</strong>：让学生写一条回答，教师给同一条回答逐词元打分，优势为 ln T − ln S。</li>
+</ul>
+<p>下表是 2000 个随机种子的平均。“答对率”把两种对的路径都算上：写减号后接 12，或写加号后改写。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th style="text-align:right">训练步数</th>
+<th>方法</th>
+<th style="text-align:right">学生写加号</th>
+<th style="text-align:right">写了加号后改写</th>
+<th style="text-align:right">答对率</th>
+<th style="text-align:right">练到加号前文的次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td>起点</td>
+<td style="text-align:right">60.0%</td>
+<td style="text-align:right">10.0%</td>
+<td style="text-align:right">34.0%</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>离线蒸馏</td>
+<td style="text-align:right">25.1%</td>
+<td style="text-align:right">15.7%</td>
+<td style="text-align:right">67.5%</td>
+<td style="text-align:right">0.5</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>在线策略蒸馏</td>
+<td style="text-align:right">19.5%</td>
+<td style="text-align:right">22.7%</td>
+<td style="text-align:right">72.1%</td>
+<td style="text-align:right">1.9</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>离线蒸馏</td>
+<td style="text-align:right">16.7%</td>
+<td style="text-align:right">21.4%</td>
+<td style="text-align:right">77.9%</td>
+<td style="text-align:right">1.0</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>在线策略蒸馏</td>
+<td style="text-align:right">13.6%</td>
+<td style="text-align:right">30.1%</td>
+<td style="text-align:right">81.8%</td>
+<td style="text-align:right">2.7</td>
+</tr>
+<tr>
+<td style="text-align:right">40</td>
+<td>离线蒸馏</td>
+<td style="text-align:right">10.1%</td>
+<td style="text-align:right">52.8%</td>
+<td style="text-align:right">90.3%</td>
+<td style="text-align:right">4.0</td>
+</tr>
+<tr>
+<td style="text-align:right">40</td>
+<td>在线策略蒸馏</td>
+<td style="text-align:right">10.1%</td>
+<td style="text-align:right">61.3%</td>
+<td style="text-align:right">91.3%</td>
+<td style="text-align:right">5.9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>差距来自最后一列。</strong> 学生最常犯的错是写加号，教师却很少写加号。抄示范时，40 步里平均只有 4 次练到“已经写了加号”的前文。让学生自己写，前 5 步就练到了 1.9 次，学会改写也更快。这就是课程说的在学生自己会遇到的前文上学习。</p>
+<p><strong>差距会缩小。</strong> 学生不再写加号以后，在线蒸馏也很少练到这个前文。到第 40 步，两者写加号的概率都降到了 10.1%，答对率只差 1 个百分点，学会改写的程度也都离教师的 90% 很远。在线蒸馏更擅长纠正学生当前常犯的错，学生不再犯的错就练得少了。</p>
+<p><strong>成本也不一样。</strong> 两种方法每步都要请教师一次。教师写的示范可以提前生成、反复使用，在线蒸馏每次学生更新后都要重新请教师评分。这个例子里学生的每个概率都是独立参数，真实模型的参数是共享的。实验只能说明机制，不能用来估计真实任务的提升幅度。</p>
+<details>
+<summary>复现实验，看两种更新怎样写</summary>
+<p><a href="#opd_vs_sft_local.py">下载本地脚本 opd_vs_sft_local.py</a>。只用 Python 标准库，在脚本所在目录执行，约 2 秒跑完。</p>
+<pre><code class="language-powershell">python -X utf8 opd_vs_sft_local.py
+</code></pre>
+<p>两种方法用的是同一个更新函数，选中词元的对数概率对各个 logit 的导数为“是否选中 − 当前概率”。离线蒸馏的权重固定为 1。在线蒸馏的权重是教师和学生对数概率之差，可正可负。</p>
+<pre><code class="language-text">if method == &quot;离线蒸馏&quot;:
+    trace = rollout(TEACHER, rng)          # 教师写
+    weights = [1.0, 1.0]                   # 交叉熵
+else:
+    trace = rollout(probs(logits), rng)    # 学生写
+    weights = [ln T − ln S for 每个位置]    # 教师评分
+</code></pre>
+</details>
+<details id="opd_vs_sft_local.py"><summary>查看或下载本地实验脚本</summary><a download="opd_vs_sft_local.py" href="data:text/plain;charset=utf-8;base64,IiIi56ys5LqU5aSp44CC5ZCM5LiA5L2N5pWZ5biI44CB5ZCM5qC355qE6K6t57uD5q2l5pWw77yM5a+55q+U56a757q/6JK46aaP5ZKM5Zyo57q/562W55Wl6JK46aaP44CCCgrov5DooYwgcHl0aG9uIC1YIHV0Zjggb3BkX3ZzX3NmdF9sb2NhbC5wee+8jOS7heS+nei1luagh+WHhuW6k+OAggroi7nmnpzpopjooqvnvKnmiJDkuKTkuKrkvY3nva7vvIzmpoLnjofpg73mmK/mlZnlrabnlKjnmoTorr7lrprvvIzkuI3osIPnlKjkupHmnI3liqHjgIIKCuesrCAxIOS4quS9jee9rumAiei/kOeul+espu+8muWHj+WPt+aYr+WvueeahO+8jOWKoOWPt+aYr+mUmeeahOOAggrnrKwgMiDkuKrkvY3nva7nnIvliY3mlofvvJoKICDlhpnkuoblh4/lj7fkuYvlkI7vvIzpgIkgMTLvvIjlr7nvvInmiJYgOO+8iOmUme+8ie+8mwogIOWGmeS6huWKoOWPt+S5i+WQju+8jOmAiSAxOO+8iOWwhumUmeWwsemUme+8ieaIliDmlLnlhpnvvIjlm57lpLTmlLnmiJDlh4/lj7fvvIzmnIDlkI7lvpcgMTLvvInjgIIK56a757q/6JK46aaP77ya5q+P5q2l6K6p5pWZ5biI5YaZ5LiA5p2h5Zue562U77yM5a2m55Sf5a+55q+P5Liq6K+N5YWD5YGa5Lqk5Y+J54a177yM55u45b2T5LqO5Zyo5pWZ5biI56S66IyD5LiK5YGaIFNGVOOAggrlnKjnur/nrZbnlaXokrjppo/vvJrmr4/mraXorqnlrabnlJ/lhpnkuIDmnaHlm57nrZTvvIzmlZnluIjnu5nlkIzkuIDmnaHlm57nrZTpgJDor43lhYPmiZPliIbvvIzkvJjlir/kuLogbG4gVCDiiJIgbG4gU+OAggrkuKTnp43mlrnms5Xpg73lj6rnnIvkuIDmnaHlm57nrZTjgIHnlKjlkIzmoLfnmoTlrabkuaDnjofvvIzmr5TovoPlpJrkuKrpmo/mnLrnp43lrZDnmoTlubPlnYfnu5PmnpzjgIIKIiIiCgppbXBvcnQgbWF0aAppbXBvcnQgcmFuZG9tCgojIOaVmeW4iO+8muW+iOWwkeWGmeWKoOWPt++8jOS4h+S4gOWGmeS6hu+8jOS5neaIkOS8muWbnuWktOaUueWGmeOAggpURUFDSEVSID0geyJvcCI6IHsi4oiSIjogMC45MCwgIisiOiAwLjEwfSwKICAgICAgICAgICAi4oiSIjogeyIxMiI6IDAuOTUsICI4IjogMC4wNX0sCiAgICAgICAgICAgIisiOiB7IuaUueWGmSI6IDAuOTAsICIxOCI6IDAuMTB9fQojIOWtpueUn+i1t+eCue+8muWFreaIkOWGmeWKoOWPt++8jOWGmeS6huWKoOWPt+S7peWQjuWHoOS5juS4jeS8muWbnuWktOOAggpTVFVERU5UID0geyJvcCI6IHsi4oiSIjogMC40MCwgIisiOiAwLjYwfSwKICAgICAgICAgICAi4oiSIjogeyIxMiI6IDAuNzAsICI4IjogMC4zMH0sCiAgICAgICAgICAgIisiOiB7IuaUueWGmSI6IDAuMTAsICIxOCI6IDAuOTB9fQpDT1JSRUNUID0geygi4oiSIiwgIjEyIiksICgiKyIsICLmlLnlhpkiKX0KCgpkZWYgc29mdG1heChsb2dpdHMpOgogICAgbSA9IG1heChsb2dpdHMudmFsdWVzKCkpCiAgICBlID0ge2s6IG1hdGguZXhwKHYgLSBtKSBmb3IgaywgdiBpbiBsb2dpdHMuaXRlbXMoKX0KICAgIHMgPSBzdW0oZS52YWx1ZXMoKSkKICAgIHJldHVybiB7azogdiAvIHMgZm9yIGssIHYgaW4gZS5pdGVtcygpfQoKCmRlZiB0b19sb2dpdHModGFibGUpOgogICAgcmV0dXJuIHtwb3M6IHtrOiBtYXRoLmxvZyhwKSBmb3IgaywgcCBpbiBkaXN0Lml0ZW1zKCl9IGZvciBwb3MsIGRpc3QgaW4gdGFibGUuaXRlbXMoKX0KCgpkZWYgcHJvYnMobG9naXRzKToKICAgIHJldHVybiB7cG9zOiBzb2Z0bWF4KGwpIGZvciBwb3MsIGwgaW4gbG9naXRzLml0ZW1zKCl9CgoKZGVmIGRyYXcoZGlzdCwgcm5nKToKICAgIHIsIGFjYyA9IHJuZy5yYW5kb20oKSwgMC4wCiAgICBmb3IgaywgcCBpbiBkaXN0Lml0ZW1zKCk6CiAgICAgICAgYWNjICs9IHAKICAgICAgICBpZiByIDwgYWNjOgogICAgICAgICAgICByZXR1cm4gawogICAgcmV0dXJuIGsKCgpkZWYgcm9sbG91dCh0YWJsZSwgcm5nKToKICAgIG9wID0gZHJhdyh0YWJsZVsib3AiXSwgcm5nKQogICAgcmV0dXJuIFsoIm9wIiwgb3ApLCAob3AsIGRyYXcodGFibGVbb3BdLCBybmcpKV0KCgpkZWYgdXBkYXRlKGxvZ2l0cywgcG9zLCB0b2tlbiwgd2VpZ2h0LCBscik6CiAgICAjIOmAieS4reivjeWFg+eahCBsb2dwcm9iIOWvueWQhCBsb2dpdCDnmoTlr7zmlbDkuLogSShrID0gdG9rZW4pIOKIkiBwKGsp44CCCiAgICBwID0gc29mdG1heChsb2dpdHNbcG9zXSkKICAgIGZvciBrIGluIGxvZ2l0c1twb3NdOgogICAgICAgIGxvZ2l0c1twb3NdW2tdICs9IGxyICogd2VpZ2h0ICogKChrID09IHRva2VuKSAtIHBba10pCgoKZGVmIHJlcG9ydChsb2dpdHMpOgogICAgcCA9IHByb2JzKGxvZ2l0cykKICAgIHN1Y2Nlc3MgPSBzdW0ocFsib3AiXVthXSAqIHBbYV1bYl0gZm9yIGEsIGIgaW4gQ09SUkVDVCkKICAgIHJldHVybiB7IlAoKykiOiBwWyJvcCJdWyIrIl0sICJQKOaUueWGmXwrKSI6IHBbIisiXVsi5pS55YaZIl0sICLnrZTlr7nnjociOiBzdWNjZXNzfQoKCmRlZiB0cmFpbihtZXRob2QsIHN0ZXBzLCBzZWVkLCBscj0wLjUpOgogICAgcm5nID0gcmFuZG9tLlJhbmRvbShzZWVkKQogICAgbG9naXRzID0gdG9fbG9naXRzKFNUVURFTlQpCiAgICB2aXNpdHMgPSAwICAjIOiuree7g+mHjOacieWHoOasoeWHuueOsOS6huKAnOW3sue7j+WGmeS6huWKoOWPt+KAneeahOWJjeaWhwogICAgZm9yIF8gaW4gcmFuZ2Uoc3RlcHMpOgogICAgICAgIGlmIG1ldGhvZCA9PSAi56a757q/6JK46aaPIjoKICAgICAgICAgICAgdHJhY2UgPSByb2xsb3V0KFRFQUNIRVIsIHJuZykKICAgICAgICAgICAgd2VpZ2h0cyA9IFsxLjAsIDEuMF0KICAgICAgICBlbHNlOgogICAgICAgICAgICB0cmFjZSA9IHJvbGxvdXQocHJvYnMobG9naXRzKSwgcm5nKQogICAgICAgICAgICBwID0gcHJvYnMobG9naXRzKQogICAgICAgICAgICB3ZWlnaHRzID0gW21hdGgubG9nKFRFQUNIRVJbcG9zXVt0b2tdKSAtIG1hdGgubG9nKHBbcG9zXVt0b2tdKSBmb3IgcG9zLCB0b2sgaW4gdHJhY2VdCiAgICAgICAgdmlzaXRzICs9IHRyYWNlWzBdWzFdID09ICIrIgogICAgICAgIGZvciAocG9zLCB0b2spLCB3IGluIHppcCh0cmFjZSwgd2VpZ2h0cyk6CiAgICAgICAgICAgIHVwZGF0ZShsb2dpdHMsIHBvcywgdG9rLCB3LCBscikKICAgIG91dCA9IHJlcG9ydChsb2dpdHMpCiAgICBvdXRbIuWKoOWPt+WJjeaWh+WHuueOsOasoeaVsCJdID0gdmlzaXRzCiAgICByZXR1cm4gb3V0CgoKZGVmIGF2ZXJhZ2UobWV0aG9kLCBzdGVwcywgc2VlZHM9MjAwMCk6CiAgICBydW5zID0gW3RyYWluKG1ldGhvZCwgc3RlcHMsIHNlZWQpIGZvciBzZWVkIGluIHJhbmdlKHNlZWRzKV0KICAgIHJldHVybiB7azogc3VtKHJba10gZm9yIHIgaW4gcnVucykgLyBzZWVkcyBmb3IgayBpbiBydW5zWzBdfQoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBzdGFydCA9IHJlcG9ydCh0b19sb2dpdHMoU1RVREVOVCkpCiAgICB0ZWFjaGVyID0gcmVwb3J0KHRvX2xvZ2l0cyhURUFDSEVSKSkKICAgIHByaW50KGYi6LW354K55a2m55SfICBQKCspPXtzdGFydFsnUCgrKSddOi4zZn0gIFAo5pS55YaZfCspPXtzdGFydFsnUCjmlLnlhpl8KyknXTouM2Z9ICDnrZTlr7nnjoc9e3N0YXJ0WyfnrZTlr7nnjocnXTouM2Z9IikKICAgIHByaW50KGYi5pWZ5biIICAgICAgUCgrKT17dGVhY2hlclsnUCgrKSddOi4zZn0gIFAo5pS55YaZfCspPXt0ZWFjaGVyWydQKOaUueWGmXwrKSddOi4zZn0gIOetlOWvueeOhz17dGVhY2hlclsn562U5a+5546HJ106LjNmfSIpCiAgICBwcmludCgiMjAwMCDkuKrpmo/mnLrnp43lrZDnmoTlubPlnYflgLwiKQogICAgcmVzdWx0cyA9IHt9CiAgICBmb3Igc3RlcHMgaW4gKDUsIDEwLCAyMCwgNDApOgogICAgICAgIGZvciBtZXRob2QgaW4gKCLnprvnur/okrjppo8iLCAi5Zyo57q/562W55Wl6JK46aaPIik6CiAgICAgICAgICAgIHIgPSBhdmVyYWdlKG1ldGhvZCwgc3RlcHMpCiAgICAgICAgICAgIHJlc3VsdHNbbWV0aG9kLCBzdGVwc10gPSByCiAgICAgICAgICAgIHByaW50KGYie3N0ZXBzOjJ9IOatpSB7bWV0aG9kOjZ9ICBQKCspPXtyWydQKCspJ106LjNmfSAgUCjmlLnlhpl8Kyk9e3JbJ1Ao5pS55YaZfCspJ106LjNmfSAgIgogICAgICAgICAgICAgICAgICBmIuetlOWvueeOhz17clsn562U5a+5546HJ106LjNmfSAg5Yqg5Y+35YmN5paH5Ye6546wIHtyWyfliqDlj7fliY3mloflh7rnjrDmrKHmlbAnXTouMWZ9IOasoSIpCiAgICAjIOemu+e6v+iSuOmmj+e7g+WIsOWKoOWPt+WJjeaWh+eahOasoeaVsOe6puetieS6jiDmraXmlbAgw5cg5pWZ5biI5YaZ5Yqg5Y+355qE5qaC546H44CCCiAgICBhc3NlcnQgYWJzKHJlc3VsdHNbIuemu+e6v+iSuOmmjyIsIDQwXVsi5Yqg5Y+35YmN5paH5Ye6546w5qyh5pWwIl0gLSA0LjApIDwgMC4zCiAgICAjIOWQjOagt+atpeaVsOS4i++8jOWcqOe6v+etlueVpeiSuOmmj+WtpuS8muWbnuWktOaUueWGmeeahOeoi+W6puabtOmrmOOAggogICAgYXNzZXJ0IHJlc3VsdHNbIuWcqOe6v+etlueVpeiSuOmmjyIsIDEwXVsiUCjmlLnlhpl8KykiXSA+IHJlc3VsdHNbIuemu+e6v+iSuOmmjyIsIDEwXVsiUCjmlLnlhpl8KykiXQo=">下载 opd_vs_sft_local.py</a><div class="python"><pre><span></span><span class="sd">&quot;&quot;&quot;第五天。同一位教师、同样的训练步数，对比离线蒸馏和在线策略蒸馏。</span>
+
+<span class="sd">运行 python -X utf8 opd_vs_sft_local.py，仅依赖标准库。</span>
+<span class="sd">苹果题被缩成两个位置，概率都是教学用的设定，不调用云服务。</span>
+
+<span class="sd">第 1 个位置选运算符：减号是对的，加号是错的。</span>
+<span class="sd">第 2 个位置看前文：</span>
+<span class="sd">  写了减号之后，选 12（对）或 8（错）；</span>
+<span class="sd">  写了加号之后，选 18（将错就错）或 改写（回头改成减号，最后得 12）。</span>
+<span class="sd">离线蒸馏：每步让教师写一条回答，学生对每个词元做交叉熵，相当于在教师示范上做 SFT。</span>
+<span class="sd">在线策略蒸馏：每步让学生写一条回答，教师给同一条回答逐词元打分，优势为 ln T − ln S。</span>
+<span class="sd">两种方法都只看一条回答、用同样的学习率，比较多个随机种子的平均结果。</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="c1"># 教师：很少写加号，万一写了，九成会回头改写。</span>
+<span class="n">TEACHER</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;op&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;−&quot;</span><span class="p">:</span> <span class="mf">0.90</span><span class="p">,</span> <span class="s2">&quot;+&quot;</span><span class="p">:</span> <span class="mf">0.10</span><span class="p">},</span>
+           <span class="s2">&quot;−&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;12&quot;</span><span class="p">:</span> <span class="mf">0.95</span><span class="p">,</span> <span class="s2">&quot;8&quot;</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">},</span>
+           <span class="s2">&quot;+&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;改写&quot;</span><span class="p">:</span> <span class="mf">0.90</span><span class="p">,</span> <span class="s2">&quot;18&quot;</span><span class="p">:</span> <span class="mf">0.10</span><span class="p">}}</span>
+<span class="c1"># 学生起点：六成写加号，写了加号以后几乎不会回头。</span>
+<span class="n">STUDENT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;op&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;−&quot;</span><span class="p">:</span> <span class="mf">0.40</span><span class="p">,</span> <span class="s2">&quot;+&quot;</span><span class="p">:</span> <span class="mf">0.60</span><span class="p">},</span>
+           <span class="s2">&quot;−&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;12&quot;</span><span class="p">:</span> <span class="mf">0.70</span><span class="p">,</span> <span class="s2">&quot;8&quot;</span><span class="p">:</span> <span class="mf">0.30</span><span class="p">},</span>
+           <span class="s2">&quot;+&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;改写&quot;</span><span class="p">:</span> <span class="mf">0.10</span><span class="p">,</span> <span class="s2">&quot;18&quot;</span><span class="p">:</span> <span class="mf">0.90</span><span class="p">}}</span>
+<span class="n">CORRECT</span> <span class="o">=</span> <span class="p">{(</span><span class="s2">&quot;−&quot;</span><span class="p">,</span> <span class="s2">&quot;12&quot;</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;+&quot;</span><span class="p">,</span> <span class="s2">&quot;改写&quot;</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">softmax</span><span class="p">(</span><span class="n">logits</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">logits</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">v</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">logits</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="o">/</span> <span class="n">s</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">e</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">to_logits</span><span class="p">(</span><span class="n">table</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">pos</span><span class="p">:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">dist</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span> <span class="k">for</span> <span class="n">pos</span><span class="p">,</span> <span class="n">dist</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">probs</span><span class="p">(</span><span class="n">logits</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">pos</span><span class="p">:</span> <span class="n">softmax</span><span class="p">(</span><span class="n">l</span><span class="p">)</span> <span class="k">for</span> <span class="n">pos</span><span class="p">,</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">logits</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="n">dist</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="n">r</span><span class="p">,</span> <span class="n">acc</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(),</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">dist</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">acc</span> <span class="o">+=</span> <span class="n">p</span>
+        <span class="k">if</span> <span class="n">r</span> <span class="o">&lt;</span> <span class="n">acc</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">k</span>
+    <span class="k">return</span> <span class="n">k</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rollout</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="n">op</span> <span class="o">=</span> <span class="n">draw</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="s2">&quot;op&quot;</span><span class="p">],</span> <span class="n">rng</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="s2">&quot;op&quot;</span><span class="p">,</span> <span class="n">op</span><span class="p">),</span> <span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">draw</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="n">op</span><span class="p">],</span> <span class="n">rng</span><span class="p">))]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">lr</span><span class="p">):</span>
+    <span class="c1"># 选中词元的 logprob 对各 logit 的导数为 I(k = token) − p(k)。</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">softmax</span><span class="p">(</span><span class="n">logits</span><span class="p">[</span><span class="n">pos</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">logits</span><span class="p">[</span><span class="n">pos</span><span class="p">]:</span>
+        <span class="n">logits</span><span class="p">[</span><span class="n">pos</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">+=</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">weight</span> <span class="o">*</span> <span class="p">((</span><span class="n">k</span> <span class="o">==</span> <span class="n">token</span><span class="p">)</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">logits</span><span class="p">):</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">probs</span><span class="p">(</span><span class="n">logits</span><span class="p">)</span>
+    <span class="n">success</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">&quot;op&quot;</span><span class="p">][</span><span class="n">a</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="n">a</span><span class="p">][</span><span class="n">b</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">CORRECT</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;P(+)&quot;</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;op&quot;</span><span class="p">][</span><span class="s2">&quot;+&quot;</span><span class="p">],</span> <span class="s2">&quot;P(改写|+)&quot;</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;+&quot;</span><span class="p">][</span><span class="s2">&quot;改写&quot;</span><span class="p">],</span> <span class="s2">&quot;答对率&quot;</span><span class="p">:</span> <span class="n">success</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">logits</span> <span class="o">=</span> <span class="n">to_logits</span><span class="p">(</span><span class="n">STUDENT</span><span class="p">)</span>
+    <span class="n">visits</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># 训练里有几次出现了“已经写了加号”的前文</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;离线蒸馏&quot;</span><span class="p">:</span>
+            <span class="n">trace</span> <span class="o">=</span> <span class="n">rollout</span><span class="p">(</span><span class="n">TEACHER</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+            <span class="n">weights</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">trace</span> <span class="o">=</span> <span class="n">rollout</span><span class="p">(</span><span class="n">probs</span><span class="p">(</span><span class="n">logits</span><span class="p">),</span> <span class="n">rng</span><span class="p">)</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">probs</span><span class="p">(</span><span class="n">logits</span><span class="p">)</span>
+            <span class="n">weights</span> <span class="o">=</span> <span class="p">[</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">TEACHER</span><span class="p">[</span><span class="n">pos</span><span class="p">][</span><span class="n">tok</span><span class="p">])</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">pos</span><span class="p">][</span><span class="n">tok</span><span class="p">])</span> <span class="k">for</span> <span class="n">pos</span><span class="p">,</span> <span class="n">tok</span> <span class="ow">in</span> <span class="n">trace</span><span class="p">]</span>
+        <span class="n">visits</span> <span class="o">+=</span> <span class="n">trace</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;+&quot;</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">tok</span><span class="p">),</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">trace</span><span class="p">,</span> <span class="n">weights</span><span class="p">):</span>
+            <span class="n">update</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">pos</span><span class="p">,</span> <span class="n">tok</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">lr</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">report</span><span class="p">(</span><span class="n">logits</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">&quot;加号前文出现次数&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">visits</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">seeds</span><span class="o">=</span><span class="mi">2000</span><span class="p">):</span>
+    <span class="n">runs</span> <span class="o">=</span> <span class="p">[</span><span class="n">train</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span> <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">seeds</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">runs</span><span class="p">)</span> <span class="o">/</span> <span class="n">seeds</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">runs</span><span class="p">[</span><span class="mi">0</span><span class="p">]}</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">report</span><span class="p">(</span><span class="n">to_logits</span><span class="p">(</span><span class="n">STUDENT</span><span class="p">))</span>
+    <span class="n">teacher</span> <span class="o">=</span> <span class="n">report</span><span class="p">(</span><span class="n">to_logits</span><span class="p">(</span><span class="n">TEACHER</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;起点学生  P(+)=</span><span class="si">{</span><span class="n">start</span><span class="p">[</span><span class="s1">&#39;P(+)&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  P(改写|+)=</span><span class="si">{</span><span class="n">start</span><span class="p">[</span><span class="s1">&#39;P(改写|+)&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  答对率=</span><span class="si">{</span><span class="n">start</span><span class="p">[</span><span class="s1">&#39;答对率&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;教师      P(+)=</span><span class="si">{</span><span class="n">teacher</span><span class="p">[</span><span class="s1">&#39;P(+)&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  P(改写|+)=</span><span class="si">{</span><span class="n">teacher</span><span class="p">[</span><span class="s1">&#39;P(改写|+)&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  答对率=</span><span class="si">{</span><span class="n">teacher</span><span class="p">[</span><span class="s1">&#39;答对率&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2000 个随机种子的平均值&quot;</span><span class="p">)</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">steps</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;离线蒸馏&quot;</span><span class="p">,</span> <span class="s2">&quot;在线策略蒸馏&quot;</span><span class="p">):</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">average</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">steps</span><span class="p">)</span>
+            <span class="n">results</span><span class="p">[</span><span class="n">method</span><span class="p">,</span> <span class="n">steps</span><span class="p">]</span> <span class="o">=</span> <span class="n">r</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">steps</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2"> 步 </span><span class="si">{</span><span class="n">method</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2">  P(+)=</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;P(+)&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  P(改写|+)=</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;P(改写|+)&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  &quot;</span>
+                  <span class="sa">f</span><span class="s2">&quot;答对率=</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;答对率&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  加号前文出现 </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;加号前文出现次数&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> 次&quot;</span><span class="p">)</span>
+    <span class="c1"># 离线蒸馏练到加号前文的次数约等于 步数 × 教师写加号的概率。</span>
+    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;离线蒸馏&quot;</span><span class="p">,</span> <span class="mi">40</span><span class="p">][</span><span class="s2">&quot;加号前文出现次数&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="mf">4.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.3</span>
+    <span class="c1"># 同样步数下，在线策略蒸馏学会回头改写的程度更高。</span>
+    <span class="k">assert</span> <span class="n">results</span><span class="p">[</span><span class="s2">&quot;在线策略蒸馏&quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">][</span><span class="s2">&quot;P(改写|+)&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">results</span><span class="p">[</span><span class="s2">&quot;离线蒸馏&quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">][</span><span class="s2">&quot;P(改写|+)&quot;</span><span class="p">]</span>
+</pre></div>
+</details>
+<h3 id="opd-run-3">3. 比较 OPD 和其他方法前，要固定什么？</h3>
+<p>写完这个小实验，我列了一张检查表。比较两种训练方法时，下面几项都要相同，或者写清楚差在哪。</p>
+<ol>
+<li><strong>同一个起点。</strong> 学生从同一份权重开始，用同一个随机种子。</li>
+<li><strong>同一套评测。</strong> 留出题、提示词、温度、输出长度上限和判分规则都相同。解析不出选项的回答要单独计数。</li>
+<li><strong>可比的预算。</strong> 写明各方法用了多少条回答、多少个词元、请了教师多少次。</li>
+<li><strong>不止一次运行。</strong> 题量有限时，几个百分点的差距可能只是抽样波动。</li>
+</ol>
+<p>课程的 06 节正好是一次多方法比较，我就用这张表去读它。</p>
+<h2 id="medopd">06 Medical OPD</h2>
+<p class="lead"><strong>医疗能力学进去了，通用能力怎样不丢？</strong></p>
+<p><a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/medical-opd/">课程作者</a>用 Qwen3.5-4B 做中文医疗增强。医疗能力看 MedQA-zh 四选一的 600 道题，通用能力看 C-Eval 中 8 个非医疗科目的 300 道题。两套评测都不进入训练。</p>
+<h3 id="medopd-sft">1. 医疗题多答对了，通用题为什么少答对 37 道？</h3>
+<p>作者先在中文 <code>medical-o1-reasoning-SFT</code> 上做了三轮 SFT。脚本把推理过程和最终回答拼成一段，题目部分权重为 0，回答部分权重为 1，和 04 节 Jev 的带掩码 SFT 是同一类做法。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>检查点</th>
+<th style="text-align:right">MedQA-zh（600 题）</th>
+<th style="text-align:right">C-Eval non-med（300 题）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4B Base</td>
+<td style="text-align:right">72.17% <code>433</code></td>
+<td style="text-align:right">81.67% <code>245</code></td>
+</tr>
+<tr>
+<td>Medical SFT 第 1 轮</td>
+<td style="text-align:right">77.67% <code>466</code></td>
+<td style="text-align:right">71.67% <code>215</code></td>
+</tr>
+<tr>
+<td>Medical SFT 第 2 轮</td>
+<td style="text-align:right">79.17% <code>475</code></td>
+<td style="text-align:right">69.33% <code>208</code></td>
+</tr>
+<tr>
+<td>Medical SFT 第 3 轮</td>
+<td style="text-align:right">79.00% <code>474</code></td>
+<td style="text-align:right">69.33% <code>208</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>第一轮就把通用题打掉了 30 道，后两轮医疗分数几乎没动。<strong>领域分数的提升，换来了通用能力的明显下降。</strong> 课程没有分析原因。我的理解是示范数据全是医疗问答，参数整体被推向了这种答法。这一点还没验证。</p>
+<p>作者没有直接部署这个模型，而是把第 3 轮的权重冻结下来，当作<strong>医疗教师</strong>。下面两种方案都让一个新学生从原始 4B 开始学，所以学生不会继承 SFT 时丢掉的通用能力。</p>
+<h3 id="medopd-data">2. 三类数据各自管什么？</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>用途</th>
+<th>训练时读哪些字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medical-o1-reasoning-SFT 中文版</td>
+<td>训练医疗教师；作为医疗 OPD 的题库</td>
+<td>SFT 读题目、推理和回答；OPD 只读题目</td>
+</tr>
+<tr>
+<td>MedQA-zh 四选一</td>
+<td>只用于评测医疗能力</td>
+<td>不参与训练</td>
+</tr>
+<tr>
+<td>C-Eval 8 个非医疗科目</td>
+<td>80% 给锚点阶段当题库，其余抽 300 道评测</td>
+<td>训练只读题目和选项，不读答案</td>
+</tr>
+</tbody>
+</table></div>
+<p>两种 OPD 都只给学生题目。训练信号来自教师的分布，不来自数据集答案。<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/medical-opd/04-ceval-opd-async.py#L534">锚点训练脚本</a>启动时会打印一句，确认没有读取 <code>answer_idx</code>。</p>
+<p><strong>读结果前，我注意到一个边界。</strong> <a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/medical-opd/00-download-dataset.py#L363-L373">数据脚本</a>先把 8 个科目的题混在一起打乱，再按题目切分。训练用的题和评测用的题来自同样的科目，只是题目不同。所以“C-Eval 回升”说明的是这 8 个科目上的表现，不能直接推广到所有通用能力。</p>
+<h3 id="medopd-sar">3. SAR-OPD：先学医疗，再请原模型把通用能力拉回来</h3>
+<p>作者把第一种方案叫 SAR-OPD，意思是分阶段的锚点恢复。“锚点”就是原始的 4B 模型，用它代表学生原来的通用能力。</p>
+<pre><code class="language-text">第 1 阶段  Qwen3.5-4B ──医疗 SFT──▶ 医疗教师（冻结）
+第 2 阶段  新学生 ──医疗教师 OPD，300 步──▶ Medical OPD 学生
+第 3 阶段  Medical OPD 学生 ──原始 4B 作教师 OPD，300 步──▶ SAR-OPD 学生
+</code></pre>
+<p>第 2 阶段每步 4 道题、每题 4 条回答，回答最长 2048 个词元，学习率 <code>4e-5</code>。第 3 阶段换用 C-Eval 的题，教师换成原始 4B，学习率降到 <code>5e-6</code>。作者说降学习率是为了不把刚学会的医疗能力冲掉。两个阶段都用 <code>ppo</code> 损失，第 05 节的 DeepMath 示例默认用 <code>importance_sampling</code>。</p>
+<p><strong>两种权重路径不能混用。</strong> 医疗教师要用 SFT 保存的 <code>sampler_weights</code>，只能拿来采样和评分。第 3 阶段要接着训练学生，必须从 <code>training_states</code> 恢复，里面还有优化器状态。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>阶段 / 检查点</th>
+<th style="text-align:right">MedQA-zh</th>
+<th style="text-align:right">C-Eval non-med</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4B Base</td>
+<td style="text-align:right">72.17%</td>
+<td style="text-align:right">81.67%</td>
+</tr>
+<tr>
+<td>Medical OPD 300 步</td>
+<td style="text-align:right">80.00%</td>
+<td style="text-align:right">73.00%</td>
+</tr>
+<tr>
+<td>锚点阶段 50 步</td>
+<td style="text-align:right">84.17%</td>
+<td style="text-align:right">76.67%</td>
+</tr>
+<tr>
+<td>锚点阶段 150 步</td>
+<td style="text-align:right">83.00%</td>
+<td style="text-align:right">80.33%</td>
+</tr>
+<tr>
+<td>锚点阶段 200 步</td>
+<td style="text-align:right">82.17%</td>
+<td style="text-align:right">83.67%</td>
+</tr>
+<tr>
+<td><strong>锚点阶段 300 步</strong></td>
+<td style="text-align:right"><strong>84.33%</strong></td>
+<td style="text-align:right"><strong>84.67%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>完整表格每 50 步一行，见<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/medical-opd/readme.md#L398-L410">课程原文</a>。</p>
+<p><strong>医疗 OPD 和医疗 SFT 的医疗分数接近，通用分数略高。</strong> Medical OPD 300 步对比 SFT 第 3 轮，医疗 80.00% 对 79.00%，通用 73.00% 对 69.33%。两者的训练量和学习率都不同，这一行不能算严格对照。</p>
+<p><strong>最让我意外的是锚点阶段。</strong> 这一阶段没有出现医疗题，教师也是原始 4B，MedQA 却在 50 步内从 80.00% 升到 84.17%。作者也说这只是这一次的结果。我想到一种可能：<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/medical-opd/01-eval-medical.py#L237-L238">评测脚本</a>把解析不出选项的回答算作答错，MedQA 的输出上限只有 1024 个词元。如果锚点阶段让回答变短、格式更规整，分数也会上升。课程没公开每个检查点的无效回答数，这个猜测还要核对。</p>
+<h3 id="medopd-idt">4. IDT-OPD：两位老师轮流上课</h3>
+<p>第二种方案叫 IDT-OPD，意思是交替双教师。学生只有一个，也从原始 4B 开始，一条训练循环跑到底。全局步数为偶数时用医疗题和医疗教师，奇数时用 C-Eval 题和原始 4B。两种步共用同一份 LoRA 和同一份 Adam 优化器状态，学习率为 <code>1e-5</code>。</p>
+<pre><code class="language-python">task = schedule[step % len(schedule)]   # (&quot;medical&quot;, &quot;ceval&quot;)
+teacher_client = medical_teacher if task == &quot;medical&quot; else base_teacher
+</code></pre>
+<p><strong>读步数时要换算。</strong> 全局第 200 步，医疗和通用各更新了 100 次，记作 M100 + C100。脚本给两类任务各记一个进度，交替时不会跳过一半题目。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th style="text-align:right">全局步数</th>
+<th>任务进度</th>
+<th style="text-align:right">MedQA-zh</th>
+<th style="text-align:right">C-Eval non-med</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">100</td>
+<td>M50 + C50</td>
+<td style="text-align:right">79.17%</td>
+<td style="text-align:right">81.67%</td>
+</tr>
+<tr>
+<td style="text-align:right">200</td>
+<td>M100 + C100</td>
+<td style="text-align:right">76.50%</td>
+<td style="text-align:right"><strong>86.00%</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">300</td>
+<td>M150 + C150</td>
+<td style="text-align:right">76.33%</td>
+<td style="text-align:right">84.33%</td>
+</tr>
+<tr>
+<td style="text-align:right">400</td>
+<td>M200 + C200</td>
+<td style="text-align:right">75.17%</td>
+<td style="text-align:right">81.33%</td>
+</tr>
+<tr>
+<td style="text-align:right">600</td>
+<td>M300 + C300</td>
+<td style="text-align:right">75.00%</td>
+<td style="text-align:right">82.00%</td>
+</tr>
+</tbody>
+</table></div>
+<p>100 步时更偏医疗，200 步时通用分数最高。再往后两项都没有继续提高。<strong>最后一步不是最好的一步。</strong> 固定 1:1 轮流不会自己停在一个越来越好的平衡点。用这种方案，必须定期保存、定期评测，再挑检查点。</p>
+<h3 id="medopd-error">5. 哪些差距超过了随机误差？</h3>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 580" style="width:100%;height:auto" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" role="img" aria-labelledby="t d"><title id="t">06 Medical OPD 各检查点的医疗与通用准确率</title><desc id="d">横轴 C-Eval non-med（300 题），纵轴 MedQA-zh（600 题）。SAR-OPD 从 Medical OPD 300 步出发，终点 84.67%/84.33%；IDT-OPD 的 200 步达到 86.00%/76.50%。</desc>
+<rect width="880" height="580" fill="#ffffff"/>
+<line x1="78.0" y1="70" x2="78.0" y2="488" stroke="#e6e6e6"/>
+<text x="78.0" y="510" font-size="13" fill="#666666" text-anchor="middle">66%</text>
+<line x1="205.0" y1="70" x2="205.0" y2="488" stroke="#e6e6e6"/>
+<text x="205.0" y="510" font-size="13" fill="#666666" text-anchor="middle">70%</text>
+<line x1="332.0" y1="70" x2="332.0" y2="488" stroke="#e6e6e6"/>
+<text x="332.0" y="510" font-size="13" fill="#666666" text-anchor="middle">74%</text>
+<line x1="459.0" y1="70" x2="459.0" y2="488" stroke="#e6e6e6"/>
+<text x="459.0" y="510" font-size="13" fill="#666666" text-anchor="middle">78%</text>
+<line x1="586.0" y1="70" x2="586.0" y2="488" stroke="#e6e6e6"/>
+<text x="586.0" y="510" font-size="13" fill="#666666" text-anchor="middle">82%</text>
+<line x1="713.0" y1="70" x2="713.0" y2="488" stroke="#e6e6e6"/>
+<text x="713.0" y="510" font-size="13" fill="#666666" text-anchor="middle">86%</text>
+<line x1="840.0" y1="70" x2="840.0" y2="488" stroke="#e6e6e6"/>
+<text x="840.0" y="510" font-size="13" fill="#666666" text-anchor="middle">90%</text>
+<line x1="78" y1="488.0" x2="840" y2="488.0" stroke="#e6e6e6"/>
+<text x="68" y="492.0" font-size="13" fill="#666666" text-anchor="end">70%</text>
+<line x1="78" y1="441.6" x2="840" y2="441.6" stroke="#e6e6e6"/>
+<text x="68" y="445.6" font-size="13" fill="#666666" text-anchor="end">72%</text>
+<line x1="78" y1="395.1" x2="840" y2="395.1" stroke="#e6e6e6"/>
+<text x="68" y="399.1" font-size="13" fill="#666666" text-anchor="end">74%</text>
+<line x1="78" y1="348.7" x2="840" y2="348.7" stroke="#e6e6e6"/>
+<text x="68" y="352.7" font-size="13" fill="#666666" text-anchor="end">76%</text>
+<line x1="78" y1="302.2" x2="840" y2="302.2" stroke="#e6e6e6"/>
+<text x="68" y="306.2" font-size="13" fill="#666666" text-anchor="end">78%</text>
+<line x1="78" y1="255.8" x2="840" y2="255.8" stroke="#e6e6e6"/>
+<text x="68" y="259.8" font-size="13" fill="#666666" text-anchor="end">80%</text>
+<line x1="78" y1="209.3" x2="840" y2="209.3" stroke="#e6e6e6"/>
+<text x="68" y="213.3" font-size="13" fill="#666666" text-anchor="end">82%</text>
+<line x1="78" y1="162.9" x2="840" y2="162.9" stroke="#e6e6e6"/>
+<text x="68" y="166.9" font-size="13" fill="#666666" text-anchor="end">84%</text>
+<line x1="78" y1="116.4" x2="840" y2="116.4" stroke="#e6e6e6"/>
+<text x="68" y="120.4" font-size="13" fill="#666666" text-anchor="end">86%</text>
+<line x1="78" y1="70.0" x2="840" y2="70.0" stroke="#e6e6e6"/>
+<text x="68" y="74.0" font-size="13" fill="#666666" text-anchor="end">88%</text>
+<text x="459.0" y="536" font-size="14" fill="#191919" text-anchor="middle">通用能力 · C-Eval non-med 准确率（300 题）</text>
+<text transform="translate(22 279.0) rotate(-90)" font-size="14" fill="#191919" text-anchor="middle">医疗能力 · MedQA-zh 准确率（600 题）</text>
+<line x1="575.5" y1="70" x2="575.5" y2="488" stroke="#666666" stroke-dasharray="4 4"/>
+<line x1="78" y1="437.6" x2="840" y2="437.6" stroke="#666666" stroke-dasharray="4 4"/>
+<text x="581.5" y="84" font-size="12" fill="#666666">Base 的 C-Eval</text>
+<text x="836" y="431.6" font-size="12" fill="#666666" text-anchor="end">Base 的 MedQA</text>
+<line x1="436.5" y1="437.6" x2="714.5" y2="437.6" stroke="#666666" stroke-opacity=".45" stroke-width="2"/>
+<line x1="575.5" y1="520.9" x2="575.5" y2="354.3" stroke="#666666" stroke-opacity=".45" stroke-width="2"/>
+<line x1="541.3" y1="155.2" x2="800.2" y2="155.2" stroke="#257de0" stroke-opacity=".45" stroke-width="2"/>
+<line x1="670.8" y1="222.8" x2="670.8" y2="87.7" stroke="#257de0" stroke-opacity=".45" stroke-width="2"/>
+<line x1="588.3" y1="337.1" x2="837.7" y2="337.1" stroke="#f47230" stroke-opacity=".45" stroke-width="2"/>
+<line x1="713.0" y1="415.8" x2="713.0" y2="258.3" stroke="#f47230" stroke-opacity=".45" stroke-width="2"/>
+<path d="M300.2,255.8 L416.8,158.9 L501.2,197.7 L533.0,186.1 L639.0,205.4 L607.3,178.4 L670.8,155.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-opacity=".7"/>
+<path d="M575.5,275.1 L713.0,337.1 L660.0,341.0 L564.7,367.9 L639.0,364.2 L586.0,371.9" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-opacity=".7"/>
+<circle cx="575.5" cy="437.6" r="5.5" fill="#666666" stroke="#ffffff" stroke-width="2"><title>4B Base：C-Eval 81.67% · MedQA 72.17%</title></circle>
+<circle cx="258.0" cy="309.9" r="5.5" fill="#666666" stroke="#ffffff" stroke-width="2"><title>SFT e1：C-Eval 71.67% · MedQA 77.67%</title></circle>
+<circle cx="183.7" cy="275.1" r="5.5" fill="#666666" stroke="#ffffff" stroke-width="2"><title>SFT e2：C-Eval 69.33% · MedQA 79.17%</title></circle>
+<circle cx="183.7" cy="279.0" r="5.5" fill="#666666" stroke="#ffffff" stroke-width="2"><title>SFT e3（医疗教师）：C-Eval 69.33% · MedQA 79.00%</title></circle>
+<circle cx="300.2" cy="255.8" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Medical OPD 300：C-Eval 73.00% · MedQA 80.00%</title></circle>
+<circle cx="416.8" cy="158.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>锚点 50：C-Eval 76.67% · MedQA 84.17%</title></circle>
+<circle cx="501.2" cy="197.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>100：C-Eval 79.33% · MedQA 82.50%</title></circle>
+<circle cx="533.0" cy="186.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>150：C-Eval 80.33% · MedQA 83.00%</title></circle>
+<circle cx="639.0" cy="205.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>200：C-Eval 83.67% · MedQA 82.17%</title></circle>
+<circle cx="607.3" cy="178.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>250：C-Eval 82.67% · MedQA 83.33%</title></circle>
+<circle cx="670.8" cy="155.2" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SAR 300：C-Eval 84.67% · MedQA 84.33%</title></circle>
+<circle cx="575.5" cy="275.1" r="6.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>IDT 100：C-Eval 81.67% · MedQA 79.17%</title></circle>
+<circle cx="713.0" cy="337.1" r="6.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>IDT 200：C-Eval 86.00% · MedQA 76.50%</title></circle>
+<circle cx="660.0" cy="341.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>300：C-Eval 84.33% · MedQA 76.33%</title></circle>
+<circle cx="564.7" cy="367.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>400：C-Eval 81.33% · MedQA 75.17%</title></circle>
+<circle cx="639.0" cy="364.2" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>500：C-Eval 83.67% · MedQA 75.33%</title></circle>
+<circle cx="586.0" cy="371.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>IDT 600：C-Eval 82.00% · MedQA 75.00%</title></circle>
+<text x="567.5" y="455.6" font-size="13" fill="#191919" text-anchor="end">4B Base</text>
+<text x="258.0" y="331.9" font-size="13" fill="#191919" text-anchor="middle">Medical SFT 第 1–3 轮</text>
+<text x="310.2" y="273.8" font-size="13" fill="#191919" text-anchor="start">Medical OPD 300 步</text>
+<text x="680.8" y="145.2" font-size="13" fill="#191919" text-anchor="start">SAR-OPD 300 步</text>
+<text x="565.5" y="269.1" font-size="13" fill="#191919" text-anchor="end">IDT 100 步</text>
+<text x="723.0" y="355.1" font-size="13" fill="#191919" text-anchor="start">IDT 200 步</text>
+<text x="576.0" y="387.9" font-size="13" fill="#191919" text-anchor="end">IDT 600 步</text>
+<circle cx="84" cy="34" r="5.5" fill="#666666"/>
+<text x="96" y="39" font-size="13" fill="#191919">Base 与 Medical SFT</text>
+<circle cx="259.4" cy="34" r="5.5" fill="#257de0"/>
+<text x="271.4" y="39" font-size="13" fill="#191919">SAR-OPD（Medical OPD 300 步 → 锚点 50…300 步）</text>
+<circle cx="633.8" cy="34" r="5.5" fill="#f47230"/>
+<text x="645.8" y="39" font-size="13" fill="#191919">IDT-OPD（100…600 步）</text>
+<text x="840" y="572" font-size="11.5" fill="#666666" text-anchor="end">十字线：95% 区间（二项正态近似）。数据：Datawhale 课程 06 Medical OPD 评测表</text>
+</svg><figcaption>图 14。06 Medical OPD 各检查点的医疗与通用准确率，十字线为 95% 区间</figcaption></figure>
+<p>图里越往右上越好。蓝线是 SAR-OPD，先往上走（学医疗），再往右走（找回通用）。橙线是 IDT-OPD，先到右边，再慢慢往左下回落。</p>
+<p>一个评测集只有几百道题，准确率本身会有抽样波动。我按二项分布粗估了标准误。300 道题、准确率 80% 左右时，标准误约 2.3 个百分点；600 道题时约 1.6 个百分点。下表把两次结果当作独立样本，算差值除以差值的标准误，记作 z。绝对值超过 2，才算比较可信。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>比较</th>
+<th style="text-align:right">差值</th>
+<th style="text-align:right">相差题数</th>
+<th style="text-align:right">z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SFT 第 3 轮 vs Base，C-Eval</td>
+<td style="text-align:right">−12.33</td>
+<td style="text-align:right">−37</td>
+<td style="text-align:right">−3.55</td>
+</tr>
+<tr>
+<td>SAR-OPD 300 步 vs Base，MedQA</td>
+<td style="text-align:right">+12.17</td>
+<td style="text-align:right">+73</td>
+<td style="text-align:right">5.16</td>
+</tr>
+<tr>
+<td>SAR-OPD 300 步 vs Medical OPD 300 步，MedQA</td>
+<td style="text-align:right">+4.33</td>
+<td style="text-align:right">+26</td>
+<td style="text-align:right">1.96</td>
+</tr>
+<tr>
+<td>Medical OPD vs SFT 第 3 轮，C-Eval</td>
+<td style="text-align:right">+3.67</td>
+<td style="text-align:right">+11</td>
+<td style="text-align:right">0.99</td>
+</tr>
+<tr>
+<td>SAR-OPD 300 步 vs Base，C-Eval</td>
+<td style="text-align:right">+3.00</td>
+<td style="text-align:right">+9</td>
+<td style="text-align:right">0.98</td>
+</tr>
+<tr>
+<td>IDT 200 步 vs SAR-OPD 300 步，C-Eval</td>
+<td style="text-align:right">+1.33</td>
+<td style="text-align:right">+4</td>
+<td style="text-align:right">0.46</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>站得住的结论有两条。</strong> 医疗 SFT 确实伤了这 8 个科目的成绩，SAR-OPD 确实提高了医疗成绩。“OPD 比 SFT 少遗忘”“SAR-OPD 的通用能力超过 Base”“IDT 的通用能力比 SAR 好”这几条差距都在误差以内。在这一次评测里，只能说 SAR-OPD 基本保住了通用能力。</p>
+<p>同一批题上的配对检验通常会更灵敏。评测脚本保存了逐题结果，拿两个检查点的逐题对错做 McNemar 检验，就能算得更准。除了随机误差，还有三个因素混在里面。</p>
+<ul>
+<li><strong>学习率不同。</strong> 三段 OPD 分别用 <code>4e-5</code>、<code>5e-6</code> 和 <code>1e-5</code>，方案差异不能全算在“分阶段”还是“交替”上。</li>
+<li><strong>训练量不同。</strong> SFT 跑了三轮完整数据，医疗 OPD 跑了 300 步、每步 16 条回答。</li>
+<li><strong>只跑了一次。</strong> 每套方案只有一条训练轨迹，没有多个随机种子。</li>
+</ul>
+<p>作者在原文里也列出了这些边界。他还提醒，MedQA 和 C-Eval 都是选择题，<strong>分数高不等于可以用于临床诊断</strong>。</p>
+<details>
+<summary>复现顺序与花费</summary>
+<p>根据 <a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/medical-opd/start.md">06 快速启动</a>整理，在课程仓库根目录运行。评测脚本走 TRIO 的 OpenAI 兼容接口，要先把 <code>.env.example</code> 复制成 <code>.env</code> 并填入密钥，这个文件不要提交。</p>
+<pre><code class="language-powershell">uv run python experiments/medical-opd/00-download-dataset.py
+uv run python experiments/medical-opd/02-medical-sft.py --num-epochs 3 --batch-size 16 --max-length 2048 --swanlab-mode online
+uv run python experiments/medical-opd/03-medical-opd-async.py --teacher-model-path '&lt;SFT 第 3 轮的 sampler_weights&gt;' --steps 300 --batch-size 4 --group-size 4 --sample-size 0 --max-tokens 2048 --learning-rate 4e-5 --save-every-steps 300 --swanlab-mode online
+uv run python experiments/medical-opd/04-ceval-opd-async.py --student-state-path '&lt;Medical OPD 的 training_states&gt;' --steps 300 --batch-size 4 --group-size 4 --sample-size 0 --max-tokens 2048 --learning-rate 5e-6 --save-every-steps 50 --swanlab-mode online
+uv run python experiments/medical-opd/01-eval-medical.py --model '&lt;要评测的 sampler_weights&gt;' --max-tokens 1024 --concurrency 16
+uv run python experiments/medical-opd/01-eval-ceval.py --model '&lt;要评测的 sampler_weights&gt;' --max-tokens 8192 --concurrency 16
+</code></pre>
+<p>IDT-OPD 改跑 <code>05-interleaved-multi-teacher-opd.py</code>，传入医疗教师路径、<code>--steps 600</code> 和 <code>--learning-rate 1e-5</code>。想试 2:1 偏向医疗，就把 <code>--medical-steps-per-cycle</code> 改成 2，保存间隔取 3 的倍数，保证每次都在一个完整周期后保存。</p>
+<p>作者说全部实验花了约 500 元，只复现主线约 200 元以内。数据下载脚本支持 <code>--medical-sft-sample-size 100</code> 等参数，可以先用小数据检查流程。</p>
+</details>
+<h3 id="medopd-summary">06 节学习小结</h3>
+<ol>
+<li><strong>教师可以代表一种能力。</strong> 医疗 SFT 模型教医疗，原始 4B 教通用，同一个学生可以先后或轮流向它们学。</li>
+<li><strong>领域分数要和通用分数一起看。</strong> 只看 MedQA，会以为 SFT 第 3 轮比原模型好了 7 个百分点，看不到 C-Eval 掉了 12 个百分点。</li>
+<li><strong>多教师训练要按检查点挑结果。</strong> IDT-OPD 的最好结果出现在中途，最后一步反而退步。</li>
+<li><strong>几百道题的评测，差几道题不算数。</strong> 先估算误差，再下结论。</li>
+</ol>
+<h2 id="day5-review">第五天总结</h2>
+<h3 id="day5-feel">学习感受</h3>
+<p>通过实战，我理解了 OPD 的流程：学生先在自己生成的轨迹上作答，老师对每个词元打分，再用反向 KL 更新学生。它比 SFT 背答案更柔和，能缓解训练和推理时的分布偏移。不过 KL 下降不等于正确率提升。</p>
+<h3 id="day5-quick">知识点速览</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>今天的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPD 比抄示范强在哪？</td>
+<td>学生在自己常犯错的前文上得到反馈；学生不再犯的错，练得也少</td>
+</tr>
+<tr>
+<td>OPD 一步的额外开销</td>
+<td>每条学生回答都要请教师做一次前向计算，示范不能提前准备</td>
+</tr>
+<tr>
+<td>SFT 的代价</td>
+<td>医疗 SFT 让 C-Eval 少答对 37 道，超出了随机误差</td>
+</tr>
+<tr>
+<td>SAR-OPD</td>
+<td>先跟医疗教师学，再跟原始模型学，用小学习率找回通用能力</td>
+</tr>
+<tr>
+<td>IDT-OPD</td>
+<td>两位教师按步轮流上课，要靠中途保存和评测挑检查点</td>
+</tr>
+<tr>
+<td>读评测表</td>
+<td>300 道题的标准误约 2 个百分点，差 4 道题不能说明谁更好</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="day5-quiz">自测</h3>
+<ol>
+<li>在两个位置的小实验里，训练到第 40 步时，两种方法写加号的概率都是 10.1%。为什么在线蒸馏学会改写的程度仍然更高，差距却比第 10 步小？</li>
+<li>IDT-OPD 第 200 步的 C-Eval 是 86.00%，SAR-OPD 第 300 步是 84.67%。能说 IDT 更好地保住了通用能力吗？</li>
+</ol>
+<details>
+<summary>展开答案</summary>
+<ol>
+<li>前几步学生还常写加号，在线蒸馏每次都能在“已经写了加号”的前文上收到教师的改写信号，平均练到 5.9 次，离线蒸馏只有 4 次。学生不再写加号以后，在线蒸馏也很少练到这个前文。两者练到的次数越来越接近，差距就缩小了。</li>
+<li>不能。两者只差 4 道题，按独立样本粗估 z 约为 0.46，远在误差以内。两套方案的学习率也不同。要下结论，至少要用逐题结果做配对检验，再多跑几个随机种子。</li>
+</ol>
 </details>
 </main></div>
 <script>

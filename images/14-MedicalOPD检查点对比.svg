@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 580" width="880" height="580" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" role="img" aria-labelledby="t d"><title id="t">06 Medical OPD 各检查点的医疗与通用准确率</title><desc id="d">横轴 C-Eval non-med（300 题），纵轴 MedQA-zh（600 题）。SAR-OPD 从 Medical OPD 300 步出发，终点 84.67%/84.33%；IDT-OPD 的 200 步达到 86.00%/76.50%。</desc>
+<rect width="880" height="580" fill="#ffffff"/>
+<line x1="78.0" y1="70" x2="78.0" y2="488" stroke="#e6e6e6"/>
+<text x="78.0" y="510" font-size="13" fill="#666666" text-anchor="middle">66%</text>
+<line x1="205.0" y1="70" x2="205.0" y2="488" stroke="#e6e6e6"/>
+<text x="205.0" y="510" font-size="13" fill="#666666" text-anchor="middle">70%</text>
+<line x1="332.0" y1="70" x2="332.0" y2="488" stroke="#e6e6e6"/>
+<text x="332.0" y="510" font-size="13" fill="#666666" text-anchor="middle">74%</text>
+<line x1="459.0" y1="70" x2="459.0" y2="488" stroke="#e6e6e6"/>
+<text x="459.0" y="510" font-size="13" fill="#666666" text-anchor="middle">78%</text>
+<line x1="586.0" y1="70" x2="586.0" y2="488" stroke="#e6e6e6"/>
+<text x="586.0" y="510" font-size="13" fill="#666666" text-anchor="middle">82%</text>
+<line x1="713.0" y1="70" x2="713.0" y2="488" stroke="#e6e6e6"/>
+<text x="713.0" y="510" font-size="13" fill="#666666" text-anchor="middle">86%</text>
+<line x1="840.0" y1="70" x2="840.0" y2="488" stroke="#e6e6e6"/>
+<text x="840.0" y="510" font-size="13" fill="#666666" text-anchor="middle">90%</text>
+<line x1="78" y1="488.0" x2="840" y2="488.0" stroke="#e6e6e6"/>
+<text x="68" y="492.0" font-size="13" fill="#666666" text-anchor="end">70%</text>
+<line x1="78" y1="441.6" x2="840" y2="441.6" stroke="#e6e6e6"/>
+<text x="68" y="445.6" font-size="13" fill="#666666" text-anchor="end">72%</text>
+<line x1="78" y1="395.1" x2="840" y2="395.1" stroke="#e6e6e6"/>
+<text x="68" y="399.1" font-size="13" fill="#666666" text-anchor="end">74%</text>
+<line x1="78" y1="348.7" x2="840" y2="348.7" stroke="#e6e6e6"/>
+<text x="68" y="352.7" font-size="13" fill="#666666" text-anchor="end">76%</text>
+<line x1="78" y1="302.2" x2="840" y2="302.2" stroke="#e6e6e6"/>
+<text x="68" y="306.2" font-size="13" fill="#666666" text-anchor="end">78%</text>
+<line x1="78" y1="255.8" x2="840" y2="255.8" stroke="#e6e6e6"/>
+<text x="68" y="259.8" font-size="13" fill="#666666" text-anchor="end">80%</text>
+<line x1="78" y1="209.3" x2="840" y2="209.3" stroke="#e6e6e6"/>
+<text x="68" y="213.3" font-size="13" fill="#666666" text-anchor="end">82%</text>
+<line x1="78" y1="162.9" x2="840" y2="162.9" stroke="#e6e6e6"/>
+<text x="68" y="166.9" font-size="13" fill="#666666" text-anchor="end">84%</text>
+<line x1="78" y1="116.4" x2="840" y2="116.4" stroke="#e6e6e6"/>
+<text x="68" y="120.4" font-size="13" fill="#666666" text-anchor="end">86%</text>
+<line x1="78" y1="70.0" x2="840" y2="70.0" stroke="#e6e6e6"/>
+<text x="68" y="74.0" font-size="13" fill="#666666" text-anchor="end">88%</text>
+<text x="459.0" y="536" font-size="14" fill="#191919" text-anchor="middle">通用能力 · C-Eval non-med 准确率（300 题）</text>
+<text transform="translate(22 279.0) rotate(-90)" font-size="14" fill="#191919" text-anchor="middle">医疗能力 · MedQA-zh 准确率（600 题）</text>
+<line x1="575.5" y1="70" x2="575.5" y2="488" stroke="#666666" stroke-dasharray="4 4"/>
+<line x1="78" y1="437.6" x2="840" y2="437.6" stroke="#666666" stroke-dasharray="4 4"/>
+<text x="581.5" y="84" font-size="12" fill="#666666">Base 的 C-Eval</text>
+<text x="836" y="431.6" font-size="12" fill="#666666" text-anchor="end">Base 的 MedQA</text>
+<line x1="436.5" y1="437.6" x2="714.5" y2="437.6" stroke="#666666" stroke-opacity=".45" stroke-width="2"/>
+<line x1="575.5" y1="520.9" x2="575.5" y2="354.3" stroke="#666666" stroke-opacity=".45" stroke-width="2"/>
+<line x1="541.3" y1="155.2" x2="800.2" y2="155.2" stroke="#257de0" stroke-opacity=".45" stroke-width="2"/>
+<line x1="670.8" y1="222.8" x2="670.8" y2="87.7" stroke="#257de0" stroke-opacity=".45" stroke-width="2"/>
+<line x1="588.3" y1="337.1" x2="837.7" y2="337.1" stroke="#f47230" stroke-opacity=".45" stroke-width="2"/>
+<line x1="713.0" y1="415.8" x2="713.0" y2="258.3" stroke="#f47230" stroke-opacity=".45" stroke-width="2"/>
+<path d="M300.2,255.8 L416.8,158.9 L501.2,197.7 L533.0,186.1 L639.0,205.4 L607.3,178.4 L670.8,155.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-opacity=".7"/>
+<path d="M575.5,275.1 L713.0,337.1 L660.0,341.0 L564.7,367.9 L639.0,364.2 L586.0,371.9" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-opacity=".7"/>
+<circle cx="575.5" cy="437.6" r="5.5" fill="#666666" stroke="#ffffff" stroke-width="2"><title>4B Base：C-Eval 81.67% · MedQA 72.17%</title></circle>
+<circle cx="258.0" cy="309.9" r="5.5" fill="#666666" stroke="#ffffff" stroke-width="2"><title>SFT e1：C-Eval 71.67% · MedQA 77.67%</title></circle>
+<circle cx="183.7" cy="275.1" r="5.5" fill="#666666" stroke="#ffffff" stroke-width="2"><title>SFT e2：C-Eval 69.33% · MedQA 79.17%</title></circle>
+<circle cx="183.7" cy="279.0" r="5.5" fill="#666666" stroke="#ffffff" stroke-width="2"><title>SFT e3（医疗教师）：C-Eval 69.33% · MedQA 79.00%</title></circle>
+<circle cx="300.2" cy="255.8" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Medical OPD 300：C-Eval 73.00% · MedQA 80.00%</title></circle>
+<circle cx="416.8" cy="158.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>锚点 50：C-Eval 76.67% · MedQA 84.17%</title></circle>
+<circle cx="501.2" cy="197.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>100：C-Eval 79.33% · MedQA 82.50%</title></circle>
+<circle cx="533.0" cy="186.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>150：C-Eval 80.33% · MedQA 83.00%</title></circle>
+<circle cx="639.0" cy="205.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>200：C-Eval 83.67% · MedQA 82.17%</title></circle>
+<circle cx="607.3" cy="178.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>250：C-Eval 82.67% · MedQA 83.33%</title></circle>
+<circle cx="670.8" cy="155.2" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SAR 300：C-Eval 84.67% · MedQA 84.33%</title></circle>
+<circle cx="575.5" cy="275.1" r="6.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>IDT 100：C-Eval 81.67% · MedQA 79.17%</title></circle>
+<circle cx="713.0" cy="337.1" r="6.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>IDT 200：C-Eval 86.00% · MedQA 76.50%</title></circle>
+<circle cx="660.0" cy="341.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>300：C-Eval 84.33% · MedQA 76.33%</title></circle>
+<circle cx="564.7" cy="367.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>400：C-Eval 81.33% · MedQA 75.17%</title></circle>
+<circle cx="639.0" cy="364.2" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>500：C-Eval 83.67% · MedQA 75.33%</title></circle>
+<circle cx="586.0" cy="371.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>IDT 600：C-Eval 82.00% · MedQA 75.00%</title></circle>
+<text x="567.5" y="455.6" font-size="13" fill="#191919" text-anchor="end">4B Base</text>
+<text x="258.0" y="331.9" font-size="13" fill="#191919" text-anchor="middle">Medical SFT 第 1–3 轮</text>
+<text x="310.2" y="273.8" font-size="13" fill="#191919" text-anchor="start">Medical OPD 300 步</text>
+<text x="680.8" y="145.2" font-size="13" fill="#191919" text-anchor="start">SAR-OPD 300 步</text>
+<text x="565.5" y="269.1" font-size="13" fill="#191919" text-anchor="end">IDT 100 步</text>
+<text x="723.0" y="355.1" font-size="13" fill="#191919" text-anchor="start">IDT 200 步</text>
+<text x="576.0" y="387.9" font-size="13" fill="#191919" text-anchor="end">IDT 600 步</text>
+<circle cx="84" cy="34" r="5.5" fill="#666666"/>
+<text x="96" y="39" font-size="13" fill="#191919">Base 与 Medical SFT</text>
+<circle cx="259.4" cy="34" r="5.5" fill="#257de0"/>
+<text x="271.4" y="39" font-size="13" fill="#191919">SAR-OPD（Medical OPD 300 步 → 锚点 50…300 步）</text>
+<circle cx="633.8" cy="34" r="5.5" fill="#f47230"/>
+<text x="645.8" y="39" font-size="13" fill="#191919">IDT-OPD（100…600 步）</text>
+<text x="840" y="572" font-size="11.5" fill="#666666" text-anchor="end">十字线：95% 区间（二项正态近似）。数据：Datawhale 课程 06 Medical OPD 评测表</text>
+</svg>
