@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRPO、Vision GRPO 与 PyTrio-Jev｜Agentic RL Lab 学习笔记</title><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRPO、Vision GRPO、PyTrio-Jev 与 General OPD｜Agentic RL Lab 学习笔记</title><style>
 *{box-sizing:border-box}html{scroll-padding-top:24px;background:#f5f6f4;color:#1e3344;font:17px/1.85 "Microsoft YaHei UI","PingFang SC",sans-serif}
 body{margin:0} .grid{display:grid;grid-template-columns:258px minmax(0,900px);max-width:1210px;gap:32px;margin:auto;padding:0 20px}
 nav{position:sticky;align-self:start;top:0;max-height:100vh;overflow:auto;padding:26px 12px 32px 3px;font-size:13px;scrollbar-width:thin}
@@ -35,6 +35,7 @@ nav a[href="#grpo-summary"],nav a[href="#quick"],nav a[href="#part-24"],nav a[hr
 details:not([id]){border:1px solid #dbe7e7;background:#f7faf9;border-radius:6px;padding:12px 16px}
 details:not([id]) summary{font-size:15px}details[open]>summary{margin-bottom:12px}
 @media(max-width:600px){th,td{padding:8px;min-width:69px} .quick section{padding:12px}}
+@media(max-width:480px){#day3 div{font-size:12px;letter-spacing:0}#day3~pre code.language-powershell,#day3~details pre code.language-powershell{white-space:pre-wrap;overflow-wrap:anywhere}}
 @media print{nav{display:none}.grid{display:block}main{padding:0}figure,table,pre{break-inside:avoid}h2,h3,h4{break-after:avoid}#review{break-before:page}}
 
 .day-switch{background:#f5f6f4;display:flex;gap:6px;position:sticky;top:0;z-index:2;padding:6px 0 10px}
@@ -109,6 +110,47 @@ nav{padding-top:10px}nav a[hidden]{display:none!important}
 .j-title h4{font-size:16px}.j-title button{padding:2px 9px}.j-scale{font-size:12px}.j-decision{display:grid;gap:1px;font-size:14px}
 }
 @media print{.j-demo{display:none}}
+
+#day4{margin-top:72px;break-before:page}
+#day4-review{border-top:2px solid #05786e;padding-top:20px}
+#day4-review+p{padding:14px 18px;background:#edf7f6;border-left:4px solid #0b776b}
+#day4~.wide table code{white-space:normal}
+#opd-compare+p+.wide tr td:last-child{font-weight:400;color:inherit}
+#opd-compare+p+.wide :is(th,td):first-child{font-weight:700;width:23%}
+#opd-compare+p+.wide td:first-child{color:#065d55}
+#opd-demo{margin:26px 0 32px;border:1px solid #abd1c9;background:#f4faf8;
+  padding:20px 24px;border-radius:10px;font-size:15px;break-inside:avoid}
+.op-head,.op-choice{display:flex;align-items:center;gap:10px}
+.op-head{justify-content:space-between}
+.op-head h4{margin:0}
+#opd-demo p{margin:8px 0 16px;line-height:1.65}
+#opd-demo button{font:inherit;cursor:pointer;background:white;border-radius:5px;
+  border:1px solid #80ada7;padding:3px 12px;color:#065d55}
+.op-choice{justify-content:center;background:white;padding:12px;border:1px solid #d3e7df;border-radius:6px}
+#opd-demo .op-choice button,.op-choice strong{font:600 23px/1.5 Consolas,monospace}
+#opd-demo .op-choice button{width:48px;min-height:44px}
+#opd-demo button[aria-pressed=true]{background:#006c60;color:white;border-color:#006c60}
+#opd-demo :focus-visible{outline:2px solid #b96a15;outline-offset:3px}
+.op-control{margin:18px 0;display:grid;grid-template-columns:auto minmax(0,1fr) 46px;gap:10px 14px;align-items:center}
+.op-control input{width:100%;margin:0;min-width:0;height:28px;accent-color:#04776a;cursor:pointer}
+.op-control output{text-align:right;color:#005a52;font-weight:bold;font-variant-numeric:tabular-nums}
+.op-values{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:6px;background:white;border-radius:6px;padding:14px 12px 0}
+.op-values div+div{border-left:1px solid #d3e7df}
+.op-values b{display:block;font:700 23px/1.5 Consolas,monospace;color:#006e61}
+.op-values b.negative{color:#994512}
+#op-explain{grid-column:1/-1;text-align:left;border-top:1px solid #d3e7df;padding-top:12px}
+@media(max-width:600px){
+  #day4{margin-top:42px}
+  #day4 div{font-size:12px;letter-spacing:0}
+  #day4~.wide :is(td,th){font-size:13px;padding:8px 4px}
+  #day4~.wide td:first-child{overflow-wrap:anywhere}
+  #opd-demo{padding:14px 11px;font-size:14px}
+  .op-head h4{font-size:16px}
+  #opd-demo .op-head button{padding:3px 8px}
+  .op-control{gap:8px}
+  .op-values b{font-size:20px}
+}
+@media print{#opd-demo{display:none}}
 pre { line-height: 125%; }
 td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
@@ -194,12 +236,13 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 .python .vg { color: #79C0FF } /* Name.Variable.Global */
 .python .vi { color: #79C0FF } /* Name.Variable.Instance */
 .python .vm { color: #79C0FF } /* Name.Variable.Magic */
-.python .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style><div class="grid"><nav><div class="day-switch"><a href="#day1">第一天<span>00–02</span></a><a href="#day2">第二天<span>03</span></a><a href="#day3">第三天<span>04</span></a></div><a class="h2" href="#part-0">00 环境配置与基础概念</a><a class="h3" href="#part-1">环境配置与验证</a><a class="h3" href="#part-2">1. 有了标准答案，SFT 和 RL 分别怎么用？</a><a class="h3" href="#part-3">2. 一条回答是哪个版本的模型写的？</a><a class="h3" href="#part-4">3. 同一道题，得了 1 分就一定该鼓励吗？</a><a class="h3" href="#part-5">4. 为什么要保存采样时的概率？</a><a class="h3" href="#part-6">5. 读到这些代码时再查</a><a class="h3" href="#part-9">00 节学习小结</a><a class="h2" href="#part-10">01 损失函数（Loss Functions）</a><a class="h3" href="#part-11">1. 从一个分数到一次更新</a><a class="h3" href="#part-12">2. 重要性采样（Importance Sampling）</a><a class="h3" href="#part-13">3. PPO 的裁剪目标</a><a class="h3" href="#part-14">4. CISPO 的固定权重</a><a class="h3" href="#part-15">5. 本地实验</a><a class="h3" href="#part-16">01 节学习小结</a><a class="h2" href="#grpo">02 GRPO 算法与实践</a><a class="h3" href="#part-18">1. GRPO 为什么要对同一题采样多次？</a><a class="h3" href="#part-19">2. 准备 Prompt 和 Reward</a><a class="h3" href="#rollout">3. 用当前策略采样一组回答</a><a class="h3" href="#part-21">4. 从奖励算出组内优势</a><a class="h3" href="#part-22">5. 把 Rollout 转成 PyTRIO Datum</a><a class="h3" href="#part-23">6. 前向计算、反向传播与参数更新</a><a class="h3" href="#part-24">7. 已经用了 GRPO，为什么还能选 PPO？</a><a class="h3" href="#part-25">8. 怎么比较三种损失，才能知道差别来自哪里？</a><a class="h3" href="#part-26">9. 课程实现与原论文有哪些差别？</a><a class="h3" href="#cloud">10. 官方训练记录</a><a class="h3" href="#part-28">11. 本地实验解开了我的两个疑问</a><a class="h3" href="#sources">12. 课程资料与引用来源</a><a class="h3" href="#part-31">配套实验代码</a><a class="h3" href="#grpo-summary">02 节学习小结</a><a class="h2" href="#review">第一天总结</a><a class="h3" href="#quick">知识点速览</a><a class="h3" href="#part-34">我的学习体会</a><a class="h3" href="#part-36">复习时，拿一组回答从头推到梯度</a><a class="h3" href="#part-38">我读日志时最容易混淆的两件事</a><a class="h3" href="#part-40">合上笔记前的自测</a><a class="h2" href="#vision">03 Vision GRPO</a><a class="h3" href="#vision-section-37">1. 只换一张图，为什么答案就变了？</a><a class="h3" href="#vision-section-38">2. 一张图片怎样进入模型？</a><a class="h3" href="#vision-section-39">3. 图片参与推理，为什么只对回答计算损失？</a><a class="h3" href="#vision-section-40">4. 只给最终选项打分，推理过程怎样学到东西？</a><a class="h3" href="#vision-section-41">5. 实验简记与资料</a><a class="h3" href="#vision-summary">03 节学习小结</a><a class="h2" href="#day2-review">第二天总结</a><a class="h3" href="#day2-quick">知识点速览</a><a class="h3" href="#vision-section-45">我最容易混淆的地方</a><a class="h3" href="#vision-section-46">自测</a><a class="h2" href="#jev">04 PyTrio-Jev</a><a class="h3" href="#jev-section-48">1. 同样是选择题，为什么这次可以直接学答案？</a><a class="h3" href="#jev-section-49">2. 一次前向计算，怎样同时得到三个判断？</a><a class="h3" href="#jev-section-50">3. 模型给“是”45%，为什么系统显示 90%？</a><a class="h3" href="#jev-section-51">4. 首选没变，为什么还要校准概率？</a><a class="h3" href="#jev-section-52">5. 本地验证与资料</a><a class="h3" href="#jev-summary">04 节学习小结</a><a class="h2" href="#day3-review">第三天总结</a><a class="h3" href="#day3-quick">知识点速览</a><a class="h3" href="#jev-section-56">我最想记住的三个数字</a><a class="h3" href="#jev-section-57">自测</a></nav><main><header id="day1"><div>DATAWHALE　 /　 AGENTIC RL LAB　 /　 DAY 01</div><h1>第一天｜2026 年 12 月 16 日</h1></header>
+.python .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style><div class="grid"><nav><div class="day-switch"><a href="#day1">第一天<span>00–02</span></a><a href="#day2">第二天<span>03</span></a><a href="#day3">第三天<span>02 · 04</span></a><a href="#day4">第四天<span>05</span></a></div><a class="h2" href="#part-0">00 环境配置与基础概念</a><a class="h3" href="#part-1">环境配置与验证</a><a class="h3" href="#part-2">1. 有了标准答案，SFT 和 RL 分别怎么用？</a><a class="h3" href="#part-3">2. 一条回答是哪个版本的模型写的？</a><a class="h3" href="#part-4">3. 同一道题，得了 1 分就一定该鼓励吗？</a><a class="h3" href="#part-5">4. 为什么要保存采样时的概率？</a><a class="h3" href="#part-6">5. 读到这些代码时再查</a><a class="h3" href="#part-9">00 节学习小结</a><a class="h2" href="#part-10">01 损失函数（Loss Functions）</a><a class="h3" href="#part-11">1. 从一个分数到一次更新</a><a class="h3" href="#part-12">2. 重要性采样（Importance Sampling）</a><a class="h3" href="#part-13">3. PPO 的裁剪目标</a><a class="h3" href="#part-14">4. CISPO 的固定权重</a><a class="h3" href="#part-15">5. 本地实验</a><a class="h3" href="#part-16">01 节学习小结</a><a class="h2" href="#grpo">02 GRPO 算法与实践</a><a class="h3" href="#part-18">1. GRPO 为什么要对同一题采样多次？</a><a class="h3" href="#part-19">2. 准备 Prompt 和 Reward</a><a class="h3" href="#rollout">3. 用当前策略采样一组回答</a><a class="h3" href="#part-21">4. 从奖励算出组内优势</a><a class="h3" href="#part-22">5. 把 Rollout 转成 PyTRIO Datum</a><a class="h3" href="#part-23">6. 前向计算、反向传播与参数更新</a><a class="h3" href="#part-24">7. 已经用了 GRPO，为什么还能选 PPO？</a><a class="h3" href="#part-25">8. 怎么比较三种损失，才能知道差别来自哪里？</a><a class="h3" href="#part-26">9. 课程实现与原论文有哪些差别？</a><a class="h3" href="#cloud">10. 官方训练记录</a><a class="h3" href="#part-28">11. 本地实验解开了我的两个疑问</a><a class="h3" href="#sources">12. 课程资料与引用来源</a><a class="h3" href="#part-31">配套实验代码</a><a class="h3" href="#grpo-summary">02 节学习小结</a><a class="h2" href="#review">第一天总结</a><a class="h3" href="#quick">知识点速览</a><a class="h3" href="#part-34">我的学习体会</a><a class="h3" href="#part-36">复习时，拿一组回答从头推到梯度</a><a class="h3" href="#part-38">我读日志时最容易混淆的两件事</a><a class="h3" href="#part-40">合上笔记前的自测</a><a class="h2" href="#vision">03 Vision GRPO</a><a class="h3" href="#vision-section-37">1. 只换一张图，为什么答案就变了？</a><a class="h3" href="#vision-section-38">2. 一张图片怎样进入模型？</a><a class="h3" href="#vision-section-39">3. 图片参与推理，为什么只对回答计算损失？</a><a class="h3" href="#vision-section-40">4. 只给最终选项打分，推理过程怎样学到东西？</a><a class="h3" href="#vision-section-41">5. 实验简记与资料</a><a class="h3" href="#vision-summary">03 节学习小结</a><a class="h2" href="#day2-review">第二天总结</a><a class="h3" href="#day2-quick">知识点速览</a><a class="h3" href="#vision-section-45">我最容易混淆的地方</a><a class="h3" href="#vision-section-46">自测</a><a class="h2" href="#grpo-run">GRPO 训练实战与实验分析</a><a class="h3" href="#grpo-run-1">1. 从命令看懂一次采样</a><a class="h3" href="#grpo-run-2">2. 同样有错题，为什么一步跳过、一步全用？</a><a class="h3" href="#grpo-run-3">3. 怎样比较三种损失？</a><a class="h2" href="#jev">04 PyTrio-Jev</a><a class="h3" href="#jev-section-48">1. 同样是选择题，为什么这次可以直接学答案？</a><a class="h3" href="#jev-section-49">2. 一次前向计算，怎样同时得到三个判断？</a><a class="h3" href="#jev-section-50">3. 模型给“是”45%，为什么系统显示 90%？</a><a class="h3" href="#jev-section-51">4. 首选没变，为什么还要校准概率？</a><a class="h3" href="#jev-experiment">5. 课程实验里，微调和校准各改善了什么？</a><a class="h3" href="#jev-section-52">6. 本地验证与资料</a><a class="h3" href="#jev-summary">04 节学习小结</a><a class="h2" href="#day3-review">第三天总结</a><a class="h3" href="#day3-quick">知识点速览</a><a class="h3" href="#day3-feedback">两种训练怎样利用错误？</a><a class="h3" href="#jev-section-56">我最想记住的三个数字</a><a class="h3" href="#jev-section-57">自测</a><a class="h2" href="#opd">05 General OPD</a><a class="h3" href="#opd-purpose">1. 在线策略蒸馏的目的</a><a class="h3" href="#opd-example">2. 一道苹果题里的两种反馈</a><a class="h3" href="#opd-kl">3. 反向 KL 与词元优势</a><a class="h3" href="#opd-loop">4. 训练流程</a><a class="h3" href="#opd-compare">5. 方法对比与适用场景</a><a class="h3" href="#opd-local">6. 本地实验与评估</a><a class="h2" href="#day4-review">第四天总结</a><a class="h3" href="#day4-quiz">自测</a></nav><main><header id="day1"><div>DATAWHALE　 /　 AGENTIC RL LAB　 /　 DAY 01</div><h1>第一天｜2026 年 12 月 16 日</h1></header>
 <p class="lead"><strong>一道题的得分，怎样变成一次参数更新？</strong></p>
 <p>如果只知道一道题的标准答案是 12，却没有人示范解题过程，能训练模型吗？今天我用一道苹果题追踪这个问题，再用 GSM8K 上的 10 步训练检验自己的理解。</p>
 <p><a href="#review">第一天总结</a> · <a href="#grpo">02 GRPO</a> · <a href="#cloud">02 云端训练记录与截图</a> · <a href="#sources">课程与引用来源</a> · <a href="#grpo-summary">02 节学习小结</a></p>
 <p><strong><a href="#vision">第二天 · 03 Vision GRPO</a></strong> · <a href="#vision-input">图文输入</a> · <a href="#vision-align">词元对齐</a> · <a href="#day2-review">第二天总结</a></p>
-<p><strong><a href="#jev">第三天 · 04 PyTrio-Jev</a></strong> · <a href="#jev-marker">监督位置</a> · <a href="#jev-softmax">受限 softmax</a> · <a href="#jev-calibration">温度校准</a> · <a href="#day3-review">第三天总结</a></p>
+<p><strong><a href="#grpo-run">第三天 · GRPO 训练实战与实验分析</a></strong> · <a href="#jev">04 PyTrio-Jev</a> · <a href="#jev-marker">监督位置</a> · <a href="#jev-softmax">受限 softmax</a> · <a href="#jev-calibration">温度校准</a> · <a href="#day3-review">第三天总结</a></p>
+<p><strong><a href="#opd">第四天 · 05 General OPD</a></strong> · <a href="#opd-kl">反向 KL 与词元优势</a> · <a href="#opd-compare">方法对比与适用场景</a> · <a href="#opd-local">本地实验</a> · <a href="#day4-review">第四天总结</a></p>
 <p><strong>00</strong> 先分清谁在作答、谁在评分。<strong>01</strong> 学会看一个词元的生成概率会往哪个方向调。<strong>02</strong> 把这两件事接起来，读懂 GRPO 怎样从一组回答中得到梯度，再试着只换损失函数。</p>
 <p>课程来自 <a href="https://datawhalechina.github.io/agentic-rl-lab/">Datawhale · Agentic RL Lab</a>，核心章节由 <a href="https://github.com/KMnO4-zx">KMnO4-zx</a> 撰写。阅读顺序为 <a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/getting-started/">00 环境与概念</a> → <a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/loss-functions/">01 损失函数</a> → <a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/grpo/">02 GRPO</a>。文末列出代码、论文和数据集来源。</p>
 <h2 id="part-0">00 环境配置与基础概念</h2>
@@ -2024,6 +2067,72 @@ uv run python ../notes/vision_grpo_local.py
 <p>不能。相同的长度只保证回答从同一列开始。图换了，模型作答的条件也变了。旧概率描述的是在图甲下生成这条回答的可能性，代入图乙后，概率比同时混入了换图和换策略的影响。按本章的做法，应在图乙下重新采样、记录旧概率，再按图乙的正确选项判分。</p>
 </details>
 <header id="day3"><div>DATAWHALE　 /　 AGENTIC RL LAB　 /　 DAY 03</div><h1>第三天｜2026 年 12 月 21 日</h1></header>
+<p class="lead"><strong>同一道题答错八次，模型能从中学到什么？</strong></p>
+<p>从 GRPO 第 3 步的日志可以反推出，有一道题八次都答错了。评分器每次都给了零分，这道题却没有参与更新。换成一张标好了处理组的工单，即使模型一次也没选对，PyTrio-Jev 仍然可以学到正确选项。差别就在于<strong>训练时拿什么作比较</strong>。</p>
+<p><a href="#grpo-run">GRPO 训练实战与实验分析</a> · <a href="#jev">04 PyTrio-Jev</a> · <a href="#jev-benchmarks">五项基准评测</a> · <a href="#day3-review">第三天总结</a></p>
+<h2 id="grpo-run">GRPO 训练实战与实验分析</h2>
+<h3 id="grpo-run-1">1. 从命令看懂一次采样</h3>
+<p>按 <a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/grpo/run.html">Datawhale 的 GRPO 快速启动</a>，在 <code>agentic-rl-lab</code> 仓库根目录用 Python 3.13 或更高版本运行。第一次启动会自动下载并缓存 <code>openai/gsm8k</code> 的训练集。下面是第一天那次云端实验的复现命令。</p>
+<pre><code class="language-powershell">uv sync
+uv run trio login
+uv run swanlab login
+uv run python experiments/grpo/01-demo-sync.py `
+    --steps 10 --batch-size 4 --group-size 8 `
+    --max-tokens 512 --loss-fn importance_sampling `
+    --swanlab-mode online
+</code></pre>
+<p>每步抽 <strong>4 道题</strong>，每题独立采样 <strong>8 条回答</strong>，每条最多生成 <strong>512 个词元</strong>。同一题的 8 条才算一组。同步版逐题等结果，换成 <code>02-demo-async.py</code> 可以并发提交这 4 道题，仍要等同一批回答收齐后再统一计算更新。训练结束时，终端会给出供后续采样使用的权重路径。</p>
+<p>在<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/grpo/01-demo-sync.py#L398-L412">同步脚本</a>里，答对得 1 分，答错得 0 分。每条回答的优势等于它的得分减去<strong>本题</strong>平均分。假设八次答对六次，答对的优势是 1 − 0.75 = +0.25，答错的是 0 − 0.75 = −0.75。八次全错时，每次都是 0 − 0 = 0，模型无从比较哪种答法更好。</p>
+<h3 id="grpo-run-2">2. 同样有错题，为什么一步跳过、一步全用？</h3>
+<p>我重新核对了<a href="#cloud">第一天的训练记录</a>和<a download="grpo_cloud_metrics.csv" href="data:text/csv;charset=utf-8;base64,77u/c3RlcCxjb3JyZWN0LHNhbXBsZXMscmV3YXJkLGZyYWNfZGVnZW5lcmF0ZSxkYXR1bXMsdHJhaW5fdG9rZW5zLHJvbGxvdXQvYXZnX2dlbl9sZW4sbG9zc19tZWFuCjAsMzIsMzIsMS4wLDEuMCwwLDAsMTk4LjM3NSwKMSwzMCwzMiwwLjkzNzUsMC43NSw4LDIzMDIsMjMzLjM0Mzc1LDAuMDMyODc5MDE4NDM3NDU2MzgKMiwzMCwzMiwwLjkzNzUsMC41LDE2LDYwNjUsMzU5LjA5Mzc1LDAuMDI2ODkzMDQ5NzUyOTk4MTgKMywyNCwzMiwwLjc1LDEuMCwwLDAsMjY1LjY1NjI1LAo0LDI5LDMyLDAuOTA2MjUsMC43NSw4LDE3MjYsMzA0LjkzNzUsLTAuMDQzOTA2ODUxNjg5MTY1NTU1CjUsMjYsMzIsMC44MTI1LDAuMCwzMiw4MjI5LDI1Ny4xNTYyNSwwLjAyOTEyMjE1NDYyNTMxNTc2CjYsMzIsMzIsMS4wLDEuMCwwLDAsMjAyLjAzMTI1LAo3LDMwLDMyLDAuOTM3NSwwLjUsMTYsMzcxOSwyMjkuMzEyNSwwLjAwNzMzNDI0OTEyOTg0NzUzNgo4LDI5LDMyLDAuOTA2MjUsMC43NSw4LDMyNjYsMjAxLjU2MjUsMC4wNTkyMTUxNjgzOTI0OTA0Ngo5LDMyLDMyLDEuMCwxLjAsMCwwLDE3NC4wNjI1LAo=">逐步指标 CSV</a>。日志从 Step 0 开始编号。下面两步用的是同一套配置。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>日志指标</th>
+<th style="text-align:right">Step 3</th>
+<th style="text-align:right">Step 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>答对条数与平均奖励 <code>reward</code></td>
+<td style="text-align:right">24/32 = 0.75</td>
+<td style="text-align:right">26/32 = 0.8125</td>
+</tr>
+<tr>
+<td>同题回答全部同分的比例 <code>frac_degenerate</code></td>
+<td style="text-align:right">4/4</td>
+<td style="text-align:right">0/4</td>
+</tr>
+<tr>
+<td>每条回答平均生成长度 <code>rollout/avg_gen_len</code></td>
+<td style="text-align:right">265.66</td>
+<td style="text-align:right">257.16</td>
+</tr>
+<tr>
+<td>进入训练的回答数 <code>datums</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">32</td>
+</tr>
+<tr>
+<td>优势非零的回答词元数 <code>train_tokens</code></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8,229</td>
+</tr>
+<tr>
+<td>平均损失 <code>loss_mean</code></td>
+<td style="text-align:right">未计算</td>
+<td style="text-align:right">0.0291</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Step 3 的八次错误集中在同一道题。</strong> 四组都同分，每组只能全对或全错。由 24 条正确可反推四题分别答对了 8、8、8、0 次。整批生成了 8,501 个词元，但所有优势都为零，脚本跳过了优化器更新。损失留空和算出零损失含义不同。</p>
+<p><strong>Step 5 只错了六次，却覆盖了四道题。</strong> 退化率为零，说明每道题都有正反例。答对和答错的回答都参与训练，所以 32 条全部保留。仅凭总分无法确定每题各错几次。</p>
+<p>再看完整的 10 步。训练集采样命中率为 <strong>294/320 ≈ 91.88%</strong>，但 40 组里有 29 组同分，只有 11 组提供了比较信号。最终有 <strong>88/320 = 27.5%</strong> 的回答参与训练，按词元算则是 <strong>25,307/77,617 ≈ 32.60%</strong>。有效回答平均更长，所以两个比例不同。Step 0、3、6、9 都跳过了更新，优化器实际执行了 <strong>6 次</strong>。</p>
+<h3 id="grpo-run-3">3. 怎样比较三种损失？</h3>
+<p>课程建议只换 <code>--loss-fn</code>。我会用 <code>importance_sampling</code> 作基线，直接按当前策略与采样策略的概率比加权。换成 <code>ppo</code>，裁剪分支可以阻止模型继续推高已大幅上升的正优势词元概率。换成 <code>cispo</code>，裁剪后的概率比只作权重，不参与求导，梯度仍能通过当前对数概率传回。三者都使用上面按题计算的优势。</p>
+<p>这次记录只跑了基线。做对照时要从相同的初始模型出发，固定题目顺序、采样参数和学习率，分别记录实际更新次数和有效词元数。课程脚本没有独立的 <code>eval.py</code>，要判断新题表现，还得用同一批留出题、同一套生成和判分规则比较训练前后的命中率。<strong>训练奖励高、有效样本多、新题答得好，是三个要分别验证的问题。</strong></p>
+<h2 id="jev">04 PyTrio-Jev</h2>
 <p class="lead"><strong>模型选了“是”，系统就该自动处理吗？</strong></p>
 <blockquote>
 <p>耳机订单扣了两次款，请退回多扣的那笔。</p>
@@ -2031,7 +2140,6 @@ uv run python ../notes/vision_grpo_local.py
 <p>客服系统要做三个判断。工单归哪个组？有多紧急？用户明确要求退款了吗？这三个问题的选项都提前给定了。</p>
 <p><strong>PyTrio-Jev 把每个判断放到一个指定的词元位置。</strong> 模型一次读完整条工单，就能给出各字段的候选概率。读懂这一章，要分清模型选了什么、它有多大把握，以及系统接下来该做什么。</p>
 <p><a href="#jev-marker">监督位置</a> · <a href="#jev-softmax">受限 softmax</a> · <a href="#jev-calibration">温度校准</a> · <a href="#jev-summary">04 节学习小结</a> · <a href="#day3-review">第三天总结</a></p>
-<h2 id="jev">04 PyTrio-Jev</h2>
 <h3 id="jev-section-48">1. 同样是选择题，为什么这次可以直接学答案？</h3>
 <p>03 的几何题也有标准选项。课程让模型自己写出推理，评分器只核对最后的选项，没有用数据集里的参考解析逐词监督。Vision GRPO 从同一道题多次作答的得分差异中学习。</p>
 <p>04 把任务限定为<strong>给每个字段选一个答案</strong>。正确选项恰好就是需要预测的全部内容，可以直接用交叉熵训练。课程用 LoRA 做带掩码的监督微调（masked SFT），省去了生成多份回答、计算奖励和组内优势的步骤。<strong>任务有选项，并不决定要用哪种训练方法。关键在于希望模型输出什么、手上有什么监督信号。</strong></p>
@@ -2142,8 +2250,112 @@ uv run python ../notes/vision_grpo_local.py
 </section><h4>温度应该由谁决定？</h4>
 <p>例子里取 2 是为了方便手算。实际要把训练、校准、测试分开。训练集用来学模型参数，独立的校准集用来<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/pytrio-jev/calibrate.py#L66-L85">选择让正确标签的平均负对数概率（NLL）最小的温度</a>，最后才用测试集检查效果。自信地给错答案会让正确标签的概率很小，因此 NLL 惩罚很重。</p>
 <p>读<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/pytrio-jev/eval.py#L72-L132">评测结果</a>时，我会一起看准确率和两项指标。<strong>ECE</strong> 把相近置信度的预测分组，按组大小加权平均置信度与命中率的绝对差。<strong>Brier 分数</strong>比较整份概率分布与真实标签向量的平方误差。两者越低越好。</p>
-<p><a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/pytrio-jev/readme.md#L44-L59">课程作者的结果</a>里，微调后、校准前的五项平均准确率从 76.30% 升至 83.46%，Hard 却从 55.86% 降至 47.75%。作者认为训练数据偏短，难题更依赖长文档和多条规则。这个解释还需要对照实验验证。对实际系统来说，<strong>调整温度能改变把握程度，无法纠正排错了顺序的选项。</strong></p>
-<h3 id="jev-section-52">5. 本地验证与资料</h3>
+<h3 id="jev-experiment">5. 课程实验里，微调和校准各改善了什么？</h3>
+<h4>2,160 条记录为什么有 6,000 个监督位置？</h4>
+<p>回到开头的工单。一张工单算一条记录，但三个字段各有一个正确答案。按这个方法数，<a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/pytrio-jev/">课程实验</a>里的训练量就容易理解了。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>训练数据</th>
+<th style="text-align:right">记录数</th>
+<th>每条要做的判断</th>
+<th style="text-align:right">监督位置数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typed Decisions</td>
+<td style="text-align:right">960</td>
+<td>5 个字段，涵盖单选、是非和评分</td>
+<td style="text-align:right">4,800</td>
+</tr>
+<tr>
+<td>ToolACE</td>
+<td style="text-align:right">1,200</td>
+<td>从工具列表中选出一个工具</td>
+<td style="text-align:right">1,200</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align:right">2,160</td>
+<td>每个字段监督一个词元</td>
+<td style="text-align:right">6,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/pytrio-jev/00-prepare-data.py#L72-L90">数据准备脚本</a>按完整案例划分 Typed Decisions，避免同一段状态下的五个问题分散到不同集合。四个工作流各取 240 条训练、30 条留作开发、30 条用于校准。ToolACE 则先排除评测用的 310 条，再抽训练样本。选好权重、拟合好温度，最后才读测试集。</p>
+<p>作者在 Qwen3.5-4B 上用秩为 32 的 LoRA 微调，学习率为 <code>1e-4</code>。每批 16 条记录，训练两轮，共 <strong>2,160 × 2 ÷ 16 = 270 步</strong>。平均每步约有 44.4 个监督位置。多抽到一条五字段案例，替换一条单字段案例，<code>supervised_tokens</code> 就多 4 个。读训练曲线时，要把记录数和实际计算损失的位置数分开。</p>
+<h4 id="jev-benchmarks">五项基准评测</h4>
+<p>下表整理自<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/pytrio-jev/readme.md#L44-L59">课程作者的评测表</a>。各列为准确率，最后一行给五个任务相同的权重。这里没有把所有题合在一起算命中率。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>评测集</th>
+<th style="text-align:right">基座</th>
+<th style="text-align:right">微调后</th>
+<th style="text-align:right">校准后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jevbench Easy</td>
+<td style="text-align:right">100.00%</td>
+<td style="text-align:right">100.00%</td>
+<td style="text-align:right">100.00%</td>
+</tr>
+<tr>
+<td>Jevbench Original</td>
+<td style="text-align:right">87.50%</td>
+<td style="text-align:right">95.83%</td>
+<td style="text-align:right">95.83%</td>
+</tr>
+<tr>
+<td>Jevbench Hard</td>
+<td style="text-align:right">55.86%</td>
+<td style="text-align:right">47.75%</td>
+<td style="text-align:right">49.55%</td>
+</tr>
+<tr>
+<td>Typed Decision</td>
+<td style="text-align:right">50.40%</td>
+<td style="text-align:right">79.20%</td>
+<td style="text-align:right">79.10%</td>
+</tr>
+<tr>
+<td>ToolACE</td>
+<td style="text-align:right">87.74%</td>
+<td style="text-align:right">94.52%</td>
+<td style="text-align:right">94.19%</td>
+</tr>
+<tr>
+<td><strong>五项平均</strong></td>
+<td style="text-align:right"><strong>76.30%</strong></td>
+<td style="text-align:right"><strong>83.46%</strong></td>
+<td style="text-align:right"><strong>83.74%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>微调后，五项平均比基座高了 7.16 个百分点。</strong> 其中 Typed Decision 提高 28.80 个百分点，Hard 却下降 8.11 个百分点。Typed 的训练与测试来自相同工作流，不能把这项增幅直接推广到陌生任务。作者推测短案例偏多，模型遇到长文档和多条规则时容易过早下结论。要检验这个推测，可以保持总样本数不变，把一部分短案例替换成长文档多规则样本，再分难度评测。</p>
+<p><strong>看校准，我会单独检查 Hard 的概率误差。</strong> 作者在 120 个校准案例的 600 个字段上拟合出 T ≈ 1.13，校准集 NLL 从 0.4990 降至 0.4959。Hard 上的 ECE 从 0.2311 降至 0.1884，Brier 从 0.6510 降至 0.6331。两项误差都减小，说明这次评测里概率更可靠。校准前后是两次独立推理，作者将准确率的小幅变化归因于服务端数值波动。要单独检验温度的作用，可以缓存同一批候选分数再分别计算。<strong>只改正温度，选项排名会保持不变。</strong></p>
+<details>
+<summary>复现顺序 · 从准备数据到汇总五项评测</summary>
+<p>根据 <a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/pytrio-jev/run.html">PyTrio-Jev 快速启动</a>整理。在课程仓库根目录进入实验子目录。先用 64 条记录检查标记位置和损失，再正式训练。这里的 <code>offline</code> 只控制 SwanLab 的日志模式，小规模训练仍会调用 PyTRIO 云端服务。</p>
+<pre><code class="language-powershell">Set-Location experiments/pytrio-jev
+uv run python 00-prepare-data.py
+uv run python train.py --max-samples 64 --epochs 1 --save-every 0 --swanlab-mode offline
+uv run python train.py --epochs 2 --batch-size 16 --save-every 60 --swanlab-mode online
+</code></pre>
+<p>复制正式训练末尾输出的 <code>trio://</code> 权重路径，在下一段命令提示时粘贴。先看内置工单的预测，再用校准集选温度。最后用同一份权重分别评测校准前后，输出汇总表 <code>outputs/summary.md</code>。</p>
+<pre><code class="language-powershell">$weights = Read-Host '请输入正式训练的权重路径'
+uv run python inference.py --weights $weights
+uv run python calibrate.py --weights $weights
+uv run python eval.py --tag base
+uv run python eval.py --weights $weights --tag step-270
+uv run python eval.py --weights $weights --calibration outputs/calibration.json --tag step-270-cal
+uv run python analysis.py
+</code></pre>
+</details>
+<h3 id="jev-section-52">6. 本地验证与资料</h3>
 <p>我用课程的编码器检查了三个监督位置。改掉退款标签后，输入词元完全相同。再用自拟概率验证，温度从 1 变到 2 时，首选没变，工单跨过了 80% 的复核门槛。</p>
 <details>
 <summary id="jev-local">展开本地运行截图、代码和复现命令</summary>
@@ -2265,19 +2477,357 @@ uv run python ../notes/vision_grpo_local.py
 <h2 id="day3-review">第三天总结</h2>
 <h3 id="day3-quick">知识点速览</h3>
 <ul>
+<li><strong>GRPO</strong>　同题回答要有得分差异，才能算出非零优势。读日志时先看平均奖励，再查同分组比例、有效词元数和实际更新次数。</li>
 <li><strong>任务</strong>　固定选项有直接标签，可以用带掩码的监督微调。每个字段学一个答案符号，多字段共享同一段状态。</li>
 <li><strong>定位</strong>　输入放 <code>decision</code>，正确符号只进目标。标记在 m，训练用 m − 1 的输出，推理读第 m 位的候选分布。</li>
 <li><strong>概率</strong>　只在合法候选内归一化。单选看最大值，是非看“是”的概率，评分还可算期望。</li>
 <li><strong>校准</strong>　用独立校准集选 T，固定分数下正温度保持首选顺序。准确率看选对多少，ECE 看把握是否可靠，Brier 看完整分布。</li>
 <li><strong>应用</strong>　首选相同，置信度不同，经过同一个门槛就可能走向不同的处理流程。总体平均分也可能掩盖困难样本上的退步。</li>
 </ul>
+<h3 id="day3-feedback">两种训练怎样利用错误？</h3>
+<p>同一道数学题八次全错，GRPO 给这八条回答的优势都是零。工单的退款标签如果是 B，即使 Jev 当前只给 B 分配了 5% 的词表概率，交叉熵仍有 −ln(0.05) ≈ 3.00，训练目标明确指向 B。<strong>前者需要同题回答之间有差异，后者需要知道正确的目标符号。</strong></p>
 <h3 id="jev-section-56">我最想记住的三个数字</h3>
-<p>我开始以为，模型给“是”90% 就能放心地自动标记。现在看到一个概率，我会先问它是怎么算出来的。<strong>45%</strong> 是“是”在整个词表里的份额，<strong>90%</strong> 是它在两个合法选项里的份额，<strong>75%</strong> 是这个例子中经过温度校准后的结果。前两步只需要模型给出的分数，最后一步还用到了过去哪些判断真的正确。</p>
+<p>我开始以为，模型给“是”90% 就能放心地自动标记。现在看到一个概率，我会先问它是怎么算出来的。<strong>45%</strong> 是“是”在整个词表里的份额，<strong>90%</strong> 是它在两个合法选项里的份额，<strong>75%</strong> 是手算例子中取 T = 2 后的结果。实际使用时，温度要用有真实标签的校准集来选。</p>
 <h3 id="jev-section-57">自测</h3>
 <p>某一批工单的首选经常排错，另一批工单的首选大多正确，但置信度普遍偏高。只调温度，能解决哪一批的问题？</p>
 <details>
 <summary>展开答案</summary>
 <p>第二批可以尝试用独立校准集拟合较大的温度，再到测试集检查。第一批需要重新检查标签、候选设计和训练数据是否覆盖这些情形。只调正温度，排名第二的选项永远不会超过原来的第一名。</p>
+</details>
+<header id="day4"><div>DATAWHALE　 /　 AGENTIC RL LAB　 /　 DAY 04</div><h1>第四天｜2026 年 12 月 24 日</h1></header>
+<p class="lead"><strong>答案明明错了，为什么老师还鼓励最后一步？</strong></p>
+<blockquote>
+<p>商店有 20 个苹果，上午卖了 5 个，下午又卖了 3 个。学生写下了 20 − 5 + 3 = 18。</p>
+</blockquote>
+<p>正确答案是 12。要是只看最后的 18，我会给这份回答打零分。可从左往右看，学生把下午卖出的 3 个加回去了。<strong>选错了运算符，后面的算术却算对了。</strong> 能不能把这两处拆开教？</p>
+<p><a href="#opd-purpose">蒸馏的目的</a> · <a href="#opd-example">苹果题</a> · <a href="#opd-kl">反向 KL</a> · <a href="#opd-loop">训练流程</a> · <a href="#opd-compare">方法选择</a> · <a href="#opd-local">本地实验</a> · <a href="#day4-review">第四天总结</a></p>
+<h2 id="opd">05 General OPD</h2>
+<h3 id="opd-purpose">1. 在线策略蒸馏的目的</h3>
+<p><strong>知识蒸馏</strong>是把一个模型学到的行为教给另一个模型。提供示范或分数的叫教师，接受训练的叫学生。举个实际需求，客服团队有一个回答质量高、调用成本也高的模型，想让更小的模型接手常见咨询。蒸馏的目的就是尽量保留回答质量，同时降低日常使用成本。教师也可以是同样大小、专门学过这个领域的模型。</p>
+<p><strong>策略</strong>就是模型读完前文后，给下一个词元分配概率的方式。学生每写一个词元，前文就多了一点，下一步的选择也随之改变。把这些选择连起来，就是一条生成轨迹。</p>
+<p>如果只拿老师写好的正确算式做监督训练，学生练过的是在 <code>20−5−3=</code> 后面接 <code>12</code>。等它自己作答，一旦写出加号，接下来看到的就成了 <code>20−5+3=</code>。训练时练过的前文和实际生成时遇到的前文有了差异，这就是这里说的<strong>分布偏移</strong>。</p>
+<p><a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/general-opd/">第 05 节</a>的做法叫 <strong>On-policy Distillation（OPD，在线策略蒸馏）</strong>。先让当前学生自己写，再请教师沿着这份回答逐个位置给出概率。这样，学生也能在自己容易走错的地方得到反馈。这里的“在线”指<strong>本轮回答由当前的学生策略生成</strong>。即便题库一直没变，只要学生更新后重新作答，练到的前文就可能变。</p>
+<h3 id="opd-example">2. 一道苹果题里的两种反馈</h3>
+<p>假设题目和 <code>20−5</code> 已经给出，学生接着写了 <code>+3=18</code>。为了方便手算，我把这段回答拆成四个词元。下表的概率是我设的，真实模型的分词和数值会有差别。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>已有算式</th>
+<th>学生写出</th>
+<th style="text-align:right">学生概率</th>
+<th style="text-align:right">教师概率</th>
+<th style="text-align:right">优势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20−5</td>
+<td>+</td>
+<td style="text-align:right">60%</td>
+<td style="text-align:right">20%</td>
+<td style="text-align:right">−1.099</td>
+</tr>
+<tr>
+<td>20−5+</td>
+<td>3</td>
+<td style="text-align:right">80%</td>
+<td style="text-align:right">80%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>20−5+3</td>
+<td>=</td>
+<td style="text-align:right">90%</td>
+<td style="text-align:right">90%</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>20−5+3=</td>
+<td>18</td>
+<td style="text-align:right">30%</td>
+<td style="text-align:right">90%</td>
+<td style="text-align:right">+1.099</td>
+</tr>
+</tbody>
+</table></div>
+<p>读第一行时，学生和教师都只看到题目与 <code>20−5</code>。学生给加号 60%，教师只给 20%。这个负优势会推动学生下次在这里少选加号。</p>
+<p>读最后一行时，加号已经写进了前文。教师给 <code>18</code> 的 90% 表示<strong>在这个算式后面，接 18 很自然</strong>。如果把这个概率理解成“原题有九成可能答对”，就把两个问题混在了一起。教师逐词元给分也有局限，它可能认可局部合理的续写，却没能引导学生回头改错。</p>
+<p>这四个位置的优势加起来恰好为零。要是先求平均，再把平均数发给整段回答，就会把最值得学的两个信号抵消掉。课程保留了每个位置各自的优势。</p>
+<h3 id="opd-kl">3. 反向 KL 与词元优势</h3>
+<h4>为什么是教师概率除以学生概率？</h4>
+<p>先固定题目和已经写出的前文。用 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>S</mi></msub></mrow></math> 表示学生采样时给这个词元的概率，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>T</mi></msub></mrow></math> 表示教师在相同前文下给<strong>同一个词元</strong>的概率。脚本保存的是 <code>logprob</code>，也就是概率的自然对数。</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mi>t</mi></msub><mo>=</mo><mi>β</mi><mo stretchy="false">(</mo><mi>ln</mi><msub><mi>p</mi><mi>T</mi></msub><mo>−</mo><mi>ln</mi><msub><mi>p</mi><mi>S</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi>β</mi><mi>ln</mi><mfrac><mrow><msub><mi>p</mi><mi>T</mi></msub></mrow><mrow><msub><mi>p</mi><mi>S</mi></msub></mrow></mfrac></mrow></math></p>
+<p>课程默认系数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>β</mi><mo>=</mo><mn>1</mn></mrow></math>。加号的优势是 ln(0.2 ÷ 0.6) ≈ −1.099，最后的 18 得到 ln(0.9 ÷ 0.3) ≈ +1.099。教师给的概率更高，就鼓励这次选择。两边相等，这一项就没有修正。调大正系数会放大两种方向的信号，也可能使更新更不稳定。</p>
+<h4>一个词元的差值可以为负，KL 为什么非负？</h4>
+<p>KL 散度衡量两个概率分布的差异，交换位置一般会得到不同结果。约定学生分布是 S、教师分布是 T。<strong>正向 KL</strong> 用教师的概率给各个选择加权，容易看出学生漏掉了哪些教师常选的答案。<strong>反向 KL</strong> 用学生的概率加权，更关注学生经常选、教师却很少选的答案。第 05 节用后者，正好可以让学生自己采样。</p>
+<p>以选择运算符的这一步为例，暂时只允许加号和减号。把两个选择都列出来，就能算出这个位置的完整反向 KL。</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mrow><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></mrow></msub><mo stretchy="false">(</mo><mi>S</mi><mo>∥</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>a</mi></munder><mi>S</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mi>ln</mi><mfrac><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow></math></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>候选</th>
+<th style="text-align:right">学生 S</th>
+<th style="text-align:right">教师 T</th>
+<th style="text-align:right">ln(S/T)</th>
+<th style="text-align:right">乘上 S 后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+</td>
+<td style="text-align:right">0.6</td>
+<td style="text-align:right">0.2</td>
+<td style="text-align:right">+1.0986</td>
+<td style="text-align:right">+0.6592</td>
+</tr>
+<tr>
+<td>−</td>
+<td style="text-align:right">0.4</td>
+<td style="text-align:right">0.8</td>
+<td style="text-align:right">−0.6931</td>
+<td style="text-align:right">−0.2773</td>
+</tr>
+</tbody>
+</table></div>
+<p>两项相加约为 <strong>0.3819</strong>。完整 KL 非负，但如果这次只抽到减号，记录的对数概率差就是 <strong>−0.6931</strong>。课程代码把这个差值记作 <code>reverse_kl</code>。因为目标是让反向 KL 变小，而正优势会鼓励一个选择，所以这里要把差值的符号反过来，再乘以系数。抽到减号时，优势就是 <strong>+0.6931</strong>。</p>
+<details>
+<summary>为什么按学生概率加权后，完整 KL 一定非负？</summary>
+<p>用到一个不等式，对任何正数 u，都有 ln(u) ≤ u − 1。对每个候选，把 u 换成 T(a) ÷ S(a)，取负号再乘上 S(a)，得到下面的关系。这里假设两边概率都大于零。</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mi>ln</mi><mfrac><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>≥</mo><mi>S</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>−</mo><mi>T</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></math></p>
+<p>把所有候选加起来，右边等于 1 − 1 = 0，所以左边的完整 KL 至少为 0。只抽到一个符号时，缺了其他项，自然就没有这个保证。</p>
+</details>
+
+<section id="opd-demo" aria-labelledby="opd-title" hidden>
+  <div class="op-head"><h4 id="opd-title">这次抽到了哪个符号？</h4><button id="op-reset" type="button">重置</button></div>
+  <p>先切换符号，看看哪些数变了。再试着把学生和教师的概率调成一样。</p>
+  <div class="op-choice" role="group" aria-label="模拟采样结果">
+    <strong>20 − 5</strong>
+    <button type="button" id="op-plus" aria-label="抽到加号" aria-pressed="true">+</button>
+    <button type="button" id="op-minus" aria-label="抽到减号" aria-pressed="false">−</button>
+    <strong>3</strong>
+  </div>
+  <div class="op-control">
+    <label for="op-s">学生选加号</label>
+    <input type="range" min="1" max="99" value="60" id="op-s">
+    <output for="op-s" id="op-s-out"></output>
+    <label for="op-t">教师选加号</label>
+    <input type="range" min="1" max="99" value="20" id="op-t">
+    <output for="op-t" id="op-t-out"></output>
+  </div>
+  <div class="op-values" aria-live="polite" aria-atomic="true">
+    <div><span>本次优势</span><b id="op-adv"></b></div>
+    <div><span>完整反向 KL</span><b id="op-kl"></b></div>
+    <p id="op-explain"></p>
+  </div>
+</section>
+<h3 id="opd-loop">4. 训练流程</h3>
+<p>我按<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/general-opd/01-demo-sync.py#L256-L359">同步脚本</a>追了一轮训练，重点看每个概率是谁算出来的。</p>
+<ol>
+<li><strong>取题。</strong> 从 DeepMath-103K 里只读 <code>question</code>，把题目整理成提示词。标准答案不参与这轮打分。</li>
+<li><strong>学生作答。</strong> 用当前权重创建采样器。让学生生成回答，记下实际选中的词元和当时的对数概率。每道题只采一条也可以。</li>
+<li><strong>教师评分。</strong> 冻结教师参数，用 <code>compute_logprobs()</code> 读取题目和学生的完整回答。每个位置都按它前面的内容评分。另写一份教师答案，会让后面的词元和前文都对不上。</li>
+<li><strong>逐位置算优势。</strong> 只保留回答部分的教师分数，与采样时的学生分数一一相减，按上面的公式算出优势。</li>
+<li><strong>更新学生。</strong> 用 <code>importance_sampling</code> 计算损失，<code>forward_backward()</code> 算梯度，<code>optim_step()</code> 更新学生的 LoRA 参数。下一步默认刷新采样器，让学生用新策略再答。</li>
+</ol>
+<p><strong>这里有两个容易记反的比值。</strong> 教师概率 ÷ 采样时的学生概率，取对数后用来判断该鼓励还是抑制。训练时的学生概率 ÷ 采样时的学生概率，是重要性采样比，用来处理两版学生策略之间的差异。刚采完还没更新时，后一个比值可以等于 1，前一个照样能给出非零优势。</p>
+<details>
+<summary>对照代码看两个下标，为什么先切掉 3 个位置，却只补 2 个零？</summary>
+<p>假设题目和算式开头编码为 P₁、P₂、P₃，后面接上四个回答词元。<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/general-opd/01-demo-sync.py#L182-L199">教师接口</a>按被评分的词元返回结果，所以切掉前 3 项，就从加号开始了。<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/general-opd/01-demo-sync.py#L202-L236">训练数据</a>按预测下一个词元的位置排列。</p>
+<pre><code class="language-text">输入       P₁   P₂    P₃      +    3     =
+预测目标    0    0     +      3    =    18
+优势       0    0   −1.099    0    0   +1.099
+</code></pre>
+<p>读完 P₃ 就要预测加号，前面只有两个位置需要补零。中间的 3 和等号也恰好得到零优势，原因是师生给出的概率相等。提示词仍然参与理解题意。</p>
+</details>
+<h3 id="opd-compare">5. 方法对比与适用场景</h3>
+<p>我现在会先问两件事。<strong>这次要学的回答是谁写的？手上有什么证据能判断它好不好？</strong></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>训练时看什么</th>
+<th>适合解决什么问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>监督微调（SFT）</td>
+<td>用已有示范教下一步该写什么</td>
+<td>有高质量范例，想学固定格式或解题步骤</td>
+</tr>
+<tr>
+<td>04 PyTrio-Jev</td>
+<td>在指定位置监督正确的选项符号</td>
+<td>工单分流、意图分类，候选有限且有标签</td>
+</tr>
+<tr>
+<td>离线蒸馏</td>
+<td>提前保存教师答案或概率，反复使用</td>
+<td>教师调用昂贵，想把已有示范交给小模型学习</td>
+</tr>
+<tr>
+<td>02 GRPO</td>
+<td>学生同题多答，用每条回答的得分减去组均分</td>
+<td>数学题能核对答案、代码能跑测试，组内能拉开分差</td>
+</tr>
+<tr>
+<td>05 OPD</td>
+<td>学生先写，教师逐词元给这份回答打分</td>
+<td>有大量问题，缺少示范或可靠的自动评分规则，教师能提供细致反馈</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些叫法有重叠。Jev 用的是带掩码的 SFT。把教师提前写好的答案拿来做 SFT，也是在做离线蒸馏。<strong>在线还是离线，取决于训练轨迹怎样获得。</strong> 本节选择反向 KL 来衡量分布差异，其他<a href="https://arxiv.org/abs/2306.13649">在线蒸馏方法</a>也可以选用不同的损失函数。</p>
+<p><strong>同一张退款工单，可以有三种训练目的。</strong> 如果只需选“账务组”或“物流组”，我会沿用 Jev。如果要学会按公司模板写回信，手上又有审核通过的范文，我会先做 SFT。如果学生一遇到追问就容易重复承诺，范文里很少出现这种对话，我会考虑 OPD。保留多轮消息和角色，让学生试着回复，再请熟悉售后规则的教师给这些回复打分。最后用没见过的工单检查，越权承诺有没有减少。</p>
+<p>再回到昨天的 GRPO 实验。八条回答都错时，八个零分算不出差异。OPD 只采一条也能学习，只要某些位置的师生概率不同。增大 <code>group_size</code> 可以多看几条回答，每条仍单独评分。<strong>如果教师也习惯犯同样的错，蒸馏可能把这个错误保留下来。</strong></p>
+<h4>动手前要确认什么？</h4>
+<ul>
+<li><strong>能否读取分数。</strong> 如果接口只能让教师生成一段文字，无法对指定的学生文本返回词元概率，就不能直接运行本节方法。能拿到教师范文时，可以先做离线蒸馏。</li>
+<li><strong>词元能否对齐。</strong> 本节把学生的词元编号直接交给教师。双方的词表、编号和特殊标记要兼容。否则同一个编号可能代表不同内容。</li>
+<li><strong>开销是否值得。</strong> 每轮都要生成回答并请教师打分。长回答会增加两边的开销。先确认教师在目标任务上更可靠，再比较学生训练前后的质量、延迟和调用成本。</li>
+</ul>
+<h3 id="opd-local">6. 本地实验与评估</h3>
+<h4>只让学生学会选一个符号</h4>
+<p>为了看清一次更新到底改变了什么，我把苹果题缩小到 <code>20−5</code> 后面的一个位置，只允许选加号或减号。教师选加号的概率固定为 20%，学生从 60% 开始。每一步让学生按自己的最新概率抽一个符号，只用抽到的那个符号算优势，再更新一个参数。整个过程没给学生看标准答案 12。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th style="text-align:right">更新步数</th>
+<th style="text-align:right">学生选加号</th>
+<th style="text-align:right">学生选减号</th>
+<th style="text-align:right">完整反向 KL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">60.00%</td>
+<td style="text-align:right">40.00%</td>
+<td style="text-align:right">0.381909</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">54.63%</td>
+<td style="text-align:right">45.37%</td>
+<td style="text-align:right">0.291627</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">26.93%</td>
+<td style="text-align:right">73.07%</td>
+<td style="text-align:right">0.013899</td>
+</tr>
+<tr>
+<td style="text-align:right">40</td>
+<td style="text-align:right">20.14%</td>
+<td style="text-align:right">79.86%</td>
+<td style="text-align:right">0.000006</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一步抽到了加号，收到负反馈。到了第 40 步，学生选加号的概率已经很接近教师。<strong>为什么没降到零？</strong> 因为我给教师设的加号概率就是 20%。还有个细节，如果每次都挑概率最高的符号，第 10 步和第 40 步都会选减号。这 30 步里 KL 继续下降，这道题的首选却没变。这个小实验只训练了一个参数，没有训练大语言模型。</p>
+<details>
+<summary>复现实验，手算第一次更新</summary>
+<p><a href="#opd_local.py">下载本地脚本 opd_local.py</a>。在脚本所在目录执行，只用 Python 标准库。随机种子为 7，学习率为 0.5。前半段核对四个位置的优势，后半段单独训练运算符的选择。</p>
+<pre><code class="language-powershell">python -X utf8 opd_local.py
+</code></pre>
+<p>把学生选加号的概率记成 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>=</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>。起点 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi><mo>=</mo><mi>ln</mi><mo stretchy="false">(</mo><mn>0.6</mn><mo>/</mo><mn>0.4</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>0.4055</mn></mrow></math>。刚抽完时，新旧学生的概率比为 1，选中加号的对数概率对 z 的导数为 1 − p。这次沿鼓励或抑制该选择的方向更新。</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>z</mi><mrow><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></mrow></msub><mo>=</mo><mn>0.4055</mn><mo>+</mo><mn>0.5</mn><mo>×</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1.0986</mn><mo stretchy="false">)</mo><mo>×</mo><mn>0.4</mn><mo>≈</mo><mn>0.1858</mn></mrow></math></p>
+<p>再取一次 sigmoid，得到 0.5463。抽到减号时，导数换成 −p。代码每次只拿当前采到的符号更新。因为玩具词表只有两个选项，评估时可以把两项都列出来算完整 KL。</p>
+</details>
+<details id="opd_local.py"><summary>查看或下载本地实验脚本</summary><a download="opd_local.py" href="data:text/plain;charset=utf-8;base64,IiIi56ysIDA1IOiKguOAgueUqOS4gOS4quWPquS8mumAieWKoOWHj+WPt+eahOWtpueUn+mqjOivgeWcqOe6v+etlueVpeiSuOmmj+OAggoK6L+Q6KGMIHB5dGhvbiAtWCB1dGY4IG9wZF9sb2NhbC5wee+8jOS7heS+nei1luagh+WHhuW6k+OAggrmpoLnjoflkozor43lhYPnlLHmlZnlrabkvovlrZDorr7lrprvvIzkuI3osIPnlKjkupHmnI3liqHvvIzkuI3or7vlj5bmqKHlnovmnYPph43jgIIK5YWs5byP5Y+C6ICDIGh0dHBzOi8vZGF0YXdoYWxlY2hpbmEuZ2l0aHViLmlvL2FnZW50aWMtcmwtbGFiL2V4cGVyaW1lbnRzL2dlbmVyYWwtb3BkLwoiIiIKCmltcG9ydCBtYXRoCmltcG9ydCByYW5kb20KCgpkZWYgYWR2YW50YWdlKHN0dWRlbnQsIHRlYWNoZXIsIGJldGE9MS4wKToKICAgIHJldHVybiBiZXRhICogKG1hdGgubG9nKHRlYWNoZXIpIC0gbWF0aC5sb2coc3R1ZGVudCkpCgoKZGVmIGJpbmFyeV9rbChwLCBxKToKICAgICIiIuWcqOWQjOS4gOauteWJjeaWh+S4i++8jOept+S4viArIOWSjCDiiJIg5Lik5Liq5YCZ6YCJ55qE5a6M5pW05Y+N5ZCRIEtM44CCIiIiCiAgICByZXR1cm4gcCAqIG1hdGgubG9nKHAgLyBxKSArICgxIC0gcCkgKiBtYXRoLmxvZygoMSAtIHApIC8gKDEgLSBxKSkKCgpkZWYgaW5zcGVjdF90cmFjZSgpOgogICAgIyDpopjnm67lkowgMjDiiJI1IOW3sue7meWumuOAguavj+ihjOaYr+WtpueUn+WunumZheWGmeWHuueahOivjeWFg+WPiuS4pOaWueWvueWug+eahOadoeS7tuamgueOh+OAggogICAgdHJhY2UgPSBbKCIrIiwgMC42MCwgMC4yMCksICgiMyIsIDAuODAsIDAuODApLAogICAgICAgICAgICAgKCI9IiwgMC45MCwgMC45MCksICgiMTgiLCAwLjMwLCAwLjkwKV0KICAgIHByZWZpeCA9ICIyMOKIkjUiCiAgICBhZHZhbnRhZ2VzID0gW10KICAgIGZvciB0b2tlbiwgc3R1ZGVudCwgdGVhY2hlciBpbiB0cmFjZToKICAgICAgICBhID0gYWR2YW50YWdlKHN0dWRlbnQsIHRlYWNoZXIpCiAgICAgICAgcHJpbnQoZiJ7cHJlZml4Ojl9IOKGkiB7dG9rZW46Mn0gICAgUz17c3R1ZGVudDouMmZ9ICBUPXt0ZWFjaGVyOi4yZn0gIEE9e2E6Ky40Zn0iKQogICAgICAgIHByZWZpeCArPSB0b2tlbgogICAgICAgIGFkdmFudGFnZXMuYXBwZW5kKGEpCiAgICBhc3NlcnQgYWR2YW50YWdlc1swXSA8IDAgPCBhZHZhbnRhZ2VzWy0xXSBhbmQgYWR2YW50YWdlc1sxOjNdID09IFswLjAsIDAuMF0KICAgIGFzc2VydCBtYXRoLmlzY2xvc2Uoc3VtKGFkdmFudGFnZXMpLCAwLCBhYnNfdG9sPTFlLTEyKQogICAgcHJpbnQoIuaVtOadoeWbnuetlOeahOW5s+Wdh+S8mOWKv+e6puS4uiAw77yM6aaW5bC+5Lik5Liq5L2N572u5LuN5pyJ5L+h5Y+344CCIikKCgpkZWYgbGVhcm5fb3BlcmF0b3Ioc3RlcHM9NDAsIHNlZWQ9NywgbHI9MC41KToKICAgICMg5Y2V54us6K6t57uD56ys5LiA5Liq5L2N572u44CC5pWZ5biI5Zu65a6a77yM5a2m55Sf5Y+q5pyJ5LiA5Liq5Y+C5pWwIHrvvIxwKCspID0gc2lnbW9pZCh6KeOAggogICAgcm5nID0gcmFuZG9tLlJhbmRvbShzZWVkKQogICAgcSA9IDAuMjAKICAgIHogPSBtYXRoLmxvZygwLjYwIC8gMC40MCkKICAgIHAgPSAxIC8gKDEgKyBtYXRoLmV4cCgteikpCiAgICBpbml0aWFsX2tsID0gYmluYXJ5X2tsKHAsIHEpCiAgICBwcmludChmIuesrCAgMCDmraUgICAgIOWtpueUnyBQKCspPXtwOi40Zn0gICBLTD17aW5pdGlhbF9rbDouNmZ9IikKICAgIGZvciBzdGVwIGluIHJhbmdlKDEsIHN0ZXBzICsgMSk6CiAgICAgICAgIyDmr4/mraXpg73mjInlvZPliY3lrabnlJ/ph43mlrDmir3kuIDmrKHvvIzorq3nu4Pml7blj6rnlKjmir3liLDnmoTpgqPkuKrnrKblj7fnmoTliIbmlbDjgIIKICAgICAgICBwbHVzID0gcm5nLnJhbmRvbSgpIDwgcAogICAgICAgIG9sZCA9IHAgaWYgcGx1cyBlbHNlIDEgLSBwCiAgICAgICAgdGVhY2hlciA9IHEgaWYgcGx1cyBlbHNlIDEgLSBxCiAgICAgICAgYSA9IGFkdmFudGFnZShvbGQsIHRlYWNoZXIpCiAgICAgICAgIyDmjZ/lpLHkuLog4oiSQSDDlyDlvZPliY3mpoLnjocgLyDph4fmoLfmpoLnjofvvIxBIOWSjOWIhuavjeWbuuWumuOAggogICAgICAgICMg5Yia6YeH5qC35pe25qaC546H5q+U5Li6IDHvvIzmiYDpgInnrKblj7fnmoQgbG9ncHJvYiDlr7kgeiDnmoTlr7zmlbDkuLogSSgrKSDiiJIgcOOAggogICAgICAgIHogKz0gbHIgKiBhICogKGludChwbHVzKSAtIHApCiAgICAgICAgcCA9IDEgLyAoMSArIG1hdGguZXhwKC16KSkKICAgICAgICBpZiBzdGVwIGluICgxLCA1LCAxMCwgMjAsIHN0ZXBzKToKICAgICAgICAgICAgc2lnbiA9ICIrIiBpZiBwbHVzIGVsc2UgIuKIkiIKICAgICAgICAgICAgcHJpbnQoZiLnrKwge3N0ZXA6Mn0g5q2lICB7c2lnbn0gIOWtpueUnyBQKCspPXtwOi40Zn0gICBLTD17YmluYXJ5X2tsKHAsIHEpOi42Zn0iKQogICAgcmV0dXJuIHAsIGJpbmFyeV9rbChwLCBxKQoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBpbnNwZWN0X3RyYWNlKCkKICAgIGFzc2VydCBtYXRoLmlzY2xvc2UoYWR2YW50YWdlKDAuNDAsIDAuODApLCBtYXRoLmxvZygyKSkKICAgIGFzc2VydCBhZHZhbnRhZ2UoMC42MCwgMC4yMCwgYmV0YT0wKSA9PSAwCiAgICBhc3NlcnQgYmluYXJ5X2tsKDAuMjAsIDAuMjApID09IDAKICAgIGZpbmFsX3AsIGZpbmFsX2tsID0gbGVhcm5fb3BlcmF0b3IoKQogICAgYXNzZXJ0IGFicyhmaW5hbF9wIC0gMC4yMCkgPCAwLjAxIGFuZCBmaW5hbF9rbCA8IDAuMDAxCg==">下载 opd_local.py</a><div class="python"><pre><span></span><span class="sd">"""第 05 节。用一个只会选加减号的学生验证在线策略蒸馏。</span>
+
+<span class="sd">运行 python -X utf8 opd_local.py，仅依赖标准库。</span>
+<span class="sd">概率和词元由教学例子设定，不调用云服务，不读取模型权重。</span>
+<span class="sd">公式参考 https://datawhalechina.github.io/agentic-rl-lab/experiments/general-opd/</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">advantage</span><span class="p">(</span><span class="n">student</span><span class="p">,</span> <span class="n">teacher</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">beta</span> <span class="o">*</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">teacher</span><span class="p">)</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">student</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">binary_kl</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""在同一段前文下，穷举 + 和 − 两个候选的完整反向 KL。"""</span>
+    <span class="k">return</span> <span class="n">p</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">p</span> <span class="o">/</span> <span class="n">q</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">q</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">inspect_trace</span><span class="p">():</span>
+    <span class="c1"># 题目和 20−5 已给定。每行是学生实际写出的词元及两方对它的条件概率。</span>
+    <span class="n">trace</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"+"</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">),</span> <span class="p">(</span><span class="s2">"3"</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">),</span>
+             <span class="p">(</span><span class="s2">"="</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">),</span> <span class="p">(</span><span class="s2">"18"</span><span class="p">,</span> <span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">)]</span>
+    <span class="n">prefix</span> <span class="o">=</span> <span class="s2">"20−5"</span>
+    <span class="n">advantages</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">token</span><span class="p">,</span> <span class="n">student</span><span class="p">,</span> <span class="n">teacher</span> <span class="ow">in</span> <span class="n">trace</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">advantage</span><span class="p">(</span><span class="n">student</span><span class="p">,</span> <span class="n">teacher</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">:</span><span class="s2">9</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">token</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">    S=</span><span class="si">{</span><span class="n">student</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">  T=</span><span class="si">{</span><span class="n">teacher</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">  A=</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">prefix</span> <span class="o">+=</span> <span class="n">token</span>
+        <span class="n">advantages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">advantages</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">advantages</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">and</span> <span class="n">advantages</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">advantages</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"整条回答的平均优势约为 0，首尾两个位置仍有信号。"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">learn_operator</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
+    <span class="c1"># 单独训练第一个位置。教师固定，学生只有一个参数 z，p(+) = sigmoid(z)。</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="mf">0.20</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.60</span> <span class="o">/</span> <span class="mf">0.40</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">z</span><span class="p">))</span>
+    <span class="n">initial_kl</span> <span class="o">=</span> <span class="n">binary_kl</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"第  0 步     学生 P(+)=</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">   KL=</span><span class="si">{</span><span class="n">initial_kl</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">steps</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="c1"># 每步都按当前学生重新抽一次，训练时只用抽到的那个符号的分数。</span>
+        <span class="n">plus</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">p</span>
+        <span class="n">old</span> <span class="o">=</span> <span class="n">p</span> <span class="k">if</span> <span class="n">plus</span> <span class="k">else</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">p</span>
+        <span class="n">teacher</span> <span class="o">=</span> <span class="n">q</span> <span class="k">if</span> <span class="n">plus</span> <span class="k">else</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">q</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">advantage</span><span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="n">teacher</span><span class="p">)</span>
+        <span class="c1"># 损失为 −A × 当前概率 / 采样概率，A 和分母固定。</span>
+        <span class="c1"># 刚采样时概率比为 1，所选符号的 logprob 对 z 的导数为 I(+) − p。</span>
+        <span class="n">z</span> <span class="o">+=</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">plus</span><span class="p">)</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">z</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">step</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">steps</span><span class="p">):</span>
+            <span class="n">sign</span> <span class="o">=</span> <span class="s2">"+"</span> <span class="k">if</span> <span class="n">plus</span> <span class="k">else</span> <span class="s2">"−"</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"第 </span><span class="si">{</span><span class="n">step</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2"> 步  </span><span class="si">{</span><span class="n">sign</span><span class="si">}</span><span class="s2">  学生 P(+)=</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">   KL=</span><span class="si">{</span><span class="n">binary_kl</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">p</span><span class="p">,</span> <span class="n">binary_kl</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">inspect_trace</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">advantage</span><span class="p">(</span><span class="mf">0.40</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">advantage</span><span class="p">(</span><span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="n">binary_kl</span><span class="p">(</span><span class="mf">0.20</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="n">final_p</span><span class="p">,</span> <span class="n">final_kl</span> <span class="o">=</span> <span class="n">learn_operator</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">final_p</span> <span class="o">-</span> <span class="mf">0.20</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.01</span> <span class="ow">and</span> <span class="n">final_kl</span> <span class="o">&lt;</span> <span class="mf">0.001</span>
+</pre></div>
+</details><h4>换到课程的 DeepMath 实验，应该看哪些指标？</h4>
+<p>课程日志里的 <code>opd/reverse_kl_mean</code> 是把所有采到的回答词元放在一起取平均，长回答占的份量更大。它和上面能穷举两个选项的完整 KL 口径不同。我会把下面三件事分开检查。</p>
+<ol>
+<li><strong>训练有没有正常进行。</strong> 看 <code>data/datums</code>、回答平均长度和损失。假如 KL 降了，回答也突然缩短了，要检查学生有没有开始提前结束。</li>
+<li><strong>师生分歧是否缩小。</strong> 连续看多步的 KL 样本均值和标准差，留意少数位置上的大分歧。只看均值容易漏掉苹果题里那种正负抵消。</li>
+<li><strong>学生能否独立做好任务。</strong> 先留一批没用来训练的题，固定提示词、解码参数和判分规则，比较训练前后的数学正确率。面向客服时就换成工单解决率、错误承诺率等业务指标。</li>
+</ol>
+<details>
+<summary>课程云端复现命令与参数说明</summary>
+<p>以下是课程的最小试跑配置，本次只运行了上面的本地实验。课程脚本默认用 <code>Qwen/Qwen3.5-4B</code> 作为学生，训练秩为 32 的 LoRA，教师为 <code>Qwen/Qwen3.8-27B</code>。从课程仓库根目录运行，需要已配置的 PyTRIO 服务。关闭 SwanLab 日志仍会使用云端训练资源。</p>
+<pre><code class="language-powershell">uv run python experiments/general-opd/01-demo-sync.py `
+    --steps 1 --batch-size 1 --group-size 1 `
+    --max-tokens 128 --sample-size 20 --swanlab-mode disabled
+</code></pre>
+<p><code>sample-size 20</code> 限定可用题池，本次只从中取一道题、采一条回答。默认每步刷新采样器。拉长刷新间隔可以省去一些同步时间，代价是学生开始用旧版本的回答训练。换成<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/general-opd/02-demo-async.py">异步脚本</a>可在批内并发采样和评分，仍会收齐数据后再更新。日志里的吞吐量包含采样、教师评分和参数更新的耗时。</p>
+</details>
+<h4>资料来源</h4>
+<p><a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/general-opd/">Datawhale · 05 General OPD</a> · <a href="https://github.com/datawhalechina/agentic-rl-lab/tree/6065110c457832bf37b2a205c89cabba9bffb7b7/experiments/general-opd">课程代码与说明</a> · <a href="https://arxiv.org/abs/2306.13649">GKD 论文</a> · <a href="https://arxiv.org/abs/2306.08543">MiniLLM 论文</a></p>
+<h2 id="day4-review">第四天总结</h2>
+<p>今天学了在线策略蒸馏。刚开始我以为，老师得先写一遍正确答案，学生才能跟着学。拿苹果题试了一遍才发现，学生把减号写成了加号，后面的加法却算对了。这两步可以分开给反馈。我又写了个小程序，让学生每次只选一个符号。跑完 40 步，它选加号的概率从 60% 降到了 20.14%。我这才明白，学生学的是老师在这个位置会怎么选，连老师犯错的习惯也可能学过去。最后还得换新题，看看它到底会不会做。</p>
+<h3 id="day4-quiz">自测</h3>
+<p>教师和学生在同一段前文下，给采到的词元都分配了 40% 的概率。最后答案却错了。把 KL 系数从 1 调到 5，能让这个位置收到更强的纠错信号吗？</p>
+<details>
+<summary>展开答案</summary>
+<p>不能。ln(0.4 ÷ 0.4) = 0，乘 5 还是 0。这只说明两者给这个词元的概率相同。可以继续检查前面选错运算符的位置，或用能验证最终答案的评分器补充反馈。</p>
 </details>
 </main></div>
 <script>
@@ -2339,5 +2889,36 @@ updateAlignment(2);
   $('reset').addEventListener('click',()=>{$('temp').value=1;$('limit').value=80;refresh()});
   refresh();
   document.querySelector('.j-demo').hidden=false;
+})();
+
+;(()=>{
+  const el=id=>document.getElementById('op-'+id);
+  const s=el('s'), t=el('t');
+  let plus=true;
+  function draw(){
+    const sp=Number(s.value),tp=Number(t.value);
+    const p=plus?sp:100-sp,q=plus?tp:100-tp;
+    const a=Math.log(q/p);
+    const kl=(sp*Math.log(sp/tp)+(100-sp)*Math.log((100-sp)/(100-tp)))/100;
+    el('plus').setAttribute('aria-pressed',String(plus));
+    el('minus').setAttribute('aria-pressed',String(!plus));
+    for(const f of [s,t]){
+      f.setAttribute('aria-valuetext',f.value+'%');
+      el(f===s?'s-out':'t-out').textContent=f.value+'%';
+    }
+    el('adv').textContent=(a>0?'+':'')+a.toFixed(4);
+    el('adv').classList.toggle('negative',a<0);
+    el('kl').textContent=kl.toFixed(4);
+    const sign=plus?'加号':'减号';
+    const action=a===0?'两边给出的分布相同，没有修正信号。':
+      (a>0?'鼓励':'抑制')+'这次选择。完整 KL 同时算了加号和减号，所以只切换采样结果不会改变它。';
+    el('explain').textContent='抽到'+sign+'时，优势为 ln('+q+'% ÷ '+p+'%)。'+action;
+  }
+  el('plus').onclick=()=>{plus=true;draw()};
+  el('minus').onclick=()=>{plus=false;draw()};
+  el('reset').onclick=()=>{s.value=60;t.value=20;plus=true;draw()};
+  for(const f of [s,t]) f.addEventListener('input',draw);
+  draw();
+  document.getElementById('opd-demo').hidden=false;
 })();
 </script></html>
