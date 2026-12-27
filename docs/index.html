@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRPO、Vision GRPO、PyTrio-Jev、General OPD 与 Medical OPD｜Agentic RL Lab 学习笔记</title><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRPO、Vision GRPO、PyTrio-Jev、General OPD、Medical OPD 与 DAPO｜Agentic RL Lab 学习笔记</title><style>
 *{box-sizing:border-box}html{scroll-padding-top:24px;background:#f5f6f4;color:#1e3344;font:17px/1.85 "Microsoft YaHei UI","PingFang SC",sans-serif}
 body{margin:0} .grid{display:grid;grid-template-columns:258px minmax(0,900px);max-width:1210px;gap:32px;margin:auto;padding:0 20px}
 nav{position:sticky;align-self:start;top:0;max-height:100vh;overflow:auto;padding:26px 12px 32px 3px;font-size:13px;scrollbar-width:thin}
@@ -151,6 +151,8 @@ nav{padding-top:10px}nav a[hidden]{display:none!important}
   .op-values b{font-size:20px}
 }
 @media print{#opd-demo{display:none}}
+@media(min-width:901px){.day-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+#day6{margin-top:72px;break-before:page}
 pre { line-height: 125%; }
 td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
@@ -236,7 +238,7 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 .python .vg { color: #79C0FF } /* Name.Variable.Global */
 .python .vi { color: #79C0FF } /* Name.Variable.Instance */
 .python .vm { color: #79C0FF } /* Name.Variable.Magic */
-.python .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style><div class="grid"><nav><div class="day-switch"><a href="#day1">第一天<span>00–02</span></a><a href="#day2">第二天<span>03</span></a><a href="#day3">第三天<span>02 · 04</span></a><a href="#day4">第四天<span>05</span></a><a href="#day5">第五天<span>05 · 06</span></a></div><a class="h2" href="#part-0">00 环境配置与基础概念</a><a class="h3" href="#part-1">环境配置与验证</a><a class="h3" href="#part-2">1. 有了标准答案，SFT 和 RL 分别怎么用？</a><a class="h3" href="#part-3">2. 一条回答是哪个版本的模型写的？</a><a class="h3" href="#part-4">3. 同一道题，得了 1 分就一定该鼓励吗？</a><a class="h3" href="#part-5">4. 为什么要保存采样时的概率？</a><a class="h3" href="#part-6">5. 读到这些代码时再查</a><a class="h3" href="#part-9">00 节学习小结</a><a class="h2" href="#part-10">01 损失函数（Loss Functions）</a><a class="h3" href="#part-11">1. 从一个分数到一次更新</a><a class="h3" href="#part-12">2. 重要性采样（Importance Sampling）</a><a class="h3" href="#part-13">3. PPO 的裁剪目标</a><a class="h3" href="#part-14">4. CISPO 的固定权重</a><a class="h3" href="#part-15">5. 本地实验</a><a class="h3" href="#part-16">01 节学习小结</a><a class="h2" href="#grpo">02 GRPO 算法与实践</a><a class="h3" href="#part-18">1. GRPO 为什么要对同一题采样多次？</a><a class="h3" href="#part-19">2. 准备 Prompt 和 Reward</a><a class="h3" href="#rollout">3. 用当前策略采样一组回答</a><a class="h3" href="#part-21">4. 从奖励算出组内优势</a><a class="h3" href="#part-22">5. 把 Rollout 转成 PyTRIO Datum</a><a class="h3" href="#part-23">6. 前向计算、反向传播与参数更新</a><a class="h3" href="#part-24">7. 已经用了 GRPO，为什么还能选 PPO？</a><a class="h3" href="#part-25">8. 怎么比较三种损失，才能知道差别来自哪里？</a><a class="h3" href="#part-26">9. 课程实现与原论文有哪些差别？</a><a class="h3" href="#cloud">10. 官方训练记录</a><a class="h3" href="#part-28">11. 本地实验解开了我的两个疑问</a><a class="h3" href="#sources">12. 课程资料与引用来源</a><a class="h3" href="#part-31">配套实验代码</a><a class="h3" href="#grpo-summary">02 节学习小结</a><a class="h2" href="#review">第一天总结</a><a class="h3" href="#quick">知识点速览</a><a class="h3" href="#part-34">我的学习体会</a><a class="h3" href="#part-36">复习时，拿一组回答从头推到梯度</a><a class="h3" href="#part-38">我读日志时最容易混淆的两件事</a><a class="h3" href="#part-40">合上笔记前的自测</a><a class="h2" href="#vision">03 Vision GRPO</a><a class="h3" href="#vision-section-37">1. 只换一张图，为什么答案就变了？</a><a class="h3" href="#vision-section-38">2. 一张图片怎样进入模型？</a><a class="h3" href="#vision-section-39">3. 图片参与推理，为什么只对回答计算损失？</a><a class="h3" href="#vision-section-40">4. 只给最终选项打分，推理过程怎样学到东西？</a><a class="h3" href="#vision-section-41">5. 实验简记与资料</a><a class="h3" href="#vision-summary">03 节学习小结</a><a class="h2" href="#day2-review">第二天总结</a><a class="h3" href="#day2-quick">知识点速览</a><a class="h3" href="#vision-section-45">我最容易混淆的地方</a><a class="h3" href="#vision-section-46">自测</a><a class="h2" href="#grpo-run">GRPO 训练实战与实验分析</a><a class="h3" href="#grpo-run-1">1. 从命令看懂一次采样</a><a class="h3" href="#grpo-run-2">2. 同样有错题，为什么一步跳过、一步全用？</a><a class="h3" href="#grpo-run-3">3. 怎样比较三种损失？</a><a class="h2" href="#jev">04 PyTrio-Jev</a><a class="h3" href="#jev-section-48">1. 同样是选择题，为什么这次可以直接学答案？</a><a class="h3" href="#jev-section-49">2. 一次前向计算，怎样同时得到三个判断？</a><a class="h3" href="#jev-section-50">3. 模型给“是”45%，为什么系统显示 90%？</a><a class="h3" href="#jev-section-51">4. 首选没变，为什么还要校准概率？</a><a class="h3" href="#jev-experiment">5. 课程实验里，微调和校准各改善了什么？</a><a class="h3" href="#jev-section-52">6. 本地验证与资料</a><a class="h3" href="#jev-summary">04 节学习小结</a><a class="h2" href="#day3-review">第三天总结</a><a class="h3" href="#day3-quick">知识点速览</a><a class="h3" href="#day3-feedback">两种训练怎样利用错误？</a><a class="h3" href="#jev-section-56">我最想记住的三个数字</a><a class="h3" href="#jev-section-57">自测</a><a class="h2" href="#opd">05 General OPD</a><a class="h3" href="#opd-purpose">1. 在线策略蒸馏的目的</a><a class="h3" href="#opd-example">2. 一道苹果题里的两种反馈</a><a class="h3" href="#opd-kl">3. 反向 KL 与词元优势</a><a class="h3" href="#opd-loop">4. 训练流程</a><a class="h3" href="#opd-compare">5. 方法对比与适用场景</a><a class="h3" href="#opd-local">6. 本地实验与评估</a><a class="h2" href="#day4-review">第四天总结</a><a class="h3" href="#day4-quiz">自测</a><a class="h2" href="#opd-run">General OPD 训练实战与对比分析</a><a class="h3" href="#opd-run-1">1. 一个 OPD 训练步要做多少事？</a><a class="h3" href="#opd-run-2">2. 同一位教师，示范和批改差在哪？</a><a class="h3" href="#opd-run-3">3. 比较 OPD 和其他方法前，要固定什么？</a><a class="h2" href="#medopd">06 Medical OPD</a><a class="h3" href="#medopd-sft">1. 医疗题多答对了，通用题为什么少答对 37 道？</a><a class="h3" href="#medopd-data">2. 三类数据各自管什么？</a><a class="h3" href="#medopd-sar">3. SAR-OPD：先学医疗，再请原模型把通用能力拉回来</a><a class="h3" href="#medopd-idt">4. IDT-OPD：两位老师轮流上课</a><a class="h3" href="#medopd-error">5. 哪些差距超过了随机误差？</a><a class="h3" href="#medopd-summary">06 节学习小结</a><a class="h2" href="#day5-review">第五天总结</a><a class="h3" href="#day5-feel">学习感受</a><a class="h3" href="#day5-quick">知识点速览</a><a class="h3" href="#day5-quiz">自测</a></nav><main><header id="day1"><div>DATAWHALE　 /　 AGENTIC RL LAB　 /　 DAY 01</div><h1>第一天｜2026 年 12 月 16 日</h1></header>
+.python .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style><div class="grid"><nav><div class="day-switch"><a href="#day1">第一天<span>00–02</span></a><a href="#day2">第二天<span>03</span></a><a href="#day3">第三天<span>02 · 04</span></a><a href="#day4">第四天<span>05</span></a><a href="#day5">第五天<span>05 · 06</span></a><a href="#day6">第六天<span>07</span></a></div><a class="h2" href="#part-0">00 环境配置与基础概念</a><a class="h3" href="#part-1">环境配置与验证</a><a class="h3" href="#part-2">1. 有了标准答案，SFT 和 RL 分别怎么用？</a><a class="h3" href="#part-3">2. 一条回答是哪个版本的模型写的？</a><a class="h3" href="#part-4">3. 同一道题，得了 1 分就一定该鼓励吗？</a><a class="h3" href="#part-5">4. 为什么要保存采样时的概率？</a><a class="h3" href="#part-6">5. 读到这些代码时再查</a><a class="h3" href="#part-9">00 节学习小结</a><a class="h2" href="#part-10">01 损失函数（Loss Functions）</a><a class="h3" href="#part-11">1. 从一个分数到一次更新</a><a class="h3" href="#part-12">2. 重要性采样（Importance Sampling）</a><a class="h3" href="#part-13">3. PPO 的裁剪目标</a><a class="h3" href="#part-14">4. CISPO 的固定权重</a><a class="h3" href="#part-15">5. 本地实验</a><a class="h3" href="#part-16">01 节学习小结</a><a class="h2" href="#grpo">02 GRPO 算法与实践</a><a class="h3" href="#part-18">1. GRPO 为什么要对同一题采样多次？</a><a class="h3" href="#part-19">2. 准备 Prompt 和 Reward</a><a class="h3" href="#rollout">3. 用当前策略采样一组回答</a><a class="h3" href="#part-21">4. 从奖励算出组内优势</a><a class="h3" href="#part-22">5. 把 Rollout 转成 PyTRIO Datum</a><a class="h3" href="#part-23">6. 前向计算、反向传播与参数更新</a><a class="h3" href="#part-24">7. 已经用了 GRPO，为什么还能选 PPO？</a><a class="h3" href="#part-25">8. 怎么比较三种损失，才能知道差别来自哪里？</a><a class="h3" href="#part-26">9. 课程实现与原论文有哪些差别？</a><a class="h3" href="#cloud">10. 官方训练记录</a><a class="h3" href="#part-28">11. 本地实验解开了我的两个疑问</a><a class="h3" href="#sources">12. 课程资料与引用来源</a><a class="h3" href="#part-31">配套实验代码</a><a class="h3" href="#grpo-summary">02 节学习小结</a><a class="h2" href="#review">第一天总结</a><a class="h3" href="#quick">知识点速览</a><a class="h3" href="#part-34">我的学习体会</a><a class="h3" href="#part-36">复习时，拿一组回答从头推到梯度</a><a class="h3" href="#part-38">我读日志时最容易混淆的两件事</a><a class="h3" href="#part-40">合上笔记前的自测</a><a class="h2" href="#vision">03 Vision GRPO</a><a class="h3" href="#vision-section-37">1. 只换一张图，为什么答案就变了？</a><a class="h3" href="#vision-section-38">2. 一张图片怎样进入模型？</a><a class="h3" href="#vision-section-39">3. 图片参与推理，为什么只对回答计算损失？</a><a class="h3" href="#vision-section-40">4. 只给最终选项打分，推理过程怎样学到东西？</a><a class="h3" href="#vision-section-41">5. 实验简记与资料</a><a class="h3" href="#vision-summary">03 节学习小结</a><a class="h2" href="#day2-review">第二天总结</a><a class="h3" href="#day2-quick">知识点速览</a><a class="h3" href="#vision-section-45">我最容易混淆的地方</a><a class="h3" href="#vision-section-46">自测</a><a class="h2" href="#grpo-run">GRPO 训练实战与实验分析</a><a class="h3" href="#grpo-run-1">1. 从命令看懂一次采样</a><a class="h3" href="#grpo-run-2">2. 同样有错题，为什么一步跳过、一步全用？</a><a class="h3" href="#grpo-run-3">3. 怎样比较三种损失？</a><a class="h2" href="#jev">04 PyTrio-Jev</a><a class="h3" href="#jev-section-48">1. 同样是选择题，为什么这次可以直接学答案？</a><a class="h3" href="#jev-section-49">2. 一次前向计算，怎样同时得到三个判断？</a><a class="h3" href="#jev-section-50">3. 模型给“是”45%，为什么系统显示 90%？</a><a class="h3" href="#jev-section-51">4. 首选没变，为什么还要校准概率？</a><a class="h3" href="#jev-experiment">5. 课程实验里，微调和校准各改善了什么？</a><a class="h3" href="#jev-section-52">6. 本地验证与资料</a><a class="h3" href="#jev-summary">04 节学习小结</a><a class="h2" href="#day3-review">第三天总结</a><a class="h3" href="#day3-quick">知识点速览</a><a class="h3" href="#day3-feedback">两种训练怎样利用错误？</a><a class="h3" href="#jev-section-56">我最想记住的三个数字</a><a class="h3" href="#jev-section-57">自测</a><a class="h2" href="#opd">05 General OPD</a><a class="h3" href="#opd-purpose">1. 在线策略蒸馏的目的</a><a class="h3" href="#opd-example">2. 一道苹果题里的两种反馈</a><a class="h3" href="#opd-kl">3. 反向 KL 与词元优势</a><a class="h3" href="#opd-loop">4. 训练流程</a><a class="h3" href="#opd-compare">5. 方法对比与适用场景</a><a class="h3" href="#opd-local">6. 本地实验与评估</a><a class="h2" href="#day4-review">第四天总结</a><a class="h3" href="#day4-quiz">自测</a><a class="h2" href="#opd-run">General OPD 训练实战与对比分析</a><a class="h3" href="#opd-run-1">1. 一个 OPD 训练步要做多少事？</a><a class="h3" href="#opd-run-2">2. 同一位教师，示范和批改差在哪？</a><a class="h3" href="#opd-run-3">3. 比较 OPD 和其他方法前，要固定什么？</a><a class="h2" href="#medopd">06 Medical OPD</a><a class="h3" href="#medopd-sft">1. 医疗题多答对了，通用题为什么少答对 37 道？</a><a class="h3" href="#medopd-data">2. 三类数据各自管什么？</a><a class="h3" href="#medopd-sar">3. SAR-OPD：先学医疗，再请原模型把通用能力拉回来</a><a class="h3" href="#medopd-idt">4. IDT-OPD：两位老师轮流上课</a><a class="h3" href="#medopd-error">5. 哪些差距超过了随机误差？</a><a class="h3" href="#medopd-summary">06 节学习小结</a><a class="h2" href="#day5-review">第五天总结</a><a class="h3" href="#day5-feel">学习感受</a><a class="h3" href="#day5-quick">知识点速览</a><a class="h3" href="#day5-quiz">自测</a><a class="h2" href="#dapo">07 DAPO</a><a class="h3" href="#dapo-map">1. DAPO 在 GRPO 上改了哪四处？</a><a class="h3" href="#dapo-clip">2. 每批只更新一次，放宽上界还有用吗？</a><a class="h3" href="#dapo-length">3. 答对了，为什么优势还是负的？</a><a class="h3" href="#dapo-mean">4. 长回答该占多大份量？</a><a class="h3" href="#dapo-refill">5. 只差一组，为什么要多等好几轮？</a><a class="h3" href="#dapo-metrics">6. 自己跑的时候看什么？</a><a class="h3" href="#dapo-summary">07 节学习小结</a><a class="h2" href="#day6-review">第六天总结</a><a class="h3" href="#day6-quick">知识点速览</a><a class="h3" href="#day6-quiz">自测</a></nav><main><header id="day1"><div>DATAWHALE　 /　 AGENTIC RL LAB　 /　 DAY 01</div><h1>第一天｜2026 年 12 月 16 日</h1></header>
 <p class="lead"><strong>一道题的得分，怎样变成一次参数更新？</strong></p>
 <p>如果只知道一道题的标准答案是 12，却没有人示范解题过程，能训练模型吗？今天我用一道苹果题追踪这个问题，再用 GSM8K 上的 10 步训练检验自己的理解。</p>
 <p><a href="#review">第一天总结</a> · <a href="#grpo">02 GRPO</a> · <a href="#cloud">02 云端训练记录与截图</a> · <a href="#sources">课程与引用来源</a> · <a href="#grpo-summary">02 节学习小结</a></p>
@@ -244,6 +246,7 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <p><strong><a href="#grpo-run">第三天 · GRPO 训练实战与实验分析</a></strong> · <a href="#jev">04 PyTrio-Jev</a> · <a href="#jev-marker">监督位置</a> · <a href="#jev-softmax">受限 softmax</a> · <a href="#jev-calibration">温度校准</a> · <a href="#day3-review">第三天总结</a></p>
 <p><strong><a href="#opd">第四天 · 05 General OPD</a></strong> · <a href="#opd-kl">反向 KL 与词元优势</a> · <a href="#opd-compare">方法对比与适用场景</a> · <a href="#opd-local">本地实验</a> · <a href="#day4-review">第四天总结</a></p>
 <p><strong><a href="#opd-run">第五天 · General OPD 训练实战与对比分析</a></strong> · <a href="#opd-run-2">示范与批改</a> · <a href="#medopd">06 Medical OPD</a> · <a href="#medopd-error">随机误差</a> · <a href="#day5-review">第五天总结</a></p>
+<p><strong><a href="#dapo">第六天 · 07 DAPO</a></strong> · <a href="#dapo-clip">裁剪上界</a> · <a href="#dapo-length">长度惩罚</a> · <a href="#dapo-refill">动态采样</a> · <a href="#day6-review">第六天总结</a></p>
 <p><strong>00</strong> 先分清谁在作答、谁在评分。<strong>01</strong> 学会看一个词元的生成概率会往哪个方向调。<strong>02</strong> 把这两件事接起来，读懂 GRPO 怎样从一组回答中得到梯度，再试着只换损失函数。</p>
 <p>课程来自 <a href="https://datawhalechina.github.io/agentic-rl-lab/">Datawhale · Agentic RL Lab</a>，核心章节由 <a href="https://github.com/KMnO4-zx">KMnO4-zx</a> 撰写。阅读顺序为 <a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/getting-started/">00 环境与概念</a> → <a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/loss-functions/">01 损失函数</a> → <a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/grpo/">02 GRPO</a>。文末列出代码、论文和数据集来源。</p>
 <h2 id="part-0">00 环境配置与基础概念</h2>
@@ -3505,6 +3508,562 @@ uv run python experiments/medical-opd/01-eval-ceval.py --model '&lt;要评测的
 <ol>
 <li>前几步学生还常写加号，在线蒸馏每次都能在“已经写了加号”的前文上收到教师的改写信号，平均练到 5.9 次，离线蒸馏只有 4 次。学生不再写加号以后，在线蒸馏也很少练到这个前文。两者练到的次数越来越接近，差距就缩小了。</li>
 <li>不能。两者只差 4 道题，按独立样本粗估 z 约为 0.46，远在误差以内。两套方案的学习率也不同。要下结论，至少要用逐题结果做配对检验，再多跑几个随机种子。</li>
+</ol>
+</details>
+<header id="day6"><div>DATAWHALE　 /　 AGENTIC RL LAB　 /　 DAY 06</div><h1>第六天｜2026 年 12 月 28 日</h1></header>
+<p class="lead"><strong>一组回答全对，为什么反而拖慢了训练？</strong></p>
+<blockquote>
+<p>课程作者跑 DAPO，35 步用了约 4.17 小时，平均一步 7 分钟，最后手动停掉了。</p>
+</blockquote>
+<p>02 节的 GRPO 遇到全对或全错的题组会跳过。DAPO 不跳过，它换一道题继续采，直到凑够有效的组。听起来只有好处，作者却在这里等了很久。今天我想弄清 DAPO 的四项改动各改了哪一行，再算一算等待时间花在了哪里。</p>
+<p><a href="#dapo-map">四项改动</a> · <a href="#dapo-clip">裁剪上界</a> · <a href="#dapo-length">长度惩罚</a> · <a href="#dapo-refill">动态采样</a> · <a href="#day6-review">第六天总结</a></p>
+<h2 id="dapo">07 DAPO</h2>
+<p><a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/dapo/">课程的 07 节</a>用 Qwen3.5-4B 在 DAPO-Math-17k 上训练，GRPO 和 DAPO 共用一份 <code>train.py</code>，只切换预设。作者没有跑完，也没有给训练曲线，所以这一节讲的是机制和成本，<strong>不能用来判断 DAPO 和 GRPO 谁更好</strong>。</p>
+<h3 id="dapo-map">1. DAPO 在 GRPO 上改了哪四处？</h3>
+<p>DAPO 沿用 GRPO 的主线：同题多答、判分、组内比较、更新。四项改动分别落在这条线的不同位置。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>改动</th>
+<th>发生在哪一步</th>
+<th>GRPO 预设</th>
+<th>DAPO 预设</th>
+<th>想解决的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动态采样</td>
+<td>采样</td>
+<td>固定采 4 组</td>
+<td>缺几组补几组，最多试 8 组</td>
+<td>全对或全错的组没有对错信号</td>
+</tr>
+<tr>
+<td>软性超长惩罚</td>
+<td>判分</td>
+<td>只看对错</td>
+<td>最后 1024 个词元逐步扣分</td>
+<td>被截断的回答突然从对变错</td>
+</tr>
+<tr>
+<td>放宽裁剪上界</td>
+<td>损失</td>
+<td>[0.8, 1.2]</td>
+<td>[0.8, 1.28]</td>
+<td>低概率词元涨得太慢，回答越来越雷同</td>
+</tr>
+<tr>
+<td>按词元平均</td>
+<td>损失</td>
+<td>每条回答份量相同</td>
+<td>每个词元份量相同</td>
+<td>长回答里的单个词元几乎没有分量</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GRPO 预设也会丢掉全对或全错的组</strong>，<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/b802827f53d11da9f63a71ba902e2ce011709e00/experiments/dapo/rollout.py#L313-L328">代码</a>里和 DAPO 用的是同一个筛选函数。两者的差别只在丢掉以后补不补。</p>
+<p><a href="https://arxiv.org/abs/2503.14476">论文</a>用 Qwen2.5-32B 逐项叠加，在 AIME 2024 上得到下面的准确率。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>逐项叠加</th>
+<th style="text-align:right">AIME 2024 avg@32</th>
+<th style="text-align:right">比上一行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始 GRPO</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>+ 屏蔽超长回答</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">+6</td>
+</tr>
+<tr>
+<td>+ 放宽裁剪上界</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">+2</td>
+</tr>
+<tr>
+<td>+ 软性超长惩罚</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">+3</td>
+</tr>
+<tr>
+<td>+ 按词元平均</td>
+<td style="text-align:right">42</td>
+<td style="text-align:right">+1</td>
+</tr>
+<tr>
+<td>+ 动态采样（完整 DAPO）</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">+8</td>
+</tr>
+</tbody>
+</table></div>
+<p>动态采样那一行涨得最多，也正是课程里最慢的一项。读表时要留意，这是按固定顺序叠加的结果，换个顺序，每项的贡献可能不同。AIME 2024 只有 30 道题，重复 32 次能减少采样波动，题目本身仍然很少。</p>
+<h3 id="dapo-clip">2. 每批只更新一次，放宽上界还有用吗？</h3>
+<p><strong>先看它想解决什么。</strong> 论文举了两个词元。旧概率 0.9 的词元，上界 1.2 对应 1.08，等于没有限制。旧概率 0.01 的词元，最多只能到 0.012。常用的写法可以随意加强，少见的写法却很难抬头，回答就会越来越像。DAPO 把上界放到 1.28，下界不动。</p>
+<p>用优势 +1 和 −1 各算一次，损失对当前对数概率的斜率如下。0 表示这个词元被裁剪，不再推动更新。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th style="text-align:right">新旧概率比</th>
+<th style="text-align:right">优势</th>
+<th style="text-align:right">GRPO 上界 1.2</th>
+<th style="text-align:right">DAPO 上界 1.28</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">+1</td>
+<td style="text-align:right">−1.00</td>
+<td style="text-align:right">−1.00</td>
+</tr>
+<tr>
+<td style="text-align:right">1.25</td>
+<td style="text-align:right">+1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−1.25</td>
+</tr>
+<tr>
+<td style="text-align:right">1.35</td>
+<td style="text-align:right">+1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">0.75</td>
+<td style="text-align:right">−1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>两种设置只在比率落进 1.2 到 1.28、优势又为正时才不同。</p>
+<p><strong>课程代码几乎走不到这个区间。</strong> <a href="https://github.com/datawhalechina/agentic-rl-lab/blob/b802827f53d11da9f63a71ba902e2ce011709e00/experiments/dapo/train.py#L691-L744">训练循环</a>每一步都用最新权重采样，接着只做一次反向传播和一次参数更新，下一步又重新采样。算损失时，新旧策略是同一份权重，比率约等于 1，就是表里的第一行。论文每采一批要更新 16 次，从第二次开始比率才会偏离 1，上界才派得上用场。</p>
+<p>所以按课程的默认配置跑，我预计 <code>ppo/upper_clip_fraction</code> 会接近 0，这项改动基本不起作用。这是读代码得出的推断，要用真实日志核对。采样端和训练端的数值误差也可能让少数比率偏离 1。</p>
+<h3 id="dapo-length">3. 答对了，为什么优势还是负的？</h3>
+<p>硬截断会带来突变。回答写到第 4096 个词元还没给出答案，就直接判错，哪怕思路是对的。DAPO 从第 3072 个词元开始逐步扣分，到上限时扣满 1 分。</p>
+<pre><code class="language-text">写到 3072 个词元以内    扣 0
+写到 3584 个词元        扣 0.5
+写到 4096 个词元        扣 1
+总分 = 对错得分（+1 或 −1）− 扣分
+</code></pre>
+<p>单看总分，答对但写满是 0 分，简短答错是 −1 分，答对仍然更好。<strong>但是模型学的是组内优势，要看同组其他回答。</strong> 我造了两组回答来算。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>组</th>
+<th>回答</th>
+<th style="text-align:right">总分</th>
+<th style="text-align:right">只看对错的优势</th>
+<th style="text-align:right">加长度惩罚后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td>答对，1000 词元，6 条</td>
+<td style="text-align:right">+1</td>
+<td style="text-align:right">+0.35</td>
+<td style="text-align:right">+0.50</td>
+</tr>
+<tr>
+<td>甲</td>
+<td><strong>答对，4096 词元，1 条</strong></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">+0.35</td>
+<td style="text-align:right"><strong>−0.84</strong></td>
+</tr>
+<tr>
+<td>甲</td>
+<td>答错，1000 词元，1 条</td>
+<td style="text-align:right">−1</td>
+<td style="text-align:right">−2.47</td>
+<td style="text-align:right">−2.18</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>答对，1000 词元，1 条</td>
+<td style="text-align:right">+1</td>
+<td style="text-align:right">+2.47</td>
+<td style="text-align:right">+2.34</td>
+</tr>
+<tr>
+<td>乙</td>
+<td><strong>答错，1000 词元，1 条</strong></td>
+<td style="text-align:right">−1</td>
+<td style="text-align:right">−0.35</td>
+<td style="text-align:right"><strong>+0.47</strong></td>
+</tr>
+<tr>
+<td>乙</td>
+<td>答错，4096 词元，6 条</td>
+<td style="text-align:right">−2</td>
+<td style="text-align:right">−0.35</td>
+<td style="text-align:right">−0.47</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>甲组大多答对又简短。</strong> 写满的那条正确回答低于平均分，优势变成负数，模型会少写这种回答。</li>
+<li><strong>乙组大多答错又写满。</strong> 简短答错的那条高于平均分，优势变成正数，<strong>一条错误回答得到了鼓励</strong>。</li>
+</ul>
+<p>这是组内比较的结果，不是代码写错了。难题上如果很多回答都写满，模型可能先学会“早点停”，再学会“答对”。训练时我会把 <code>reward/accuracy</code> 和平均长度放在一起看。只看 <code>reward/shaped_mean</code> 上升，分不清是答对多了，还是写短了。</p>
+<p><strong>筛选和打分用的是两把尺子。</strong> 一组能不能留下，只看原始对错。8 条全错、长短不一的组，加上长度惩罚后其实能算出非零优势，但仍然会被丢掉。</p>
+<h3 id="dapo-mean">4. 长回答该占多大份量？</h3>
+<p>GRPO 先算每条回答的平均，再对回答平均。DAPO 把所有词元放在一起平均。以 100 词元和 4000 词元的两条回答为例，假设优势的绝对值相同。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>平均方式</th>
+<th style="text-align:right">100 词元的回答</th>
+<th style="text-align:right">4000 词元的回答</th>
+<th>单个词元的份量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按回答平均（GRPO）</td>
+<td style="text-align:right">50%</td>
+<td style="text-align:right">50%</td>
+<td>短回答的词元是长回答的 40 倍</td>
+</tr>
+<tr>
+<td>按词元平均（DAPO）</td>
+<td style="text-align:right">2.4%</td>
+<td style="text-align:right">97.6%</td>
+<td>相同</td>
+</tr>
+</tbody>
+</table></div>
+<p>按回答平均，长推理里的每一步都被摊薄，长篇的重复和乱码也罚不到位。按词元平均修正了这一点，代价是一条很长的回答就能主导整批更新。我的理解是，它和长度惩罚正好互补：长回答的份量变大了，就更需要先判断它该不该这么长。</p>
+<h3 id="dapo-refill">5. 只差一组，为什么要多等好几轮？</h3>
+<p>动态采样要凑够 4 个有效组。<a href="https://github.com/datawhalechina/agentic-rl-lab/blob/b802827f53d11da9f63a71ba902e2ce011709e00/experiments/dapo/rollout.py#L330-L352">代码</a>缺几组就补几组，最多一共试 8 组。</p>
+<pre><code class="language-text">第 1 轮  并发采 4 组  → 3 组有效，缺 1
+第 2 轮  只采 1 组    → 全对，丢弃
+第 3 轮  只采 1 组    → 全对，丢弃
+第 4 轮  只采 1 组    → 全错，丢弃
+第 5 轮  只采 1 组    → 仍无效，预算用完，拿 3 组去训练
+</code></pre>
+<p>每一轮都要等本轮最长的回答写完、判完分，才知道还缺几组。<strong>越接近凑满，一轮采的组越少，等待却没有变短。</strong> 我用课程的采样函数配上假的采样器，跑出了同样的 5 轮。</p>
+<h4>模型越强，补得越多</h4>
+<p>假设每道题的答对率都是 p，8 条回答有对有错的概率是 1 − p⁸ − (1 − p)⁸。答对率 50% 时约 99%，90% 时只剩 57%。论文也观察到，训练越往后，全对的题越多。</p>
+<p>我比较了三种做法，每种情况模拟 10000 步。等待时间取每轮最长的那条回答，以“不补采”为 1 倍。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th style="text-align:right">每题答对率</th>
+<th>做法</th>
+<th style="text-align:right">平均轮数</th>
+<th style="text-align:right">平均采几组</th>
+<th style="text-align:right">凑满 4 组</th>
+<th style="text-align:right">等待时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">80%</td>
+<td>不补采</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">4.00</td>
+<td style="text-align:right">48.8%</td>
+<td style="text-align:right">1.00 倍</td>
+</tr>
+<tr>
+<td style="text-align:right">80%</td>
+<td>缺几组补几组（课程）</td>
+<td style="text-align:right">1.63</td>
+<td style="text-align:right">4.78</td>
+<td style="text-align:right">99.4%</td>
+<td style="text-align:right">1.49 倍</td>
+</tr>
+<tr>
+<td style="text-align:right">80%</td>
+<td>一次采满 8 组</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">8.00</td>
+<td style="text-align:right">99.5%</td>
+<td style="text-align:right">1.09 倍</td>
+</tr>
+<tr>
+<td style="text-align:right">90%</td>
+<td>不补采</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">4.00</td>
+<td style="text-align:right">9.9%</td>
+<td style="text-align:right">1.00 倍</td>
+</tr>
+<tr>
+<td style="text-align:right">90%</td>
+<td>缺几组补几组（课程）</td>
+<td style="text-align:right">2.59</td>
+<td style="text-align:right">6.49</td>
+<td style="text-align:right">77.5%</td>
+<td style="text-align:right"><strong>2.29 倍</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">90%</td>
+<td>一次采满 8 组</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">8.00</td>
+<td style="text-align:right">77.5%</td>
+<td style="text-align:right"><strong>1.09 倍</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>等待主要来自轮数，不是组数。</strong> 答对率 90% 时，一次采满只比逐轮补采多采约 23% 的组，等待时间却不到一半，凑满的机会相同。答对率 80% 时就要多采 67%，用不用要看更缺时间还是更缺钱。</p>
+<p>我会考虑折中的做法：用最近几步的有效比例估计要采几组，第一轮就多采一些。多出来的有效组按出题顺序取前 4 个，不能取最先写完的 4 个，否则会偏向短回答。</p>
+<p><strong>这个模拟简化了很多。</strong> 真实题目难度不一，答错的回答往往更长，云端并发也有上限。它能说明轮数为什么贵，不能预测实际要跑几分钟。作者那次用的是 8192 词元的上限，把变慢主要归因于补采；课程没有公开每一步的轮数，我没法核对各占多少。</p>
+<h4>论文为什么说不一定更慢？</h4>
+<p>论文的理由是，同步训练本来就在等最长的回答，而且有效样本多了，需要的总步数会减少。两边说的不是同一件事：课程量的是<strong>一步要多久</strong>，论文看的是<strong>达到同样成绩要多久</strong>。每步慢一倍，但步数减少一半以上，总时间仍然更短。课程只跑了 35 步，没有对照，还回答不了后一个问题。</p>
+<h3 id="dapo-metrics">6. 自己跑的时候看什么？</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>想知道什么</th>
+<th>看哪个指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>筛选效率</td>
+<td><code>rollout/effective_groups</code> ÷ <code>rollout/candidate_groups</code></td>
+</tr>
+<tr>
+<td>词元有多少进了训练</td>
+<td><code>rollout/train_completion_tokens</code> ÷ <code>rollout/completion_tokens</code></td>
+</tr>
+<tr>
+<td>每秒能得到几个有效组</td>
+<td><code>rollout/effective_groups</code> ÷ <code>time/step_seconds</code></td>
+</tr>
+<tr>
+<td>放宽上界有没有起作用</td>
+<td><code>ppo/upper_clip_fraction</code></td>
+</tr>
+<tr>
+<td>是答对多了还是写短了</td>
+<td><code>reward/accuracy</code> 和 <code>rollout/mean_completion_tokens</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>effective_fill_ratio</code> 等于 1 只说明凑满了，看不出为此等了几轮。日志里也没有补采轮数，我会自己加一项，在补采循环里计数。</p>
+<details>
+<summary>复现本地实验</summary>
+<p><a href="#dapo_local.py">下载本地脚本 dapo_local.py</a>。只用 Python 标准库，在脚本所在目录执行，约 5 秒跑完。</p>
+<pre><code class="language-powershell">python -X utf8 dapo_local.py
+</code></pre>
+<p>脚本照课程的规则重写了长度惩罚、组内优势、裁剪和补采。我另外用课程原来的 <code>reward.py</code>、<code>rollout.py</code> 和 <code>train.py</code> 核对了第 2、3 节的数字和 5 轮补采，结果一致。核对时没有连接云端，采样器和答案判定用了替身。</p>
+</details>
+<details id="dapo_local.py"><summary>查看或下载本地实验脚本</summary><a download="dapo_local.py" href="data:text/plain;charset=utf-8;base64,IiIi56ys5YWt5aSp44CC55So5omL5YaZ5pWw5o2u5ouG5byAIERBUE8g55qE5Zub6aG55pS55Yqo77yM5YaN5Lyw566X5Yqo5oCB6YeH5qC36KaB562J5Yeg6L2u44CCCgrov5DooYwgcHl0aG9uIC1YIHV0ZjggZGFwb19sb2NhbC5wee+8jOS7heS+nei1luagh+WHhuW6k++8jOWHoOenkui3keWujOOAggrlpZblirHjgIHkvJjlir/jgIHoo4HliarlkozooaXph4fop4TliJnnhafor77nqIsgMDcg55qEIHJld2FyZC5weeOAgXJvbGxvdXQucHnjgIF0cmFpbi5weSDph43lhpnvvIwK5Zue562U6ZW/5bqm5ZKM5q+P6aKY562U5a+5546H6YO95piv5pWZ5a2m55So55qE6K6+5a6a77yM5LiN6LCD55So5LqR5pyN5Yqh44CCCiIiIgoKaW1wb3J0IG1hdGgKaW1wb3J0IHJhbmRvbQoKTUFYX1RPS0VOUywgQ0FDSEUgPSA0MDk2LCAxMDI0ICAgICAgIyDor77nqIvlvZPliY3pu5jorqTvvJrmnIDlkI4gMTAyNCDkuKror43lhYPlvIDlp4vmiaPliIYKR1JPVVAsIFRBUkdFVCwgTVVMVElQTElFUiA9IDgsIDQsIDIgICMg5q+P6aKYIDgg5p2h77yM5q+P5q2l6KaBIDQg5Liq5pyJ5pWI57uE77yM5pyA5aSa6K+VIDgg57uEClBSRVNFVFMgPSB7IkdSUE8iOiAoMC44LCAxLjIpLCAiREFQTyI6ICgwLjgsIDEuMjgpfQoKCiMgLS0tLS0tLS0tLSAxLiDplb/luqbmg6nnvZrkuI7nu4TlhoXkvJjlir8gLS0tLS0tLS0tLQoKZGVmIHBlbmFsdHkobGVuZ3RoKToKICAgIHN0YXJ0ID0gTUFYX1RPS0VOUyAtIENBQ0hFCiAgICByZXR1cm4gMC4wIGlmIGxlbmd0aCA8PSBzdGFydCBlbHNlIC1taW4oKGxlbmd0aCAtIHN0YXJ0KSAvIENBQ0hFLCAxLjApCgoKZGVmIGFkdmFudGFnZXMocmV3YXJkcyk6CiAgICAjIOivvueoi+WHj+Wdh+WAvOWQjuWGjemZpOS7peagt+acrOagh+WHhuW3ru+8iOWIhuavjSBOIOKIkiAx77yJ44CCCiAgICBtID0gc3VtKHJld2FyZHMpIC8gbGVuKHJld2FyZHMpCiAgICBzdGQgPSBtYXRoLnNxcnQoc3VtKChyIC0gbSkgKiogMiBmb3IgciBpbiByZXdhcmRzKSAvIChsZW4ocmV3YXJkcykgLSAxKSkKICAgIHJldHVybiBbMC4wIGlmIHN0ZCA9PSAwIGVsc2UgKHIgLSBtKSAvIChzdGQgKyAxZS04KSBmb3IgciBpbiByZXdhcmRzXQoKCmRlZiBzaG93X2dyb3VwKHRpdGxlLCBhbnN3ZXJzKToKICAgIGJhc2UgPSBbMS4wIGlmIG9rIGVsc2UgLTEuMCBmb3Igb2ssIF8gaW4gYW5zd2Vyc10KICAgIHNoYXBlZCA9IFtiICsgcGVuYWx0eShuKSBmb3IgYiwgKF8sIG4pIGluIHppcChiYXNlLCBhbnN3ZXJzKV0KICAgIGEwLCBhMSA9IGFkdmFudGFnZXMoYmFzZSksIGFkdmFudGFnZXMoc2hhcGVkKQogICAgcHJpbnQodGl0bGUpCiAgICBzZWVuID0gc2V0KCkKICAgIGZvciAob2ssIG4pLCBzLCB4LCB5IGluIHppcChhbnN3ZXJzLCBzaGFwZWQsIGEwLCBhMSk6CiAgICAgICAgaWYgKG9rLCBuKSBub3QgaW4gc2VlbjoKICAgICAgICAgICAgc2Vlbi5hZGQoKG9rLCBuKSkKICAgICAgICAgICAgcHJpbnQoZiIgIHsn5a+5JyBpZiBvayBlbHNlICfplJknfSB7bjo0fSDor43lhYMgw5cge2Fuc3dlcnMuY291bnQoKG9rLCBuKSl9ICAiCiAgICAgICAgICAgICAgICAgIGYi5oC75YiGIHtzOisuMWZ9ICDlj6rnnIvlr7nplJnnmoTkvJjlir8ge3g6Ky4yZn0gIOWKoOmVv+W6puaDqee9muWQjiB7eTorLjJmfSIpCiAgICByZXR1cm4gZGljdCh6aXAoYW5zd2VycywgYTEpKQoKCiMgLS0tLS0tLS0tLSAyLiDkuKTnp43lubPlnYfmlrnlvI8gLS0tLS0tLS0tLQoKZGVmIHNoYXJlcyhsZW5ndGhzKToKICAgICMg5Yid5aeL5q+U546H5Li6IDHjgIHkvJjlir/nu53lr7nlgLznm7jlkIzml7bvvIzmr4/mnaHlm57nrZTlnKjmjZ/lpLHph4zljaDnmoTku73ph4/jgIIKICAgIHRvdGFsID0gc3VtKGxlbmd0aHMpCiAgICByZXR1cm4gWzEgLyBsZW4obGVuZ3RocyldICogbGVuKGxlbmd0aHMpLCBbbiAvIHRvdGFsIGZvciBuIGluIGxlbmd0aHNdCgoKIyAtLS0tLS0tLS0tIDMuIOijgeWJqui+ueeVjCAtLS0tLS0tLS0tCgpkZWYgc2xvcGUocmF0aW8sIGFkdiwgbG93LCBoaWdoKToKICAgICMg5o2f5aSx5a+55b2T5YmN5a+55pWw5qaC546H55qE5a+85pWw77ya5rKh6KKr6KOB5Ymq5pe25Li6IOKIknJB77yM6YCJ5Lit6KOB5Ymq5YiG5pSv5pe25Li6IDDjgIIKICAgIGNsaXBwZWQgPSBtaW4obWF4KHJhdGlvLCBsb3cpLCBoaWdoKQogICAgcmV0dXJuIDAuMCBpZiBjbGlwcGVkICogYWR2IDwgcmF0aW8gKiBhZHYgZWxzZSAtcmF0aW8gKiBhZHYKCgojIC0tLS0tLS0tLS0gNC4g5Yqo5oCB6YeH5qC3IC0tLS0tLS0tLS0KCmRlZiB2YWxpZF9wcm9iKHApOgogICAgcmV0dXJuIDEgLSBwICoqIEdST1VQIC0gKDEgLSBwKSAqKiBHUk9VUAoKCmRlZiBsZW5ndGhzX29mX2dyb3VwKHJuZyk6CiAgICAjIOWbnuetlOmVv+W6puWPluWvueaVsOato+aAge+8jOS4reS9jeaVsOe6piAxMTAw77yM5YiwIDQwOTYg5oiq5pat44CC5Y+q55So5p2l5q+U6L6D562J5b6F5pe26Ze044CCCiAgICByZXR1cm4gbWF4KG1pbihybmcubG9nbm9ybXZhcmlhdGUoNy4wLCAwLjYpLCBNQVhfVE9LRU5TKSBmb3IgXyBpbiByYW5nZShHUk9VUCkpCgoKZGVmIG9uZV9zdGVwKHN0cmF0ZWd5LCBxLCBybmcpOgogICAgIiIi6L+U5ZueICjova7mlbAsIOivleS6huWHoOe7hCwg55WZ5LiL5Yeg57uELCDnrYnlvoXml7bpl7Qp44CC5LiA6L2u55qE562J5b6F5pe26Ze05Y+W6K+l6L2u5pyA6ZW/55qE5Zue562U44CCIiIiCiAgICBpZiBzdHJhdGVneSA9PSAi5LiN6KGl6YeHIjoKICAgICAgICB3YXZlcywgYnVkZ2V0ID0gW1RBUkdFVF0sIFRBUkdFVAogICAgZWxpZiBzdHJhdGVneSA9PSAi5LiA5qyh6YeH5ruhIDgg57uEIjoKICAgICAgICB3YXZlcywgYnVkZ2V0ID0gW1RBUkdFVCAqIE1VTFRJUExJRVJdLCBUQVJHRVQgKiBNVUxUSVBMSUVSCiAgICBlbHNlOgogICAgICAgIHdhdmVzLCBidWRnZXQgPSBbXSwgVEFSR0VUICogTVVMVElQTElFUgogICAgdHJpZWQgPSBrZXB0ID0gY291bnQgPSAwCiAgICBjbG9jayA9IDAuMAogICAgd2hpbGUgVHJ1ZToKICAgICAgICBpZiB3YXZlczoKICAgICAgICAgICAgc2l6ZSA9IHdhdmVzLnBvcCgpCiAgICAgICAgZWxpZiBzdHJhdGVneSA9PSAi57y65Yeg57uE6KGl5Yeg57uEIiBhbmQga2VwdCA8IFRBUkdFVCBhbmQgdHJpZWQgPCBidWRnZXQ6CiAgICAgICAgICAgIHNpemUgPSBtaW4oVEFSR0VUIC0ga2VwdCwgYnVkZ2V0IC0gdHJpZWQpCiAgICAgICAgZWxzZToKICAgICAgICAgICAgYnJlYWsKICAgICAgICBjb3VudCArPSAxCiAgICAgICAgdHJpZWQgKz0gc2l6ZQogICAgICAgIGNsb2NrICs9IG1heChsZW5ndGhzX29mX2dyb3VwKHJuZykgZm9yIF8gaW4gcmFuZ2Uoc2l6ZSkpCiAgICAgICAga2VwdCArPSBzdW0ocm5nLnJhbmRvbSgpIDwgcSBmb3IgXyBpbiByYW5nZShzaXplKSkKICAgIHJldHVybiBjb3VudCwgdHJpZWQsIG1pbihrZXB0LCBUQVJHRVQpLCBjbG9jawoKCmRlZiBzaW11bGF0ZShzdHJhdGVneSwgcSwgcnVucz0xMDAwMCwgc2VlZD02KToKICAgIHJuZyA9IHJhbmRvbS5SYW5kb20oc2VlZCkKICAgIHJvd3MgPSBbb25lX3N0ZXAoc3RyYXRlZ3ksIHEsIHJuZykgZm9yIF8gaW4gcmFuZ2UocnVucyldCiAgICBhdmcgPSBbc3VtKHJbaV0gZm9yIHIgaW4gcm93cykgLyBydW5zIGZvciBpIGluIHJhbmdlKDQpXQogICAgcmV0dXJuIGF2ZyArIFtzdW0oclsyXSA9PSBUQVJHRVQgZm9yIHIgaW4gcm93cykgLyBydW5zLCBtYXgoclswXSBmb3IgciBpbiByb3dzKV0KCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgcHJpbnQoIjEuIOmVv+W6puaDqee9muaAjuagt+aUueWPmOS8mOWKvyIpCiAgICBhID0gc2hvd19ncm91cCgiICDnlLLnu4TvvJo3IOWvuSAxIOmUme+8jOWFtuS4reS4gOadoeWvueeahOWGmeWIsOS4iumZkCIsCiAgICAgICAgICAgICAgICAgICBbKFRydWUsIDEwMDApXSAqIDYgKyBbKFRydWUsIDQwOTYpLCAoRmFsc2UsIDEwMDApXSkKICAgIGIgPSBzaG93X2dyb3VwKCIgIOS5mee7hO+8mjEg5a+5IDcg6ZSZ77yM5YWt5p2h6ZSZ55qE5YaZ5Yiw5LiK6ZmQIiwKICAgICAgICAgICAgICAgICAgIFsoVHJ1ZSwgMTAwMCksIChGYWxzZSwgMTAwMCldICsgWyhGYWxzZSwgNDA5NildICogNikKICAgIGFzc2VydCBhW1RydWUsIDQwOTZdIDwgMCA8IGJbRmFsc2UsIDEwMDBdCgogICAgcHJpbnQoIlxuMi4gMTAwIOivjeWFg+WSjCA0MDAwIOivjeWFg+eahOS4pOadoeWbnuetlO+8jOWQhOWNoOWkmuWwkeS7vemHjyIpCiAgICBieV9hbnN3ZXIsIGJ5X3Rva2VuID0gc2hhcmVzKFsxMDAsIDQwMDBdKQogICAgcHJpbnQoIiAg5oyJ5Zue562U5bmz5Z2HIiwgW2Yie3g6LjElfSIgZm9yIHggaW4gYnlfYW5zd2VyXSwgIiDmjInor43lhYPlubPlnYciLCBbZiJ7eDouMSV9IiBmb3IgeCBpbiBieV90b2tlbl0pCgogICAgcHJpbnQoIlxuMy4g5o2f5aSx5a+55b2T5YmN5a+55pWw5qaC546H55qE5pac546HIikKICAgIGZvciByLCBhZHYgaW4gKCgxLjAsIDEpLCAoMS4yNSwgMSksICgxLjM1LCAxKSwgKDAuNzUsIC0xKSwgKDEuMzUsIC0xKSk6CiAgICAgICAgcHJpbnQoZiIgIOavlOeOhyB7cjouMmZ9IOS8mOWKvyB7YWR2Oit9ICAiICsKICAgICAgICAgICAgICAiICAiLmpvaW4oZiJ7a30ge3Nsb3BlKHIsIGFkdiwgKnYpOisuMmZ9IiBmb3IgaywgdiBpbiBQUkVTRVRTLml0ZW1zKCkpKQogICAgIyDliJrph4flrozlsLHmm7TmlrDvvIzmr5TnjofkuLogMe+8jOS4pOenjeS4iueVjOayoeacieWMuuWIq+OAggogICAgYXNzZXJ0IHNsb3BlKDEuMCwgMSwgKlBSRVNFVFNbIkdSUE8iXSkgPT0gc2xvcGUoMS4wLCAxLCAqUFJFU0VUU1siREFQTyJdKSA9PSAtMS4wCiAgICBhc3NlcnQgc2xvcGUoMS4yNSwgMSwgKlBSRVNFVFNbIkdSUE8iXSkgPT0gMCBhbmQgc2xvcGUoMS4yNSwgMSwgKlBSRVNFVFNbIkRBUE8iXSkgPT0gLTEuMjUKCiAgICBwcmludCgiXG40LiDmr4/popjnrZTlr7nnjofnm7jlkIzml7bvvIzkuIDmraXopoHnrYnlh6Dova7vvIjlkIQgMTAwMDAg5qyh5qih5ouf77yJIikKICAgIGZvciBwIGluICgwLjUsIDAuOCwgMC45LCAwLjk1KToKICAgICAgICBxID0gdmFsaWRfcHJvYihwKQogICAgICAgIHByaW50KGYiICDnrZTlr7nnjocge3A6LjAlfe+8jOS4gOe7hOacieWvueaciemUmeeahOamgueOhyB7cTouMSV9IikKICAgICAgICBmb3IgcyBpbiAoIuS4jeihpemHhyIsICLnvLrlh6Dnu4TooaXlh6Dnu4QiLCAi5LiA5qyh6YeH5ruhIDgg57uEIik6CiAgICAgICAgICAgIHcsIHRyaWVkLCBrZXB0LCBjbG9jaywgZnVsbCwgbW9zdCA9IHNpbXVsYXRlKHMsIHEpCiAgICAgICAgICAgIGJhc2UgPSBjbG9jayBpZiBzID09ICLkuI3ooaXph4ciIGVsc2UgYmFzZQogICAgICAgICAgICBwcmludChmIiAgICB7czo3fSDlubPlnYcge3c6LjJmfSDova7vvIjmnIDlpJoge21vc3R977yJIOivlSB7dHJpZWQ6LjJmfSDnu4Qg55WZIHtrZXB0Oi4yZn0g57uEICIKICAgICAgICAgICAgICAgICAgZiLlh5Hmu6Ege2Z1bGw6LjElfSDnrYnlvoUge2Nsb2NrIC8gYmFzZTouMmZ9IOWAjSIpCg==">下载 dapo_local.py</a><div class="python"><pre><span></span><span class="sd">"""第六天。用手写数据拆开 DAPO 的四项改动，再估算动态采样要等几轮。</span>
+
+<span class="sd">运行 python -X utf8 dapo_local.py，仅依赖标准库，几秒跑完。</span>
+<span class="sd">奖励、优势、裁剪和补采规则照课程 07 的 reward.py、rollout.py、train.py 重写，</span>
+<span class="sd">回答长度和每题答对率都是教学用的设定，不调用云服务。</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="n">MAX_TOKENS</span><span class="p">,</span> <span class="n">CACHE</span> <span class="o">=</span> <span class="mi">4096</span><span class="p">,</span> <span class="mi">1024</span>      <span class="c1"># 课程当前默认：最后 1024 个词元开始扣分</span>
+<span class="n">GROUP</span><span class="p">,</span> <span class="n">TARGET</span><span class="p">,</span> <span class="n">MULTIPLIER</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span>  <span class="c1"># 每题 8 条，每步要 4 个有效组，最多试 8 组</span>
+<span class="n">PRESETS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"GRPO"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">),</span> <span class="s2">"DAPO"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">1.28</span><span class="p">)}</span>
+
+
+<span class="c1"># ---------- 1. 长度惩罚与组内优势 ----------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">penalty</span><span class="p">(</span><span class="n">length</span><span class="p">):</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">MAX_TOKENS</span> <span class="o">-</span> <span class="n">CACHE</span>
+    <span class="k">return</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">length</span> <span class="o">&lt;=</span> <span class="n">start</span> <span class="k">else</span> <span class="o">-</span><span class="nb">min</span><span class="p">((</span><span class="n">length</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span> <span class="o">/</span> <span class="n">CACHE</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">advantages</span><span class="p">(</span><span class="n">rewards</span><span class="p">):</span>
+    <span class="c1"># 课程减均值后再除以样本标准差（分母 N − 1）。</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">rewards</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">rewards</span><span class="p">)</span>
+    <span class="n">std</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">((</span><span class="n">r</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rewards</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rewards</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">[</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">std</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">std</span> <span class="o">+</span> <span class="mf">1e-8</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rewards</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show_group</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">answers</span><span class="p">):</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.0</span> <span class="k">for</span> <span class="n">ok</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">answers</span><span class="p">]</span>
+    <span class="n">shaped</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="o">+</span> <span class="n">penalty</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">answers</span><span class="p">)]</span>
+    <span class="n">a0</span><span class="p">,</span> <span class="n">a1</span> <span class="o">=</span> <span class="n">advantages</span><span class="p">(</span><span class="n">base</span><span class="p">),</span> <span class="n">advantages</span><span class="p">(</span><span class="n">shaped</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">ok</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">s</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">answers</span><span class="p">,</span> <span class="n">shaped</span><span class="p">,</span> <span class="n">a0</span><span class="p">,</span> <span class="n">a1</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">ok</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+            <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="n">ok</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="s1">'对'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'错'</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2"> 词元 × </span><span class="si">{</span><span class="n">answers</span><span class="o">.</span><span class="n">count</span><span class="p">((</span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">))</span><span class="si">}</span><span class="s2">  "</span>
+                  <span class="sa">f</span><span class="s2">"总分 </span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2">  只看对错的优势 </span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">  加长度惩罚后 </span><span class="si">{</span><span class="n">y</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">answers</span><span class="p">,</span> <span class="n">a1</span><span class="p">))</span>
+
+
+<span class="c1"># ---------- 2. 两种平均方式 ----------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">shares</span><span class="p">(</span><span class="n">lengths</span><span class="p">):</span>
+    <span class="c1"># 初始比率为 1、优势绝对值相同时，每条回答在损失里占的份量。</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">lengths</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="mi">1</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">lengths</span><span class="p">)]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">lengths</span><span class="p">),</span> <span class="p">[</span><span class="n">n</span> <span class="o">/</span> <span class="n">total</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">lengths</span><span class="p">]</span>
+
+
+<span class="c1"># ---------- 3. 裁剪边界 ----------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">slope</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="n">adv</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">):</span>
+    <span class="c1"># 损失对当前对数概率的导数：没被裁剪时为 −rA，选中裁剪分支时为 0。</span>
+    <span class="n">clipped</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="n">low</span><span class="p">),</span> <span class="n">high</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">clipped</span> <span class="o">*</span> <span class="n">adv</span> <span class="o">&lt;</span> <span class="n">ratio</span> <span class="o">*</span> <span class="n">adv</span> <span class="k">else</span> <span class="o">-</span><span class="n">ratio</span> <span class="o">*</span> <span class="n">adv</span>
+
+
+<span class="c1"># ---------- 4. 动态采样 ----------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">valid_prob</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">p</span> <span class="o">**</span> <span class="n">GROUP</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">**</span> <span class="n">GROUP</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">lengths_of_group</span><span class="p">(</span><span class="n">rng</span><span class="p">):</span>
+    <span class="c1"># 回答长度取对数正态，中位数约 1100，到 4096 截断。只用来比较等待时间。</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">lognormvariate</span><span class="p">(</span><span class="mf">7.0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">),</span> <span class="n">MAX_TOKENS</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">GROUP</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">one_step</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""返回 (轮数, 试了几组, 留下几组, 等待时间)。一轮的等待时间取该轮最长的回答。"""</span>
+    <span class="k">if</span> <span class="n">strategy</span> <span class="o">==</span> <span class="s2">"不补采"</span><span class="p">:</span>
+        <span class="n">waves</span><span class="p">,</span> <span class="n">budget</span> <span class="o">=</span> <span class="p">[</span><span class="n">TARGET</span><span class="p">],</span> <span class="n">TARGET</span>
+    <span class="k">elif</span> <span class="n">strategy</span> <span class="o">==</span> <span class="s2">"一次采满 8 组"</span><span class="p">:</span>
+        <span class="n">waves</span><span class="p">,</span> <span class="n">budget</span> <span class="o">=</span> <span class="p">[</span><span class="n">TARGET</span> <span class="o">*</span> <span class="n">MULTIPLIER</span><span class="p">],</span> <span class="n">TARGET</span> <span class="o">*</span> <span class="n">MULTIPLIER</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">waves</span><span class="p">,</span> <span class="n">budget</span> <span class="o">=</span> <span class="p">[],</span> <span class="n">TARGET</span> <span class="o">*</span> <span class="n">MULTIPLIER</span>
+    <span class="n">tried</span> <span class="o">=</span> <span class="n">kept</span> <span class="o">=</span> <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">clock</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">waves</span><span class="p">:</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="n">waves</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">strategy</span> <span class="o">==</span> <span class="s2">"缺几组补几组"</span> <span class="ow">and</span> <span class="n">kept</span> <span class="o">&lt;</span> <span class="n">TARGET</span> <span class="ow">and</span> <span class="n">tried</span> <span class="o">&lt;</span> <span class="n">budget</span><span class="p">:</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">TARGET</span> <span class="o">-</span> <span class="n">kept</span><span class="p">,</span> <span class="n">budget</span> <span class="o">-</span> <span class="n">tried</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">tried</span> <span class="o">+=</span> <span class="n">size</span>
+        <span class="n">clock</span> <span class="o">+=</span> <span class="nb">max</span><span class="p">(</span><span class="n">lengths_of_group</span><span class="p">(</span><span class="n">rng</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">size</span><span class="p">))</span>
+        <span class="n">kept</span> <span class="o">+=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">q</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">size</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">count</span><span class="p">,</span> <span class="n">tried</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">kept</span><span class="p">,</span> <span class="n">TARGET</span><span class="p">),</span> <span class="n">clock</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">runs</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">6</span><span class="p">):</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">one_step</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">runs</span><span class="p">)]</span>
+    <span class="n">avg</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span> <span class="o">/</span> <span class="n">runs</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">avg</span> <span class="o">+</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">TARGET</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span> <span class="o">/</span> <span class="n">runs</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)]</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"1. 长度惩罚怎样改变优势"</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">show_group</span><span class="p">(</span><span class="s2">"  甲组：7 对 1 错，其中一条对的写到上限"</span><span class="p">,</span>
+                   <span class="p">[(</span><span class="kc">True</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)]</span> <span class="o">*</span> <span class="mi">6</span> <span class="o">+</span> <span class="p">[(</span><span class="kc">True</span><span class="p">,</span> <span class="mi">4096</span><span class="p">),</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)])</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">show_group</span><span class="p">(</span><span class="s2">"  乙组：1 对 7 错，六条错的写到上限"</span><span class="p">,</span>
+                   <span class="p">[(</span><span class="kc">True</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[(</span><span class="kc">False</span><span class="p">,</span> <span class="mi">4096</span><span class="p">)]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">a</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="mi">4096</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">b</span><span class="p">[</span><span class="kc">False</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">2. 100 词元和 4000 词元的两条回答，各占多少份量"</span><span class="p">)</span>
+    <span class="n">by_answer</span><span class="p">,</span> <span class="n">by_token</span> <span class="o">=</span> <span class="n">shares</span><span class="p">([</span><span class="mi">100</span><span class="p">,</span> <span class="mi">4000</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  按回答平均"</span><span class="p">,</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">by_answer</span><span class="p">],</span> <span class="s2">" 按词元平均"</span><span class="p">,</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">by_token</span><span class="p">])</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">3. 损失对当前对数概率的斜率"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">adv</span> <span class="ow">in</span> <span class="p">((</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.25</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.35</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.75</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.35</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  比率 </span><span class="si">{</span><span class="n">r</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> 优势 </span><span class="si">{</span><span class="n">adv</span><span class="si">:</span><span class="s2">+</span><span class="si">}</span><span class="s2">  "</span> <span class="o">+</span>
+              <span class="s2">"  "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">slope</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">adv</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">v</span><span class="p">)</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PRESETS</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+    <span class="c1"># 刚采完就更新，比率为 1，两种上界没有区别。</span>
+    <span class="k">assert</span> <span class="n">slope</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="n">PRESETS</span><span class="p">[</span><span class="s2">"GRPO"</span><span class="p">])</span> <span class="o">==</span> <span class="n">slope</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="n">PRESETS</span><span class="p">[</span><span class="s2">"DAPO"</span><span class="p">])</span> <span class="o">==</span> <span class="o">-</span><span class="mf">1.0</span>
+    <span class="k">assert</span> <span class="n">slope</span><span class="p">(</span><span class="mf">1.25</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="n">PRESETS</span><span class="p">[</span><span class="s2">"GRPO"</span><span class="p">])</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">slope</span><span class="p">(</span><span class="mf">1.25</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="n">PRESETS</span><span class="p">[</span><span class="s2">"DAPO"</span><span class="p">])</span> <span class="o">==</span> <span class="o">-</span><span class="mf">1.25</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">4. 每题答对率相同时，一步要等几轮（各 10000 次模拟）"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">):</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">valid_prob</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  答对率 </span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">，一组有对有错的概率 </span><span class="si">{</span><span class="n">q</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"不补采"</span><span class="p">,</span> <span class="s2">"缺几组补几组"</span><span class="p">,</span> <span class="s2">"一次采满 8 组"</span><span class="p">):</span>
+            <span class="n">w</span><span class="p">,</span> <span class="n">tried</span><span class="p">,</span> <span class="n">kept</span><span class="p">,</span> <span class="n">clock</span><span class="p">,</span> <span class="n">full</span><span class="p">,</span> <span class="n">most</span> <span class="o">=</span> <span class="n">simulate</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+            <span class="n">base</span> <span class="o">=</span> <span class="n">clock</span> <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="s2">"不补采"</span> <span class="k">else</span> <span class="n">base</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    </span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> 平均 </span><span class="si">{</span><span class="n">w</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> 轮（最多 </span><span class="si">{</span><span class="n">most</span><span class="si">}</span><span class="s2">） 试 </span><span class="si">{</span><span class="n">tried</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> 组 留 </span><span class="si">{</span><span class="n">kept</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> 组 "</span>
+                  <span class="sa">f</span><span class="s2">"凑满 </span><span class="si">{</span><span class="n">full</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> 等待 </span><span class="si">{</span><span class="n">clock</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">base</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> 倍"</span><span class="p">)</span>
+</pre></div>
+</details>
+<details>
+<summary>课程云端命令，本次没有运行</summary>
+<p>根据 <a href="https://github.com/datawhalechina/agentic-rl-lab/blob/b802827f53d11da9f63a71ba902e2ce011709e00/experiments/dapo/start.md">07 快速启动</a>整理，在课程仓库根目录运行，需要先登录 PyTRIO 和 SwanLab。</p>
+<pre><code class="language-powershell">uv run python experiments/dapo/prepare_data.py
+uv run python experiments/dapo/train.py `
+    --algorithm dapo --max-steps 10 `
+    --groups-per-step 4 --group-size 8 --max-candidate-multiplier 2 `
+    --max-prompt-tokens 512 --max-tokens 4096 --overlong-cache 1024 `
+    --swanlab-mode online
+uv run python experiments/dapo/eval.py
+</code></pre>
+<p>把 <code>--algorithm</code> 换成 <code>grpo</code> 就是对照组。最后一行评测基础模型，加上 <code>--model-path</code> 和 <code>--output</code> 可以评测训练后的权重。评测集是 AIME 2025 的 30 道题，默认每题答 12 次。</p>
+</details>
+<h4>资料来源</h4>
+<p><a href="https://datawhalechina.github.io/agentic-rl-lab/experiments/dapo/">Datawhale · 07 DAPO</a> · <a href="https://github.com/datawhalechina/agentic-rl-lab/tree/b802827f53d11da9f63a71ba902e2ce011709e00/experiments/dapo">课程代码与说明</a> · <a href="https://arxiv.org/abs/2503.14476">DAPO 论文</a> · <a href="https://dapo-sia.github.io/">DAPO 官方项目页</a></p>
+<h3 id="dapo-summary">07 节学习小结</h3>
+<ol>
+<li><strong>DAPO 是 GRPO 的四处修改。</strong> 一处在采样，一处在判分，两处在损失，可以分开检查。</li>
+<li><strong>一项改动有没有用，要看训练循环。</strong> 每批只更新一次时，比率约为 1，放宽裁剪上界几乎没有效果。</li>
+<li><strong>优势是相对的。</strong> 加上长度惩罚后，写满的正确回答可能被抑制，简短的错误回答可能被鼓励。</li>
+<li><strong>丢掉的回答也花了时间。</strong> 逐轮补采时，最后一个有效组可能让整步多等好几轮。</li>
+</ol>
+<h2 id="day6-review">第六天总结</h2>
+<h3 id="day6-quick">知识点速览</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>今天的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAPO 和 GRPO 怎样处理全对的组？</td>
+<td>都会丢掉；DAPO 会换题补采，GRPO 不补</td>
+</tr>
+<tr>
+<td>上界 1.28 什么时候起作用？</td>
+<td>优势为正，且新旧概率比超过 1.2 时</td>
+</tr>
+<tr>
+<td>长度惩罚怎样影响学习？</td>
+<td>先改总分，再通过组内比较改变优势的大小，甚至正负</td>
+</tr>
+<tr>
+<td>按词元平均的代价</td>
+<td>长回答会主导整批更新</td>
+</tr>
+<tr>
+<td>动态采样为什么慢？</td>
+<td>每轮都要等最长的回答写完，补得越零碎，轮数越多</td>
+</tr>
+<tr>
+<td>怎样判断它值不值？</td>
+<td>比较达到同样成绩的总时间，不能只看一步的耗时</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="day6-quiz">自测</h3>
+<ol>
+<li>把 <code>--max-candidate-multiplier</code> 从 2 改成 3，每步仍要 4 个有效组。最坏要等几轮？</li>
+<li>同题 8 条回答全错，其中 3 条写到了上限。加上长度惩罚后优势不全为零，课程代码会用这组训练吗？</li>
+<li>想让放宽裁剪上界真正起作用，训练循环要怎么改？</li>
+</ol>
+<details>
+<summary>展开答案</summary>
+<ol>
+<li>9 轮。最多可以试 12 组，第一轮采 4 组，如果只差 1 组，剩下的 8 组会一组一组地补，1 + 8 = 9。</li>
+<li>不会。筛选只看原始对错，答对 0 条就算无效组，在进入损失之前已经丢掉。</li>
+<li>同一批回答要更新多次，并一直用采样时保存的旧对数概率作分母。第一次更新后策略变了，比率才会离开 1。更新次数越多，新旧策略差得越远，裁剪也就越重要。</li>
 </ol>
 </details>
 </main></div>
